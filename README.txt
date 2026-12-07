@@ -1,0 +1,64 @@
+XMS BINGO - V68
+===============
+Link: https://xionmansit.github.io/xmsbingonew/
+
+DAFTAR FILE (14 file - upload SEMUA, timpa yang lama)
+------------------------------------------------------
+HALAMAN:
+  index.html    = Induk / shell, halaman pertama yang dibuka
+  landing.html  = Beranda
+  bingo75.html  = Game Bingo 75
+  multi.html    = Mode Multi
+  admin.html    = Halaman Admin
+  404.html      = Halaman "alamat salah" (BARU di V88)
+
+TAMPILAN & OTAK:
+  xms.css       = Tata letak & tampilan
+  sw.js         = Tukang update & simpan web di HP
+
+IDENTITAS (BARU di V88):
+  logo.png      = Logo XMS Bingo (transparan)
+  favicon.ico   = Ikon kecil di tab browser
+  manifest.json = Biar bisa di-save ke HP kayak aplikasi
+
+PENGATURAN:
+  firebase.json = Pengaturan Firebase / hosting
+  robots.txt    = Petunjuk buat Google (BARU di V88)
+
+CATATAN INI:
+  README.txt    = File ini, tidak tampil di web
+
+CARA UPLOAD:
+  1. Upload ke-14 file di atas ke GitHub (timpa file lama).
+  2. Jangan hapus file lain yang sudah ada di repo.
+  3. Buka link, cek badge "VERSI V97" di halaman.
+  4. Kalau masih muncul versi lama, tutup tab lalu buka lagi
+     (atau hapus cache browser) - Service Worker akan update sendiri.
+
+RIWAYAT VERSI:
+  V58 = Tombol Profil tetap (tidak hilang pindah halaman)
+  V88 = Tambah 6 file yang belum ada: logo, favicon, manifest,
+        404, robots, README + preview share WhatsApp.
+  V60 = Animasi tombol Profil berdenyut + popup Cara Main
+        + banner "Sinyal putus" di semua halaman.
+  V61 = Tombol Profil pindah ke kiri atas.
+  V62 = Pil status di Beranda jadi hanya titik: 🟢 / 🔴.
+  V63 = Pil status dijadikan SATU di shell (index) atas tengah;
+        pil-pil lama di tiap halaman disembunyikan.
+  V64 = Badge versi dijadikan SATU di shell (index) kanan atas;
+        badge lama di tiap halaman disembunyikan + V42
+        yang nyangkut di layar loading dibetulkan jadi V64.
+  V65 = Menu dijadikan SATU di shell (index) kiri bawah;
+        Menu lama di tiap halaman disembunyikan. Isi popup:
+        Suara + Musik + label Tema Neon.
+  V66 = Tombol Kembali di shell (index) kanan bawah;
+        balik ke halaman sebelumnya (riwayat dicatat di
+        switchView). Tombol sembunyi kalau sudah di halaman
+        pertama. Bonus: V64 yang nyangkut di shell dibetulkan.
+  V67 = SEMUA tombol Home dihapus (Bingo 75: 4, Multi: 2,
+        Admin: 2, halaman 404: 1). Keluar halaman sekarang
+        lewat tombol Kembali di shell.
+  V68 = Tombol Kembali tanya dulu kalau lagi di room:
+        Host / pembuat room -> peringatan HAPUS ROOM,
+        pemain -> peringatan KELUAR ROOM. Jawab Tidak =
+        tetap di room. Multi dapat popup tanya baru.
