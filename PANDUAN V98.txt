@@ -1,0 +1,45 @@
+PANDUAN PASANG XMS BINGO V98
+============================
+Ikuti urut. Pilih jam saat tidak ada yang sedang main.
+
+A. CADANGKAN
+  1. Simpan zip V97 yang lama.
+  2. Firebase Console > Realtime Database > Data > menu titik tiga >
+     Export JSON.
+  3. Tab Rules: salin aturan lama ke catatan (buat balik kalau perlu).
+
+B. CEK DATA ADMIN (sebelum ganti aturan)
+  1. Tab Data > config > admin.
+  2. Harus ada "email" berisi email Admin, huruf kecil semua.
+     Kalau belum ada, tambahkan manual.
+  3. Email itu harus sudah terdaftar dan terverifikasi.
+  4. Hapus "pin" di bawah config > admin (sudah tidak dipakai).
+
+C. UPLOAD
+  1. Upload semua file ke GitHub (timpa yang lama).
+  2. Tunggu 1-2 menit, buka web, pastikan tertulis VERSI V98.
+  3. Pemain lama akan diminta MASUK lagi. Itu normal.
+
+D. PASANG ATURAN
+  1. Realtime Database > Rules.
+  2. Ganti semua isinya dengan isi file database.rules.json.
+  3. Klik Publish.
+  Kalau ada error saat Publish, jangan dipaksa. Kirim pesannya.
+
+E. TES PAKAI 2 HP
+  [ ] Daftar akun baru, verifikasi email, masuk
+  [ ] Masuk sebagai admin, panel Admin tampil
+  [ ] Buat room Bingo 75, bagikan lewat WhatsApp, gabung, SPIN
+  [ ] Main Multi Player sampai ada pemenang
+  [ ] Ubah role satu akun dari Admin, lalu akun itu masuk lagi
+
+KALAU MACET: tempel lagi aturan lama di tab Rules > Publish,
+lalu kirim tangkapan layar errornya.
+
+CATATAN: ADA YANG BELUM TERTUTUP
+  - Siapa pun yang tahu sebuah username bisa membaca data akun itu
+    (termasuk email), karena login pakai username membutuhkannya.
+  - Email Admin bisa dibaca publik, dengan alasan yang sama.
+  - Pemain yang sudah login bisa melihat daftar akun, dan secara
+    teknis masih bisa mengubah data room (curang).
+  Menutupnya perlu mengubah struktur data (tahap berikutnya).

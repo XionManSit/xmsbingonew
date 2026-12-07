@@ -8,10 +8,11 @@
 <style>#badgeOnlineMengambang{position:fixed !important;top:6px !important;left:50% !important;transform:translateX(-50%)!important;z-index:999999 !important}</style>
 
 
+<style>[id^="pinLamaAdmin-"],[id^="pinAdmin-"],label.small:has(+ [id^="pinLamaAdmin-"]),label.small:has(+ [id^="pinAdmin-"]){display:none!important}</style>
 </head><body>
 <div id="badgeOnlineMengambang" style="position:fixed;top:6px;left:50%;transform:translateX(-50%);background:#fef08a;color:#111;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:800;z-index:999999;max-width:65vw">⏳ Menghubungkan...</div>
 <div class="salju-natal" id="bgParticles" aria-hidden="true"><span style="left:6%;animation-duration:12s;animation-delay:0s">✨</span><span style="left:20%;animation-duration:15s;animation-delay:2s;font-size:12px">✨</span><span style="left:35%;animation-duration:11s;animation-delay:1s">✨</span><span style="left:50%;animation-duration:14s;animation-delay:3s;font-size:18px">✨</span><span style="left:65%;animation-duration:13s;animation-delay:0.5s">✨</span><span style="left:79%;animation-duration:16s;animation-delay:2.5s;font-size:12px">✨</span><span style="left:90%;animation-duration:12s;animation-delay:1.5s">✨</span></div>
-<div class="wrap"><div id="versiBadge" style="position:fixed;top:6px;right:8px;background:#111;color:#fff;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:800;z-index:999999">VERSI V97</div>
+<div class="wrap"><div id="versiBadge" style="position:fixed;top:6px;right:8px;background:#111;color:#fff;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:800;z-index:999999">VERSI V98</div>
 <div id="popupWA" style="position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:1000001;display:none;align-items:center;justify-content:center;padding:20px"><div style="background:#fff;border-radius:16px;padding:20px;max-width:360px;width:100%;text-align:center"><h3 style="margin:0 0 8px">⚠️ Login Gagal</h3><p id="teksPopupWA" style="margin:0 0 14px;color:#333"></p><a href="https://wa.me/qr/VKA34QOB5H62G1" target="_blank" rel="noopener" style="display:block;background:#25D366;color:#06281a;padding:12px;border-radius:12px;font-weight:800;text-decoration:none">📲 Hubungi Admin via WhatsApp</a><button onclick="tutupPopupWA()" style="background:#111;color:#fff;margin-top:10px">Tutup</button></div></div>
 <div id="popupInfo" style="position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:1000001;display:none;align-items:center;justify-content:center;padding:20px"><div style="background:#fff;border-radius:16px;padding:20px;max-width:360px;width:100%;text-align:center"><h3 style="margin:0 0 8px">ℹ️ Info</h3><p id="teksPopupInfo" style="margin:0 0 14px;color:#333;white-space:pre-line"></p><button onclick="tutupPopupInfo()" style="background:#111;color:#fff">Oke</button></div></div>
 <div id="popupTanya" style="position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:1000001;display:none;align-items:center;justify-content:center;padding:20px"><div style="background:#fff;border-radius:16px;padding:20px;max-width:360px;width:100%;text-align:center"><h3 style="margin:0 0 8px">❓ Konfirmasi</h3><p id="teksPopupTanya" style="margin:0 0 14px;color:#111;white-space:pre-line"></p><div style="display:flex;gap:10px"><button onclick="jawabTanya(false)" style="background:#333;color:#fff;flex:1">Batal</button><button onclick="jawabTanya(true)" style="background:#b00;color:#fff;flex:1">Ya</button></div></div></div>
@@ -38,7 +39,7 @@ document.addEventListener("DOMContentLoaded", ()=>{ syncAuthBingo75(); setTimeou
 <div id="host" class="hidden" style="padding-top:42px"> 
 <span class="status" id="statusHost">( 🟢 )</span>
 <div class="card hidden" id="pemenangHost"><h2>🏆 BINGO! <span id="namaMenangHost"></span> MENANG!</h2><div id="kartuMenangHost" style="font-size:15px;font-weight:800;margin-top:4px"></div></div>
-<div class="card sembunyi-fokus"><b>Kode Room:</b><div class="linkbox" id="kodeRoom"></div>
+<div class="card sembunyi-fokus"><b>Kode Room:</b><div class="linkbox" id="kodeRoom"></div><button onclick="xmsBagikanWA('room')" style="background:#25D366;color:#06281a;width:100%;margin-top:8px;font-weight:800">📲 Bagikan ke WhatsApp</button>
 <div style="display:flex;justify-content:space-between;align-items:center"><b>👥 Daftar Pemain (<span id="jmlPemain">0</span> / 24)</b><button id="btnDaftarPemain" onclick="toggleDaftarPemain()" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto">▲ Minimize</button></div><div id="isiDaftarPemain" style="margin-top:8px"><p class="small">Cek namanya dulu sebelum Kick, biar tidak salah orang.</p><div id="daftarPemain"></div></div></div>
 <div class="card sembunyi-fokus"><div style="display:flex;justify-content:space-between;align-items:center"><b>⏳ Menunggu Persetujuan Host <span id="jmlMenunggu"></span></b><button id="btnMenunggu" onclick="toggleMenunggu()" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto">▼ Tampilkan</button></div><div id="isiMenunggu" style="display:none;margin-top:10px"><p class="small" style="margin:6px 0 0">Pemain baru harus disetujui Host dulu.</p><button id="btnTerimaSemua" onclick="setujuiSemua()" style="background:#15803d;color:#fff">✅ Terima Semua</button><div id="daftarPending" style="margin-top:10px"></div></div></div>
 <div class="card"><div class="small">Angka Terakhir</div><div class="big" id="angkaTerakhir">-</div>
@@ -52,8 +53,7 @@ document.addEventListener("DOMContentLoaded", ()=>{ syncAuthBingo75(); setTimeou
 </div>
 <div id="admin" class="hidden">
 <span class="status" id="statusAdmin">Terhubung ✓ Admin</span>
-<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>👑 ADMIN</b><button id="btnAdminPin" onclick="toggleAdminPin()" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto">▲ Minimize</button></div><div id="isiAdminPin" style="margin-top:10px"><p class="small">Mengatur Host Unlimited. Yang online kelihatan ( 🟢 ) + kode room-nya. Kalau ada Host yang menyalahgunakan, Admin berhak ambil alih / lepas paksa.</p><p class="small">PIN Admin lama:</p><input id="pinAdminLama" type="tel" inputmode="numeric" pattern="[0-9]*" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="PIN Admin lama" style="width:100%;padding:10px;font-size:16px"><p class="small">PIN Admin baru:</p><input id="pinAdminBaru" type="tel" inputmode="numeric" pattern="[0-9]*" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="PIN Admin baru, min 4 angka" style="width:100%;padding:10px;font-size:16px;margin-top:6px"><button onclick="simpanPinAdmin()" style="background:#7c3aed;color:#fff;margin-top:6px">Simpan PIN Admin</button></div></div>
-<div class="card"><b>🔑 Permintaan Reset PIN (Lupa PIN)</b><p class="small">Pemain yang pencet "Lupa PIN?" muncul di sini. Admin pencet "Reset jadi 1234", lalu kasih tahu pemainnya lewat WA biar dia login pakai PIN 1234, terus suruh dia Ganti PIN sendiri.</p><div id="daftarResetPin" class="small">Memuat...</div></div> <div class="card"><b>📊 Statistik Akun & Room</b><p class="small" id="statAdmin">Memuat...</p></div>
+ <div class="card"><b>📊 Statistik Akun & Room</b><p class="small" id="statAdmin">Memuat...</p></div>
 <div class="card"><b>🔍 Cari & Filter Akun</b><input id="cariHostAdmin" type="text" placeholder="Cari username..." oninput="window._cariHost=this.value; refreshAdmin()" style="width:100%;padding:10px;font-size:15px"><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button onclick="setFilterAdmin('all',this)" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto">Semua</button><button onclick="setFilterAdmin('host',this)" style="background:#7c2d12;color:#fff;padding:8px 12px;font-size:13px;width:auto">🎙️ Host</button><button onclick="setFilterAdmin('player',this)" style="background:#2563eb;color:#fff;padding:8px 12px;font-size:13px;width:auto">👤 Pemain</button><button onclick="setFilterAdmin('online',this)" style="background:#15803d;color:#fff;padding:8px 12px;font-size:13px;width:auto">( 🟢 )</button><button onclick="setFilterAdmin('nyangkut',this)" style="background:#b45309;color:#fff;padding:8px 12px;font-size:13px;width:auto">🟡 Kunci Nyangkut</button><button onclick="setFilterAdmin('nonaktif',this)" style="background:#b00;color:#fff;padding:8px 12px;font-size:13px;width:auto">⛔ Nonaktif</button></div><label class="small">Urutkan:</label><select id="urutHostAdmin" onchange="window._urutHost=this.value; refreshAdmin()" style="width:100%;padding:10px;font-size:15px"><option value="nama">Nama A-Z</option><option value="online">Online duluan</option><option value="role">Host duluan</option></select><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button onclick="minimizeSemuaHost(true)" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto">📂 Minimize Semua</button><button onclick="minimizeSemuaHost(false)" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto">📂 Buka Semua</button></div></div>
 <div class="card"><b>📣 Broadcast ke Semua Room</b><p class="small">1 pesan muncul & dibacakan di semua Room yang lagi jalan.</p><input id="pesanBroadcast" type="text" placeholder="Misal: Game istirahat 10 menit ya" style="width:100%;padding:10px;font-size:15px"><button onclick="kirimBroadcast()" style="background:#7c3aed;color:#fff;margin-top:8px">📣 Kirim Broadcast</button><p class="small" id="infoBroadcast"></p></div>
 <div class="card"><b>📜 Log Aktivitas Admin</b><div id="logAdmin" class="small">Belum ada log.</div><button onclick="hapusLogAdmin()" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin-top:6px">🗑️ Hapus Log</button></div>
@@ -81,7 +81,7 @@ document.addEventListener("DOMContentLoaded", ()=>{ syncAuthBingo75(); setTimeou
 </div>
 <script>let serverOffset=0;
 function serverNow(){ try{ if(parent && typeof parent.xmsServerNow==='function') return parent.xmsServerNow(); }catch(e){} return Date.now()+serverOffset; }
-async function syncServerTime(){ try{ let off=await api('GET','/config.json?shallow=true'); if(typeof off==='number') serverOffset=off; }catch(e){} }
+async function syncServerTime(){}
 setTimeout(syncServerTime, 500); setInterval(syncServerTime, 30000);
 const DB = "https://gen-lang-client-0952182913-default-rtdb.asia-southeast1.firebasedatabase.app";
 function _sha256Fallback(ascii){
@@ -441,13 +441,13 @@ if(!await tanya('Ubah role akun "'+u+'" menjadi '+labelRole+'?')) return;
 try{
 var ud = await api('GET','/config/users/'+encodeURIComponent(u)+'.json');
 var hd = await api('GET','/config/hosts/'+encodeURIComponent(u)+'.json');
-var pin = (ud && ud.pin != null) ? String(ud.pin) : (hd ? String(hd.pin) : '1234');
+var pin = (ud && ud.pin) || (hd && hd.pin) || null;
 var nonaktif = !!((ud && ud.nonaktif) || (hd && hd.nonaktif));
-var userObj = {username: u, pin: pin, role: roleBaru, createdAt: (ud && ud.createdAt) || serverNow()};
+var userObj = {...ud, username: u, pin: pin, role: roleBaru, createdAt: (ud && ud.createdAt) || serverNow()};
 if(nonaktif) userObj.nonaktif = true;
 await api('PUT','/config/users/'+encodeURIComponent(u)+'.json', userObj);
 if(roleBaru === 'host'){
-var hostObj = {pin: pin};
+var hostObj = {...hd, username: u, email: (ud && ud.email) || null, authUid: (ud && ud.authUid) || null, pin: pin};
 if(nonaktif) hostObj.nonaktif = true;
 await api('PUT','/config/hosts/'+encodeURIComponent(u)+'.json', hostObj);
 } else {
@@ -470,6 +470,7 @@ refreshAdmin();
 }catch(e){ popupInfo('Gagal lepas kunci: '+e.message); }
 }
 async function tampilkanResetPin(){
+return;
 let dk = document.getElementById('daftarResetPin'); if(!dk) return;
 let req = {};
 try{ req = await api('GET','/config/mintaResetPin.json') || {}; }catch(e){}
@@ -592,12 +593,12 @@ html += '<div style="border:2px solid #111;border-radius:12px;padding:12px;margi
 + (acc.role==='player'
 ? '<button onclick="ubahRoleUserOlehAdmin(\''+u+'\',\'host\')" style="background:#7c2d12;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">⬆️ Jadikan Host</button>'
 : '<button onclick="ubahRoleUserOlehAdmin(\''+u+'\',\'player\')" style="background:#2563eb;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">⬇️ Jadikan Pemain</button>')
-+ '<button onclick="toggleEditAdmin('+idx+',this)" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">✏️ Ubah Username & PIN ▼</button>'
++ '<button onclick="toggleEditAdmin('+idx+',this)" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">✏️ Ubah Username ▼</button>'
 + '</div>'
 + '<div id="editAdmin-'+idx+'" style="display:none;margin-top:8px;padding:10px;background:#f8fafc;border-radius:10px;color:#111">'
 + '<label class="small">Username baru</label><input id="userAdmin-'+idx+'" type="text" value="'+u+'" style="width:100%;padding:10px;font-size:15px">'
 + '<label class="small">PIN lama (kosongkan jika reset Admin)</label><input id="pinLamaAdmin-'+idx+'" type="tel" inputmode="numeric" oninput="this.value=this.value.replace(/\\D/g,\'\')" placeholder="Kosongkan untuk reset" style="width:100%;padding:10px;font-size:15px">'
-+ '<label class="small">PIN baru (kosongkan jika tidak ganti PIN)</label><input id="pinAdmin-'+idx+'" type="tel" inputmode="numeric" oninput="this.value=this.value.replace(/\\D/g,\'\')" value="'+(String(acc.pin||'').startsWith('sha256:')?'':String(acc.pin||''))+'" placeholder="'+(String(acc.pin||'').startsWith('sha256:')?'🔒 Terenkripsi (isi angka baru untuk ubah)':'Minimal 4 angka')+'" style="width:100%;padding:10px;font-size:15px;margin-top:6px">'
++ '<label class="small">PIN baru (kosongkan jika tidak ganti PIN)</label><input id="pinAdmin-'+idx+'" type="tel" inputmode="numeric" oninput="this.value=this.value.replace(/\\D/g,\'\')" value="" placeholder="'+(String(acc.pin||'').startsWith('sha256:')?'🔒 Terenkripsi (isi angka baru untuk ubah)':'Minimal 4 angka')+'" style="width:100%;padding:10px;font-size:15px;margin-top:6px">'
 + '<button onclick="simpanHostOlehAdmin(\''+u+'\','+idx+')" style="background:#15803d;color:#fff;padding:8px 12px;font-size:13px;width:auto">💾 Simpan Perubahan</button>'
 + '</div>'
 + '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">'
@@ -646,14 +647,15 @@ let cekLama = await verifikasiPin(pLama, curAcc && curAcc.pin);
 if(!curAcc || !cekLama.ok){ popupInfo('PIN lama salah. Kosongkan kalau mau reset.'); return; }
 }
 if(uBaru!==uLama && (users[uBaru] || hosts[uBaru])){ popupInfo('Username "'+uBaru+'" sudah dipakai akun lain.'); return; }
-let pinSimpan = pBaru ? (await hashPin(pBaru)) : ((curAcc && curAcc.pin) ? String(curAcc.pin) : (await hashPin('1234')));
+let pinSimpan = pBaru ? (await hashPin(pBaru)) : ((curAcc && curAcc.pin) ? String(curAcc.pin) : null);
 let roleSimpan = (curAcc && curAcc.role) || 'player';
-let newUserObj = {username: uBaru, pin: pinSimpan, role: roleSimpan, createdAt: (curAcc && curAcc.createdAt) || serverNow()};
+let newUserObj = {...curAcc, username: uBaru, pin: pinSimpan, role: roleSimpan, createdAt: (curAcc && curAcc.createdAt) || serverNow()};
 if(curAcc && curAcc.nonaktif) newUserObj.nonaktif = true;
 await api('PUT','/config/users/'+encodeURIComponent(uBaru)+'.json', newUserObj);
 if(uBaru!==uLama) await api('DELETE','/config/users/'+encodeURIComponent(uLama)+'.json');
+if(uBaru!==uLama && newUserObj.email) await api('PUT','/config/emailIndex/'+String(newUserObj.email).trim().toLowerCase().split('@').join('_at_').split('.').join(',').replace(/[^a-z0-9_,-]/g,'_')+'.json', {username:uBaru, uid:newUserObj.authUid||null});
 if(roleSimpan === 'host'){
-let hObj = {pin: pinSimpan}; if(newUserObj.nonaktif) hObj.nonaktif = true;
+let hObj = {...hosts[uLama], username: uBaru, email: newUserObj.email || null, authUid: newUserObj.authUid || null, pin: pinSimpan}; if(newUserObj.nonaktif) hObj.nonaktif = true;
 await api('PUT','/config/hosts/'+encodeURIComponent(uBaru)+'.json', hObj);
 if(uBaru!==uLama) await api('DELETE','/config/hosts/'+encodeURIComponent(uLama)+'.json');
 }
@@ -703,7 +705,7 @@ function tutupPopupInfo(){ let p=document.getElementById('popupInfo'); if(p) p.s
 let _tanyaResolve=null;
 function tanya(pesan){ return new Promise((resolve)=>{ _tanyaResolve=resolve; let el=document.getElementById('teksPopupTanya'); if(el) el.textContent=pesan; let p=document.getElementById('popupTanya'); if(p) p.style.display='flex'; }); }
 function jawabTanya(ya){ let p=document.getElementById('popupTanya'); if(p) p.style.display='none'; let r=_tanyaResolve; _tanyaResolve=null; if(r) r(!!ya); }
-function toggleEditAdmin(idx, btn){ let w=document.getElementById('editAdmin-'+idx); if(!w) return; let buka=w.style.display==='none'; w.style.display=buka?'block':'none'; if(btn) btn.textContent=(buka?'✏️ Ubah Username & PIN ▲':'✏️ Ubah Username & PIN ▼'); }
+function toggleEditAdmin(idx, btn){ let w=document.getElementById('editAdmin-'+idx); if(!w) return; let buka=w.style.display==='none'; w.style.display=buka?'block':'none'; if(btn) btn.textContent=(buka?'✏️ Ubah Username ▲':'✏️ Ubah Username ▼'); }
 function tampilkanPopupAngka(){ let p=document.getElementById('popupAngka'); if(p) p.style.display='block'; }
 function tutupPopupAngka(){ let p=document.getElementById('popupAngka'); if(p) p.style.display='none'; }
 function syncPopupAngka(v){ let el=document.getElementById('isiPopupAngka'); if(!el) return; el.textContent=(v!=null ? v : '-'); if(v==null){ el.style.color=''; return; } let n=parseInt(String(v).split('-').pop()); let w=warnaBolaBingo(n); if(w) el.style.color=w.teksPopup; }
@@ -1100,7 +1102,8 @@ if(_roomSSE && _roomSSERoom === roomId) return;
 stopRoomStream75();
 _roomSSERoom = roomId;
 try{
-let es = new EventSource(DB + '/rooms/' + encodeURIComponent(roomId) + '.json');
+let es = new EventSource(DB + parent.xmsDenganToken('/rooms/' + encodeURIComponent(roomId) + '.json'));
+es.addEventListener('auth_revoked', function(){ es.onerror(); });
 _roomSSE = es;
 es.addEventListener('put', function(ev){
 try{
@@ -2288,6 +2291,13 @@ setInterval(xmsBingoHuruf,1000);setInterval(xmsProgress,1000);</script>
 <style id="xmsSembunyiBadgeVersi">#versiBadge{display:none!important}</style>
 
 <style id="xmsSembunyiMenuLama">#menuMelayang{display:none!important}</style>
+<script>function xmsBagikanWA(jenis){
+var kode = (document.getElementById(jenis === 'multi' ? 'labelKodeRoom' : 'kodeRoom').textContent || '').trim();
+if(!/^\d+$/.test(kode)) return;
+var dasar = parent.location.origin + parent.location.pathname;
+var teks = 'Ayo main XMS Bingo! Kode Room: ' + kode + '\n' + dasar + '?' + (jenis === 'multi' ? 'multi' : 'room') + '=' + kode;
+window.open('https://wa.me/?text=' + encodeURIComponent(teks), '_blank');
+}</script>
 </body></html>
 <script>window.xmsCekKembaliRoom = async function(){
 try{

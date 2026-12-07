@@ -1,0 +1,69 @@
+{
+  "rules": {
+    "config": {
+      "admin": {
+        "email": {
+          ".read": true
+        }
+      },
+      "users": {
+        ".read": "auth != null && auth.token.email_verified == true",
+        "$u": {
+          ".read": true,
+          ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || (auth != null && newData.exists() && newData.child('email').val() == auth.token.email && (newData.child('authUid').val() == auth.uid || newData.child('authUid').val() == data.child('authUid').val()) && (data.exists() ? (((data.child('authUid').val() == auth.uid || data.child('email').val() == auth.token.email) || (!data.child('email').exists() && data.child('role').val() != 'admin')) && newData.child('role').val() == data.child('role').val() && newData.child('nonaktif').val() == data.child('nonaktif').val()) : newData.child('role').val() == 'player' && !newData.child('nonaktif').exists()))"
+        }
+      },
+      "hosts": {
+        ".read": "auth != null && auth.token.email_verified == true",
+        "$u": {
+          ".read": true,
+          ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || (auth != null && data.exists() && newData.exists() && (data.child('authUid').val() == auth.uid || data.child('email').val() == auth.token.email) && newData.child('role').val() == data.child('role').val() && newData.child('nonaktif').val() == data.child('nonaktif').val())"
+        }
+      },
+      "emailIndex": {
+        "$k": {
+          ".read": true,
+          ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || (auth != null && (!data.exists() || data.child('uid').val() == auth.uid) && (!newData.exists() || newData.child('uid').val() == auth.uid))"
+        }
+      },
+      "userAktif": {
+        ".read": "auth != null",
+        "$u": {
+          ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || (auth != null && $u != 'admin' && (root.child('config/users/' + $u + '/authUid').val() == auth.uid || root.child('config/users/' + $u + '/email').val() == auth.token.email || root.child('config/hosts/' + $u + '/email').val() == auth.token.email))"
+        }
+      },
+      "hostAktif": {
+        ".read": "auth != null && auth.token.email_verified == true",
+        "$u": {
+          ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || (auth != null && $u != 'admin' && (root.child('config/users/' + $u + '/authUid').val() == auth.uid || root.child('config/users/' + $u + '/email').val() == auth.token.email || root.child('config/hosts/' + $u + '/email').val() == auth.token.email))"
+        }
+      },
+      "broadcast": {
+        ".read": "auth != null && auth.token.email_verified == true",
+        ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())"
+      },
+      "kunciLogin": {
+        "$u": {
+          ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())"
+        }
+      },
+      "mintaResetPin": {
+        "$u": {
+          ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())"
+        }
+      }
+    },
+    "rooms": {
+      ".read": "auth != null && auth.token.email_verified == true",
+      "$id": {
+        ".write": "auth != null && auth.token.email_verified == true"
+      }
+    },
+    "rooms-multi": {
+      ".read": "auth != null && auth.token.email_verified == true",
+      "$id": {
+        ".write": "auth != null && auth.token.email_verified == true"
+      }
+    }
+  }
+}

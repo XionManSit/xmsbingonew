@@ -1,4 +1,4 @@
-XMS BINGO - V68
+XMS BINGO - V98
 ===============
 Link: https://xionmansit.github.io/xmsbingonew/
 
@@ -31,7 +31,7 @@ CATATAN INI:
 CARA UPLOAD:
   1. Upload ke-14 file di atas ke GitHub (timpa file lama).
   2. Jangan hapus file lain yang sudah ada di repo.
-  3. Buka link, cek badge "VERSI V97" di halaman.
+  3. Buka link, cek badge "VERSI V98" di halaman.
   4. Kalau masih muncul versi lama, tutup tab lalu buka lagi
      (atau hapus cache browser) - Service Worker akan update sendiri.
 
@@ -62,3 +62,8 @@ RIWAYAT VERSI:
         Host / pembuat room -> peringatan HAPUS ROOM,
         pemain -> peringatan KELUAR ROOM. Jawab Tidak =
         tetap di room. Multi dapat popup tanya baru.
+  V98 = Halaman dimuat saat dibuka (lebih ringan), database
+        pakai token login, tombol jadi Admin & reset PIN
+        dihapus, Cara Main disamakan, tombol Bagikan ke
+        WhatsApp, ubah role tidak lagi menghapus email akun.
+        WAJIB: pasang database.rules.json (lihat PANDUAN V98).
