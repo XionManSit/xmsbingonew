@@ -11,7 +11,7 @@
 <body>
 <div class="salju-natal" id="bgParticles" aria-hidden="true"><span style="left:6%;animation-duration:12s;animation-delay:0s">✨</span><span style="left:20%;animation-duration:15s;animation-delay:2s;font-size:12px">✨</span><span style="left:35%;animation-duration:11s;animation-delay:1s">✨</span><span style="left:50%;animation-duration:14s;animation-delay:3s;font-size:18px">✨</span><span style="left:65%;animation-duration:13s;animation-delay:0.5s">✨</span><span style="left:79%;animation-duration:16s;animation-delay:2.5s;font-size:12px">✨</span><span style="left:90%;animation-duration:12s;animation-delay:1.5s">✨</span></div>
 <div id="badgeOnlineMengambang" style="position:fixed;top:6px;left:50%;transform:translateX(-50%);background:#fef08a;color:#111;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:800;z-index:999999;max-width:65vw">⏳ Menghubungkan...</div>
-<div id="versiBadge" style="position:fixed;top:6px;right:8px;background:#111;color:#fff;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:800;z-index:999999">VERSI V98</div>
+<div id="versiBadge" style="position:fixed;top:6px;right:8px;background:#111;color:#fff;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:800;z-index:999999">VERSI V104</div>
 <div class="wrap">
 <h1 class="judul-utama xmsV37Judul" style="text-align:center;margin:30px 0 2px">XMS Bingo</h1>
 <p class="sub-utama" style="text-align:center;margin:0 0 6px;font-weight:700">Main Bingo Bareng — Gampang & Seru! 🎉</p><p id="xmsV37Ketik" aria-hidden="true"></p>
@@ -44,7 +44,7 @@
 </div></div></div>
 <div id="modalDaftar" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9999;display:none;align-items:center;justify-content:center;padding:16px" onclick="if(event.target===this) tutupPopupDaftar()"><div style="width:100%;max-width:400px;max-height:92vh;overflow:auto;position:relative"><button onclick="tutupPopupDaftar()" style="position:absolute;top:8px;right:8px;z-index:2;background:#111;color:#fff;border:0;border-radius:999px;width:32px;height:32px;font-size:16px;cursor:pointer;font-weight:800">✕</button><div class="card" style="border-radius:18px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.5)">
 <b>📝 DAFTAR</b> <span style="font-size:11px;background:#111;color:#fff;border-radius:6px;padding:2px 6px;vertical-align:middle">V28</span>
-<p class="small" style="margin:6px 0">DAFTAR pakai Email buat verifikasi + Username + Password.</p>
+<p class="small" style="margin:6px 0">DAFTAR pakai Email + Username + Password. Verifikasi email boleh nanti lewat Profil.</p>
 <label for="emailDaftar">Email</label>
 <input id="emailDaftar" type="email" autocomplete="email" placeholder="contoh: budi@gmail.com">
 <label for="daftarUser">Username di Game</label>
@@ -65,7 +65,7 @@ Kalau link belum sampai, tunggu hitungan mundur 30 detik lalu klik <b>Kirim Ulan
 <div style="display:flex;gap:6px;margin-top:6px">
 
 </div>
-<p class="small" style="margin:8px 0 0">Habis daftar, buka email kamu (cek juga folder Spam) lalu klik link verifikasinya. Akun yang belum verifikasi belum bisa masuk.</p>
+<p class="small" style="margin:8px 0 0">Isi email yang benar, dipakai kalau lupa password.</p>
 </div></div></div>
 <div id="modalLupa" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9999;display:none;align-items:center;justify-content:center;padding:16px" onclick="if(event.target===this) tutupPopupLupa()"><div style="width:100%;max-width:400px;max-height:92vh;overflow:auto;position:relative"><button onclick="tutupPopupLupa()" style="position:absolute;top:8px;right:8px;z-index:2;background:#111;color:#fff;border:0;border-radius:999px;width:32px;height:32px;font-size:16px;cursor:pointer;font-weight:800">✕</button><div class="card" style="border-radius:18px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.5)">
 <b>🔑 LUPA PASSWORD</b> <span style="font-size:11px;background:#111;color:#fff;border-radius:6px;padding:2px 6px;vertical-align:middle">V28</span>
@@ -389,7 +389,7 @@ renderTampilanUser(u);
 renderTampilanUser(u);
 }
 }
-async function xmsPulihkanDariFirebase(){ try{ var u=null; try{ u=parent.getAuthUser(); }catch(e){} if(u && u.username) return; if(typeof firebase==='undefined' || !firebase.auth) return; var cu=firebase.auth().currentUser; if(!cu || !cu.email) return; try{ await cu.reload(); }catch(e){ return; } if(!cu.emailVerified) return; var email=String(cu.email).trim().toLowerCase(); var adm=null; try{ adm=await xmsCekAdminEmail(email); }catch(e){} if(adm){ var devIdAdm=getDeviceId(); try{ await apiReq('PUT','/config/userAktif/admin.json',{username:'admin',role:'admin',deviceId:devIdAdm,waktu:serverNow(),lewatEmail:true,email:email}); }catch(e){} try{ parent.setAuthUser({username:'admin',role:'admin',email:email,lewatEmail:true,loginAt:serverNow(),dipulihkan:true}); }catch(e){} pulihkanSesiLanding(); return; } var idx=null; try{ idx=await apiReq('GET','/config/emailIndex/'+xmsEmailKey(email)+'.json'); }catch(e){} var user=(idx && idx.username) ? String(idx.username).toLowerCase() : ''; if(!user) return; var ud=null, hd=null; try{ ud=await apiReq('GET','/config/users/'+encodeURIComponent(user)+'.json'); }catch(e){} try{ hd=await apiReq('GET','/config/hosts/'+encodeURIComponent(user)+'.json'); }catch(e){} if(!ud && !hd) return; if((ud && ud.nonaktif) || (hd && hd.nonaktif)) return; var role=(ud && ud.role) ? ud.role : (hd ? 'host' : 'player'); if(role==='host') role='player'; try{ parent.setAuthUser({username:user,role:role,email:email,lewatEmail:true,loginAt:serverNow(),dipulihkan:true}); }catch(e){} pulihkanSesiLanding(); }catch(e){} }
+async function xmsPulihkanDariFirebase(){ try{ var u=null; try{ u=parent.getAuthUser(); }catch(e){} if(u && u.username) return; if(typeof firebase==='undefined' || !firebase.auth) return; var cu=firebase.auth().currentUser; if(!cu || !cu.email) return; try{ await cu.reload(); }catch(e){ return; }  var email=String(cu.email).trim().toLowerCase(); var adm=null; try{ adm=await xmsCekAdminEmail(email); }catch(e){} if(adm && !cu.emailVerified) return; if(adm){ var devIdAdm=getDeviceId(); try{ await apiReq('PUT','/config/userAktif/admin.json',{username:'admin',role:'admin',deviceId:devIdAdm,waktu:serverNow(),lewatEmail:true,email:email}); }catch(e){} try{ parent.setAuthUser({username:'admin',role:'admin',email:email,lewatEmail:true,loginAt:serverNow(),dipulihkan:true}); }catch(e){} pulihkanSesiLanding(); return; } var idx=null; try{ idx=await apiReq('GET','/config/emailIndex/'+xmsEmailKey(email)+'.json'); }catch(e){} var user=(idx && idx.username) ? String(idx.username).toLowerCase() : ''; if(!user) return; var ud=null, hd=null; try{ ud=await apiReq('GET','/config/users/'+encodeURIComponent(user)+'.json'); }catch(e){} try{ hd=await apiReq('GET','/config/hosts/'+encodeURIComponent(user)+'.json'); }catch(e){} if(!ud && !hd) return; if((ud && ud.nonaktif) || (hd && hd.nonaktif)) return; var role=(ud && ud.role) ? ud.role : (hd ? 'host' : 'player'); if(role==='host') role='player'; try{ parent.setAuthUser({username:user,role:role,email:email,lewatEmail:true,loginAt:serverNow(),dipulihkan:true}); }catch(e){} pulihkanSesiLanding(); }catch(e){} }
 try{ if(typeof firebase!=='undefined' && firebase.auth) firebase.auth().onAuthStateChanged(function(){ xmsPulihkanDariFirebase(); }); }catch(e){}
 pulihkanSesiLanding();
 async function hitungOnlineLanding(){
@@ -413,7 +413,7 @@ async function apiLanding(path){ try{ if(parent && typeof parent.xmsApi==='funct
 let r=await fetch(DB+path, {cache:'no-store'}); if(!r.ok) throw new Error('HTTP '+r.status); let t=await r.text(); return t ? JSON.parse(t) : null;
 }
 var _bannerDitutupVersi = 0;
-let _versiApp = (function(){ var v = 52; try{ var mm = document.querySelector('meta[name="xms-versi"]'); if(mm) v = Math.max(v, parseInt(mm.content, 10) || 0); var bd = document.body.innerText.match(/VERSI V(\d+)/); if(bd) v = Math.max(v, parseInt(bd[1], 10) || 0); }catch(e){} return v; })(); // V98: ambil nilai TERBESAR meta vs badge, jadi kalau salah satu ketinggalan tidak bikin banner ngaco
+let _versiApp = (function(){ var v = 52; try{ var mm = document.querySelector('meta[name="xms-versi"]'); if(mm) v = Math.max(v, parseInt(mm.content, 10) || 0); var bd = document.body.innerText.match(/VERSI V(\d+)/); if(bd) v = Math.max(v, parseInt(bd[1], 10) || 0); }catch(e){} return v; })(); // V104: ambil nilai TERBESAR meta vs badge, jadi kalau salah satu ketinggalan tidak bikin banner ngaco
 function tampilkanBannerUpdate(v){ if(v <= _bannerDitutupVersi) return;
 let b = document.getElementById('bannerUpdate');
 if(b){ b.style.display='block'; b.innerHTML = '🆕 Ada update baru (V'+v+')! <button onclick="updateAplikasi(this)" style="background:#111;color:#fff;padding:6px 12px;font-size:14px;width:auto;margin:0 0 0 8px;border-radius:8px;border:0">Update Sekarang</button> <button onclick="tutupBannerUpdate('+v+')" style="background:transparent;color:#111;padding:6px 8px;font-size:14px;width:auto;margin:0 0 0 4px;border:0;font-weight:900">✕</button>'; }
@@ -468,6 +468,7 @@ document.addEventListener(ev, pingParentActivity, {passive: true, capture: true}
 })();
 function xmsTerimaStatusOnline(online){ try{ var bf=document.getElementById('badgeOnlineMengambang'); if(bf){ bf.textContent = online ? '( 🟢 )' : '( 🔴 )'; } var e1=document.getElementById('onlineBingo75'); if(e1) e1.textContent = online ? '🟢' : '🔴'; var e2=document.getElementById('onlineMulti'); if(e2) e2.textContent = online ? '🟢' : '🔴'; }catch(e){} }
 
+var _sambutanLanjutan = null;
 function tampilSambutan(nama, role){
 tutupEmailPopup();
 var j = document.getElementById('sambJudul');
@@ -612,18 +613,13 @@ if((cekUser || cekHost) && !(cekUser && !cekUser.email) && !(cekHost && !cekHost
 xmsTampilPesanEmail('Username "' + user + '" sudah dipakai orang lain.', false); return;
 }
 var cred = await firebase.auth().createUserWithEmailAndPassword(email, pass);
-try{ await cred.user.sendEmailVerification(); }catch(e){}
 var profil = { username: user, email: email, authUid: cred.user.uid, emailVerified: false, role: 'player', createdAt: serverNow(), lewatEmail: true };
 if(cekUser && !cekUser.email){ profil = Object.assign({}, cekUser, profil); }
 await apiReq('PUT', '/config/users/' + encodeURIComponent(user) + '.json', profil);
 await apiReq('PUT', '/config/emailIndex/' + xmsEmailKey(email) + '.json', { username: user, uid: cred.user.uid });
 try{ await firebase.auth().signOut(); }catch(e){}
 document.getElementById('daftarPass').value = '';
-_xmsDaftarTerakhir = {email: email, pass: pass};
-var pw = document.getElementById('peringatanVerifDaftar'); if(pw) pw.style.display = 'block';
-var pe = document.getElementById('emailVerifDaftar'); if(pe) pe.textContent = email;
-xmsMulaiCooldownKirimUlang(30);
-xmsTampilPesanEmail('✅ Pendaftaran berhasil! Buka email ' + email + ' (cek juga Spam) lalu klik link verifikasinya. Setelah itu klik MASUK.', true);
+xmsTampilPesanEmail('✅ Pendaftaran berhasil! Tutup jendela ini lalu klik MASUK.', true);
 }catch(e){ xmsTampilPesanEmail(xmsPesanErrorAuth(e), false);
 }finally{ btn.disabled = false; btn.textContent = '📝 DAFTAR'; }
 }
@@ -645,10 +641,11 @@ return '';
 }
 async function xmsMasukEmail(){ sembunyikanAlertAuth(); if(!xmsInitAuth()) return; var user = (document.getElementById('masukUser').value || '').trim().toLowerCase().replace(/[^a-z0-9_]/g,''); var pass = document.getElementById('masukPass').value || ''; if(!user || !pass){ xmsTampilPesanEmail('Isi username & password dulu.', false); return; } var btn = document.getElementById('btnMasukEmail'); btn.disabled = true; btn.textContent = '⏳ Mengecek...'; try{ var email = await xmsCariEmailDariUsername(user); if(!email){ xmsTampilPesanEmail('Username "' + user + '" belum terdaftar. Klik DAFTAR dulu.', false); return; } var cred = await firebase.auth().signInWithEmailAndPassword(email, pass);
 var fu = cred.user;
-if(!fu.emailVerified){
+var admEmail = await xmsCekAdminEmail(email);
+if(admEmail && !fu.emailVerified){
 try{ await fu.sendEmailVerification(); }catch(e){}
 try{ await firebase.auth().signOut(); }catch(e){}
-xmsTampilPesanEmail('📧 Email belum terverifikasi. Link baru sudah dikirim ke ' + email + '. Buka email (cek Spam), klik link-nya, lalu masuk lagi.', false);
+xmsTampilPesanEmail('Akun Admin wajib verifikasi. Link sudah dikirim ke email Admin, klik lalu masuk lagi.', false);
 return;
 }
 var adm = await xmsCekAdminEmail(email);
@@ -703,7 +700,7 @@ xmsTampilPesanEmail('Profil diperbaiki. Melanjutkan masuk...', true);
 }
 if((uData && uData.nonaktif) || (hData && hData.nonaktif)){ xmsTampilPesanEmail('Akun ini dinonaktifkan Admin.', false); return; }
 var role = (hData && hData.role) || (uData && uData.role) || 'player';
-if(uData && !uData.emailVerified){
+if(uData && !uData.emailVerified && fu.emailVerified){
 uData.emailVerified = true; uData.email = email;
 await apiReq('PUT', '/config/users/' + encodeURIComponent(user) + '.json', uData);
 }
@@ -882,6 +879,7 @@ confettiBurst();
 bingoMo.observe(bingoEl, {attributes:true, attributeFilter:['style']});
 }
 function watchSisa(sel){
+return;
 var el = $(sel); if(!el) return;
 var last = parseInt(el.textContent, 10);
 if(isNaN(last)) last = 0;
@@ -979,7 +977,8 @@ var el = document.getElementById('xmsV37Ketik');
 var kalimat = ['Selamat datang di XMS Bingo...', 'Main Bingo bareng teman - gampang & seru!', 'Daftar dulu, lalu raih BINGO!'];
 var ki = 0, ci = 0, hapus = false;
 (function ketik(){
-if(!el) return;
+if(el) el.textContent = kalimat[1];
+return;
 var teks = kalimat[ki];
 if(!hapus){ ci++; el.textContent = teks.slice(0, ci); if(ci >= teks.length){ hapus = true; setTimeout(ketik, 1800); return; } setTimeout(ketik, 55); }
 else{ ci--; el.textContent = teks.slice(0, ci); if(ci <= 0){ hapus = false; ki = (ki + 1) % kalimat.length; setTimeout(ketik, 400); return; } setTimeout(ketik, 22); }
@@ -1095,4 +1094,5 @@ function tutupPopupCaraMain(){ var m = document.getElementById("modalCaraMain");
 <style id="xmsSembunyiMenuLama">#menuMelayang{display:none!important}</style>
 <div id="modalSambutan" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9999;display:none;align-items:center;justify-content:center;padding:16px" onclick="if(event.target===this) tutupSambutan()"><div style="background:#fff;color:#111;border-radius:18px;padding:22px;width:100%;max-width:360px;box-shadow:0 20px 60px rgba(0,0,0,.5);text-align:center"><h3 id="sambJudul" style="margin:0 0 8px">Selamat Datang!</h3><p id="sambIsi" class="small" style="margin:0"></p><button onclick="tutupSambutan()" style="background:#111;color:#fff;padding:12px;font-size:15px;font-weight:800;border:0;border-radius:10px;cursor:pointer;margin-top:14px;width:100%">✅ Lanjut Main</button></div></div>
 <div id="modalEmailPopup" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9999;display:none;align-items:center;justify-content:center;padding:16px" onclick="if(event.target===this) tutupEmailPopup()"><div style="background:#fff;color:#111;border-radius:18px;padding:22px;width:100%;max-width:360px;box-shadow:0 20px 60px rgba(0,0,0,.5);text-align:center"><div id="emailPopupIkon" style="font-size:40px">✅</div><p id="emailPopupIsi" class="small" style="margin:8px 0 0"></p><button onclick="tutupEmailPopup()" style="background:#111;color:#fff;padding:12px;font-size:15px;font-weight:800;border:0;border-radius:10px;cursor:pointer;margin-top:14px;width:100%">✅ Mengerti</button></div></div>
+<script src="xms-hemat.js?v=104"></script>
 </body></html>

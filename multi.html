@@ -8,7 +8,7 @@
 <body>
 <div class="salju-natal" id="bgParticles" aria-hidden="true"><span style="left:6%;animation-duration:12s;animation-delay:0s">✨</span><span style="left:20%;animation-duration:15s;animation-delay:2s;font-size:12px">✨</span><span style="left:35%;animation-duration:11s;animation-delay:1s">✨</span><span style="left:50%;animation-duration:14s;animation-delay:3s;font-size:18px">✨</span><span style="left:65%;animation-duration:13s;animation-delay:0.5s">✨</span><span style="left:79%;animation-duration:16s;animation-delay:2.5s;font-size:12px">✨</span><span style="left:90%;animation-duration:12s;animation-delay:1.5s">✨</span></div>
 <div id="badgeOnlineMengambang" style="position:fixed;top:6px;left:50%;transform:translateX(-50%);background:#fef08a;color:#111;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:800;z-index:999999;max-width:65vw">⏳ Menghubungkan...</div>
-<div id="versiBadge" style="position:fixed;top:6px;right:8px;background:#111;color:#fff;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:800;z-index:999999">VERSI V98</div>
+<div id="versiBadge" style="position:fixed;top:6px;right:8px;background:#111;color:#fff;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:800;z-index:999999">VERSI V104</div>
 <div class="wrap">
 <h1 style="text-align:center;margin:8px 0 2px">XMS Bingo</h1><p style="text-align:center;margin:0 0 2px;font-weight:700">Main Bingo Bareng — Gampang & Seru! 🎉</p>
 <div class="hero-bola"><span>B</span><span>I</span><span>N</span><span>G</span><span>O</span></div>
@@ -163,7 +163,7 @@ try{ if(parent && typeof parent.showView==='function') parent.showView('multi', 
 }catch(e){}
 }
 setTimeout(pulihkanPemainMulti, 250);
-// V98: Wake Lock di Multi - layar dijaga tetap menyala saat main (sama seperti Bingo 75)
+// V104: Wake Lock di Multi - layar dijaga tetap menyala saat main (sama seperti Bingo 75)
 function mintaWakeLock(){ try{ var _wl=document.getElementById('infoWakeLock'); if(!_wl){ var _mm=document.getElementById('menuMelayang'); if(_mm){ _wl=document.createElement('div'); _wl.id='infoWakeLock'; _wl.style.cssText='font-size:11px;font-weight:800;margin-top:6px;color:#4ade80'; _mm.appendChild(_wl); } } if(_wl){ _wl.textContent = ('wakeLock' in navigator) ? '🔆 Layar dijaga tetap menyala (Wake Lock aktif)' : '⚠️ Browser ini tidak mendukung Wake Lock — layar bisa mati sendiri'; } }catch(e){} try{ if(parent && typeof parent.xmsMintaWakeLock==='function'){ parent.xmsMintaWakeLock(); return; } }catch(e){} }
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) mintaWakeLock(); });
 document.addEventListener('pointerdown', ()=>{ mintaWakeLock(); });
@@ -719,6 +719,7 @@ confettiBurst();
 bingoMo.observe(bingoEl, {attributes:true, attributeFilter:['style']});
 }
 function watchSisa(sel){
+return;
 var el = $(sel); if(!el) return;
 var last = parseInt(el.textContent, 10);
 if(isNaN(last)) last = 0;
@@ -1347,6 +1348,7 @@ var dasar = parent.location.origin + parent.location.pathname;
 var teks = 'Ayo main XMS Bingo! Kode Room: ' + kode + '\n' + dasar + '?' + (jenis === 'multi' ? 'multi' : 'room') + '=' + kode;
 window.open('https://wa.me/?text=' + encodeURIComponent(teks), '_blank');
 }</script>
+<script src="xms-hemat.js?v=104"></script>
 </body>
 </html>
 <div id="popupTanyaMulti" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:1000000;align-items:center;justify-content:center;padding:16px"><div style="background:#fff;color:#111;border-radius:16px;padding:18px;max-width:360px;width:100%;text-align:center"><b id="teksPopupTanyaMulti" style="font-size:15px">Yakin?</b><div style="display:flex;gap:8px;margin-top:14px"><button onclick="jawabTanyaMulti(true)" style="background:#b00;color:#fff;flex:1;padding:11px;border-radius:10px;font-weight:800;cursor:pointer">Ya</button><button onclick="jawabTanyaMulti(false)" style="background:#111;color:#fff;flex:1;padding:11px;border-radius:10px;font-weight:800;cursor:pointer">Tidak</button></div></div></div>

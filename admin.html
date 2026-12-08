@@ -542,6 +542,7 @@ confettiBurst();
 bingoMo.observe(bingoEl, {attributes:true, attributeFilter:['style']});
 }
 function watchSisa(sel){
+return;
 var el = $(sel); if(!el) return;
 var last = parseInt(el.textContent, 10);
 if(isNaN(last)) last = 0;
@@ -649,4 +650,5 @@ function xmsWaktuRelatif(){try{var el=document.getElementById('logAdmin');if(!el
 setInterval(xmsRingkas,2000);setInterval(xmsWaktuRelatif,3000);</script>
 
 <style id="xmsSembunyiPilLama">#badgeOnlineMengambang{display:none!important}</style>
+<script src="xms-hemat.js?v=104"></script>
 </body></html>

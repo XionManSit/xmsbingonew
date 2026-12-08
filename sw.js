@@ -1,4 +1,4 @@
-var CACHE_NAMA = 'xms-bingo-v98';
+var CACHE_NAMA = 'xms-bingo-v104';
 var FILE_INTi = [
 'index.html',
 'landing.html',
@@ -10,7 +10,8 @@ var FILE_INTi = [
 'logo.png',
 'favicon.ico',
 'manifest.json',
-'404.html'
+'404.html',
+'xms-hemat.js'
 ];
 self.addEventListener('install', function(e){
 e.waitUntil(
