@@ -72,4 +72,7 @@ RIWAYAT VERSI:
         aturan database: hanya Host yang boleh ubah angka room.
   V107 = Perbaikan error kode, tombol emoji rusak dihapus, tampilan
         Beranda & Multi dirapikan, panel Admin dobel di Bingo 75 dibuang,
-        logo dikecilkan. Aturan database tetap pakai "Aturan Database V105".
+        logo dikecilkan. Aturan database tetap pakai "Aturan Database V108" (BARU, wajib diganti).
+  V108 = Alat Admin baru: tutup/buka pendaftaran, cek dan hapus room macet,
+        statistik akun baru. WAJIB ganti aturan database ke "Aturan Database V108".
+  Catatan: icon-192.png dan icon-512.png dipakai untuk "Pasang Aplikasi" (manifest.json).
