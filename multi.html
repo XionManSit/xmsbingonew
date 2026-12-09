@@ -8,22 +8,23 @@
 <body>
 <div class="salju-natal" id="bgParticles" aria-hidden="true"><span style="left:6%;animation-duration:12s;animation-delay:0s">✨</span><span style="left:20%;animation-duration:15s;animation-delay:2s;font-size:12px">✨</span><span style="left:35%;animation-duration:11s;animation-delay:1s">✨</span><span style="left:50%;animation-duration:14s;animation-delay:3s;font-size:18px">✨</span><span style="left:65%;animation-duration:13s;animation-delay:0.5s">✨</span><span style="left:79%;animation-duration:16s;animation-delay:2.5s;font-size:12px">✨</span><span style="left:90%;animation-duration:12s;animation-delay:1.5s">✨</span></div>
 <div id="badgeOnlineMengambang" style="position:fixed;top:6px;left:50%;transform:translateX(-50%);background:#fef08a;color:#111;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:800;z-index:999999;max-width:65vw">⏳ Menghubungkan...</div>
-<div id="versiBadge" style="position:fixed;top:6px;right:8px;background:#111;color:#fff;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:800;z-index:999999">VERSI V104</div>
+<div id="versiBadge" style="position:fixed;top:6px;right:8px;background:#111;color:#fff;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:800;z-index:999999">VERSI V107</div>
 <div class="wrap">
-<h1 style="text-align:center;margin:8px 0 2px">XMS Bingo</h1><p style="text-align:center;margin:0 0 2px;font-weight:700">Main Bingo Bareng — Gampang & Seru! 🎉</p>
+<h1 style="text-align:center;margin:44px 0 2px">XMS Bingo</h1><p style="text-align:center;margin:0 0 2px;font-weight:700">Main Bingo Bareng — Gampang & Seru! 🎉</p>
 <div class="hero-bola"><span>B</span><span>I</span><span>N</span><span>G</span><span>O</span></div>
 <div id="home">
-<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px">🎮 Mulai Bermain</b><button id="btnMulaiMain" onclick="toggleMulaiMain()" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto">▲ Minimize</button></div><div id="isiMulaiMain" style="margin-top:10px"><button onclick="bukaPopupBuatRoom()" style="background:#15803d;color:#fff;width:100%">➕ Buat Room (PvP)</button><p class="small" style="margin:6px 0 0">Buat room baru, tentukan Kode Room sendiri (angka, max 6 digit), bagikan ke teman. Kamu dapat giliran pertama.</p><button onclick="bukaPopupGabungRoom()" style="background:#111;color:#fff;width:100%;margin-top:10px">🚪 Gabung Room (PvP)</button><p class="small" style="margin:6px 0 0">Masukkan nama + Kode Room dari temanmu.</p></div></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>🎮 Cara Bermain</b><button id="btnCaraMain" onclick="toggleCaraMain()" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto">▶️ Lihat</button></div><div id="isiCaraMain" style="display:none;margin-top:8px"><p class="small" style="margin:0">1️⃣ Isi nama, pencet <b>Buat Room</b> (dapat Kode Room) atau <b>Gabung Room</b> (isi Kode Room).<br>2️⃣ Tunggu <b>2 pemain</b> (maks 4).<br>3️⃣ <b>Giliran main bergantian!</b> Kalau giliran kamu, <b>pilih 1 angka di kartumu</b> (yang belum keluar). Angka itu keluar & ketanda di kartu semua orang, lalu giliran pindah ke pemain berikutnya.<br>4️⃣ Kalau kamu <b>tidak pilih dalam 15 detik</b>, sistem pilih otomatis buat kamu.<br>5️⃣ Dapat <b>1 garis</b> (mendatar / tegak / diagonal) → <b>1 huruf BINGO</b> kecoret. Dapat <b>5 garis</b> (semua huruf B-I-N-G-O kecoret) = <b>BINGO, menang!</b> 🏆<br>6️⃣ <b>Tidak ada Host</b> — semua pemain sama, Player vs Player.</p></div></div>
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px">🎮 Mulai Bermain</b><button id="btnMulaiMain" onclick="toggleMulaiMain()" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto">▲ Minimize</button></div><div id="isiMulaiMain" style="margin-top:10px"><button onclick="bukaPopupBuatRoom()" style="background:#15803d;color:#fff;width:100%">➕ Buat Room (PvP)</button><p class="small" style="margin:6px 0 0">Buat room baru, tentukan Kode Room sendiri (angka, max 6 digit), bagikan ke teman. Kamu dapat giliran pertama.</p><button onclick="bukaPopupGabungRoom()" style="background:#111;color:#fff;width:100%;margin-top:10px">🚪 Gabung Room (PvP)</button><p class="small" style="margin:6px 0 0">Masukkan Kode Room dari temanmu.</p></div></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>🎮 Cara Bermain</b><button id="btnCaraMain" onclick="toggleCaraMain()" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto">▶️ Lihat</button></div><div id="isiCaraMain" style="display:none;margin-top:8px"><p class="small" style="margin:0">1️⃣ Isi nama, pencet <b>Buat Room</b> (dapat Kode Room) atau <b>Gabung Room</b> (isi Kode Room).<br>2️⃣ Tunggu <b>2 pemain</b> (maks 4).<br>3️⃣ <b>Giliran main bergantian!</b> Kalau giliran kamu, <b>pilih 1 angka di kartumu</b> (yang belum keluar). Angka itu keluar & ketanda di kartu semua orang, lalu giliran pindah ke pemain berikutnya.<br>4️⃣ Kalau kamu <b>tidak pilih dalam 15 detik</b>, sistem pilih otomatis buat kamu.<br>5️⃣ Dapat <b>1 garis</b> (mendatar / tegak / diagonal) → <b>1 huruf BINGO</b> kecoret. Dapat <b>5 garis</b> (semua huruf B-I-N-G-O kecoret) = <b>BINGO, menang!</b> 🏆<br>6️⃣ <b>Tidak ada Host</b> — semua pemain sama, Player vs Player.</p></div></div>
 <div class="card"><b>🎮 Contoh Game Bingo Multi Player</b><div class="contoh-bingo"><div class="c kena">3</div><div class="c kena">18</div><div class="c kena">7</div><div class="c kena">24</div><div class="c kena">11</div><div class="c kena">15</div><div class="c">2</div><div class="c">20</div><div class="c">9</div><div class="c">25</div><div class="c kena">6</div><div class="c">13</div><div class="c">22</div><div class="c">4</div><div class="c">17</div><div class="c kena">12</div><div class="c">1</div><div class="c">19</div><div class="c">8</div><div class="c">23</div><div class="c kena">5</div><div class="c">14</div><div class="c">21</div><div class="c">10</div><div class="c">16</div></div><div style="text-align:center;font-weight:900;font-size:20px;margin-top:6px"><span style="text-decoration:line-through;color:var(--danger-text)">B</span> <span style="text-decoration:line-through;color:var(--danger-text)">I</span> <span>N</span> <span>G</span> <span>O</span></div><p class="small" style="margin:6px 0 0">Dapat 2 garis → B & I kecoret. Dapat 5 garis → BINGO, menang!</p></div>
 </div>
 <div id="game" class="hidden">
 <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>🎮 Room <span id="labelKodeRoom">-</span> • 👤 <span id="labelNamaSaya">-</span></b><button onclick="keluarRoom()" style="background:#b00;color:#fff;padding:8px 12px;font-size:13px;width:auto">🚪 Keluar</button></div><p class="small" id="statusTunggu" style="margin:8px 0 0;font-weight:800">⏳ Menunggu 1 pemain lagi... (butuh 2 pemain untuk mulai)</p><p id="hitungMundur" style="margin:6px 0 0;font-size:24px;font-weight:900;text-align:center;color:var(--accent)"></p><div id="barGiliran" style="display:none;height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin:6px 0 0"><div id="barGiliranIsi" style="height:100%;width:100%;background:#dc2626;border-radius:999px"></div></div></div>
-<p id="infoDiam" style="margin:6px 0 0;font-size:13px;font-weight:800;text-align:center;color:var(--accent)"></p></div> <div id="lobbyReady" class="card" style="text-align:center"><button onclick="xmsBagikanWA('multi')" style="background:#25D366;color:#06281a;width:100%;margin-top:8px;font-weight:800">📲 Bagikan ke WhatsApp</button><b style="font-size:20px">⏳ Tunggu Semua Ready</b><p class="small" style="margin:8px 0 0">Game mulai kalau <b>semua pemain</b> sudah pencet Ready (min 2 pemain).<br><b id="labelReadyCount">0/0 sudah Ready</b></p><div style="margin-top:10px;text-align:left"><b>🃏 Pratinjau Kartu Kamu (1–25)</b><div class="grid" id="kartuLobbyPreview" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px"></div></div><button id="btnAcakKartuMulti" onclick="acakKartuMultiSaya()" class="btn-sec" style="margin-top:10px">🔄 Acak Kartu Saya</button><button id="btnReady" onclick="tekanReady()" style="background:#15803d;color:#fff;margin-top:10px">✅ READY - Saya Siap Main!</button><button id="btnBatalReady" onclick="batalReady()" style="background:#dc2626;color:#fff;margin-top:8px;display:none">❌ Batal Ready</button></div>
+<p id="infoDiam" style="margin:6px 0 0;font-size:13px;font-weight:800;text-align:center;color:var(--accent)"></p> <div id="lobbyReady" class="card" style="text-align:center"><button onclick="xmsBagikanWA('multi')" style="background:#25D366;color:#06281a;width:100%;margin-top:8px;font-weight:800">📲 Bagikan ke WhatsApp</button><b style="font-size:20px">⏳ Tunggu Semua Ready</b><p class="small" style="margin:8px 0 0">Game mulai kalau <b>semua pemain</b> sudah pencet Ready (min 2 pemain).<br><b id="labelReadyCount">0/0 sudah Ready</b></p><div style="margin-top:10px;text-align:left"><b>🃏 Pratinjau Kartu Kamu (1–25)</b><div class="grid" id="kartuLobbyPreview" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px"></div></div><button id="btnAcakKartuMulti" onclick="acakKartuMultiSaya()" class="btn-sec" style="margin-top:10px">🔄 Acak Kartu Saya</button><button id="btnReady" onclick="tekanReady()" style="background:#15803d;color:#fff;margin-top:10px">✅ READY - Saya Siap Main!</button><button id="btnBatalReady" onclick="batalReady()" style="background:#dc2626;color:#fff;margin-top:8px;display:none">❌ Batal Ready</button></div>
 <div id="areaMain"><div class="card"><b>Angka Terakhir</b><div class="angka-terakhir" id="angkaTerakhir" style="font-size:64px">-</div><p class="small" style="margin:4px 0 0" id="labelSuara">🔊 Suara: ON (pencet untuk matikan)</p></div>
 <div id="bannerPemenang" class="hidden card" style="text-align:center"><b style="font-size:22px" id="teksPemenang">🏆 BINGO!</b><p style="margin:6px 0 0" id="subPemenang"></p><button onclick="mainLagi()" style="background:#fff;color:#111;width:100%;margin-top:10px">🔄 Main Lagi (Kartu Sama)</button></div>
 <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>🃏 Kartu Kamu</b><span class="small" id="labelGarisKu">0/5 garis</span></div><div id="wadahKartu"><div class="grid" id="kartu" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px"></div><div id="bingoHurufKu"></div></div></div>
 <div class="card"><b>Riwayat - Sisa <span id="sisaAngka">25</span> angka</b><div class="hist" id="riwayat"></div></div>
 </div><div class="card"><b>👥 Pemain (<span id="jmlPemain">0</span> / 4)</b><div id="daftarPemain" style="margin-top:8px"></div></div>
+</div>
 </div>
 <div id="popupInfo" onclick="if(event.target===this) tutupPopupInfo()" style="position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:1000000"><div style="background:#fff;color:#111;border-radius:14px;padding:20px;max-width:320px;width:90%;text-align:center"><b>ℹ️ Info</b><p id="teksPopupInfo" style="margin:10px 0;color:#333;white-space:pre-line"></p><button onclick="tutupPopupInfo()" style="background:#111;color:#fff;width:100%">Oke</button></div></div>
 <div id="popupBingo" style="position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:99999;display:none;align-items:center;justify-content:center;padding:20px;overflow:hidden">
@@ -37,7 +38,7 @@
 </div>
 </div>
 <div id="popupBuatRoom" class="modal-awal" onclick="if(event.target===this) tutupPopupBuatRoom()"><div class="modal-box"><b style="font-size:20px">➕ Buat Room (PvP)</b><p class="small" style="margin:6px 0 0">Buat room baru, bagikan Kode Room ke teman.</p><label style="display:block;margin-top:12px;font-weight:800">👤 Nama Kamu</label><input id="namaBuat" type="text" readonly placeholder="Nama akun" maxlength="20" style="width:100%;padding:12px;margin-top:6px;font-size:16px;border:2px solid #111;border-radius:10px;background:#f3f4f6;font-weight:800;color:#111"><label style="display:block;margin-top:12px;font-weight:800">🔢 Buat Kode Room</label><input id="kodeBuat" type="text" inputmode="numeric" placeholder="Contoh: 123456 (kosong = acak)" maxlength="6" oninput="this.value=this.value.replace(/\D/g,'').slice(0,6)" style="width:100%;padding:12px;margin-top:6px;font-size:16px;border:2px solid #111;border-radius:10px"><p class="small" style="margin:6px 0 0">Kode Room angka saja, max 6 digit. Kosongkan = dibuat acak otomatis.</p><button onclick="buatRoom()" style="background:#15803d;color:#fff;width:100%;margin-top:12px">➕ Buat Room</button><button onclick="tutupPopupBuatRoom()" class="btn-sec" style="width:100%;margin-top:8px">Batal</button></div></div>
-<div id="popupGabungRoom" class="modal-awal" onclick="if(event.target===this) tutupPopupGabungRoom()"><div class="modal-box"><b style="font-size:20px">🚪 Gabung Room (PvP)</b><p class="small" style="margin:6px 0 0">Masukkan nama + Kode Room dari temanmu.</p><label style="display:block;margin-top:12px;font-weight:800">👤 Nama Kamu</label><input id="namaGabung" type="text" readonly placeholder="Nama akun" maxlength="20" style="width:100%;padding:12px;margin-top:6px;font-size:16px;border:2px solid #111;border-radius:10px;background:#f3f4f6;font-weight:800;color:#111"><label style="display:block;margin-top:12px;font-weight:800">🔢 Kode Room</label><input id="kodeGabung" type="text" inputmode="numeric" placeholder="Kode Room (angka, maks 6 digit)" maxlength="6" oninput="this.value=this.value.replace(/\D/g,'').slice(0,6)" style="width:100%;padding:12px;margin-top:6px;font-size:16px;border:2px solid #111;border-radius:10px"><button onclick="gabungRoom()" style="background:#111;color:#fff;width:100%;margin-top:12px">🚪 Gabung Room</button><button onclick="tutupPopupGabungRoom()" class="btn-sec" style="width:100%;margin-top:8px">Batal</button></div></div>
+<div id="popupGabungRoom" class="modal-awal" onclick="if(event.target===this) tutupPopupGabungRoom()"><div class="modal-box"><b style="font-size:20px">🚪 Gabung Room (PvP)</b><p class="small" style="margin:6px 0 0">Masukkan Kode Room dari temanmu.</p><label style="display:block;margin-top:12px;font-weight:800">👤 Nama Kamu</label><input id="namaGabung" type="text" readonly placeholder="Nama akun" maxlength="20" style="width:100%;padding:12px;margin-top:6px;font-size:16px;border:2px solid #111;border-radius:10px;background:#f3f4f6;font-weight:800;color:#111"><label style="display:block;margin-top:12px;font-weight:800">🔢 Kode Room</label><input id="kodeGabung" type="text" inputmode="numeric" placeholder="Kode Room (angka, maks 6 digit)" maxlength="6" oninput="this.value=this.value.replace(/\D/g,'').slice(0,6)" style="width:100%;padding:12px;margin-top:6px;font-size:16px;border:2px solid #111;border-radius:10px"><button onclick="gabungRoom()" style="background:#111;color:#fff;width:100%;margin-top:12px">🚪 Gabung Room</button><button onclick="tutupPopupGabungRoom()" class="btn-sec" style="width:100%;margin-top:8px">Batal</button></div></div>
 <script>function switchView(nama){
 try{
 var peta = {landing:'landing.html', bingo75:'bingo75.html', multi:'multi.html', admin:'admin.html'};
@@ -163,7 +164,7 @@ try{ if(parent && typeof parent.showView==='function') parent.showView('multi', 
 }catch(e){}
 }
 setTimeout(pulihkanPemainMulti, 250);
-// V104: Wake Lock di Multi - layar dijaga tetap menyala saat main (sama seperti Bingo 75)
+// V107: Wake Lock di Multi - layar dijaga tetap menyala saat main (sama seperti Bingo 75)
 function mintaWakeLock(){ try{ var _wl=document.getElementById('infoWakeLock'); if(!_wl){ var _mm=document.getElementById('menuMelayang'); if(_mm){ _wl=document.createElement('div'); _wl.id='infoWakeLock'; _wl.style.cssText='font-size:11px;font-weight:800;margin-top:6px;color:#4ade80'; _mm.appendChild(_wl); } } if(_wl){ _wl.textContent = ('wakeLock' in navigator) ? '🔆 Layar dijaga tetap menyala (Wake Lock aktif)' : '⚠️ Browser ini tidak mendukung Wake Lock — layar bisa mati sendiri'; } }catch(e){} try{ if(parent && typeof parent.xmsMintaWakeLock==='function'){ parent.xmsMintaWakeLock(); return; } }catch(e){} }
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) mintaWakeLock(); });
 document.addEventListener('pointerdown', ()=>{ mintaWakeLock(); });
@@ -1116,215 +1117,13 @@ setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s); }, 650);
 });
 })();</script>
 
-<script>(function(){
-var CFG = {bingo:['popupBingo'], namaPemenang:['namaMenangPopup']};
-/* $ disatukan di atas: definisi ganda dihapus */
-function namaPemenang(){
-for(var i = 0; i < CFG.namaPemenang.length; i++){ var el = $(CFG.namaPemenang[i]); if(el && el.textContent.trim()) return el.textContent.trim(); }
-return 'BINGO';
-}
 
-
-function hapus(id){ var el = $(id); if(el && el.parentNode) el.parentNode.removeChild(el); }
-function bolaBesar(nomor){
-try{
-hapus('xmsV39BolaBesar');
-var w = document.createElement('div');
-w.id = 'xmsV39BolaBesar';
-w.innerHTML = '<div class="xmsV39BolaBesarIsi"><span>ANGKA</span><b>' + nomor + '</b></div>';
-document.body.appendChild(w);
-setTimeout(function(){ hapus('xmsV39BolaBesar'); }, 1650);
-}catch(e){}
-}
-function pecahTombol(x, y){
-try{
-var warna = ['#dc2626','#f59e0b','#15803d','#2563eb','#7c3aed','#ec4899'];
-for(var i = 0; i < 14; i++){
-var p = document.createElement('span');
-p.className = 'xmsV39Pecah';
-p.style.left = x + 'px';
-p.style.top = y + 'px';
-p.style.background = warna[i % warna.length];
-var ang = (i / 14) * Math.PI * 2 + Math.random() * 0.4;
-var jarak = 30 + Math.random() * 55;
-p.style.setProperty('--dx', (Math.cos(ang) * jarak).toFixed(0) + 'px');
-p.style.setProperty('--dy', (Math.sin(ang) * jarak).toFixed(0) + 'px');
-document.body.appendChild(p);
-(function(el){ setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 750); })(p);
-}
-}catch(e){}
-}
-function hurufJatuh(){
-try{
-hapus('xmsV39Huruf');
-var w = document.createElement('div');
-w.id = 'xmsV39Huruf';
-var huruf = [['B','#dc2626'],['I','#f59e0b'],['N','#15803d'],['G','#2563eb'],['O','#7c3aed']];
-huruf.forEach(function(h, i){
-var s = document.createElement('span');
-s.className = 'xmsV39Huruf';
-s.textContent = h[0];
-s.style.color = h[1];
-s.style.animationDelay = (i * 0.15).toFixed(2) + 's';
-w.appendChild(s);
-});
-document.body.appendChild(w);
-setTimeout(function(){ hapus('xmsV39Huruf'); }, 2700);
-}catch(e){}
-}
-function chaseMulai(){
-try{
-var cells = document.querySelectorAll('.cell.mark');
-cells.forEach(function(c, i){
-c.style.animationDelay = (i * 0.12).toFixed(2) + 's';
-c.classList.add('xmsV39Chase');
-});
-}catch(e){}
-}
-function chaseStop(){
-try{ document.querySelectorAll('.xmsV39Chase').forEach(function(c){ c.classList.remove('xmsV39Chase'); c.style.animationDelay = ''; }); }catch(e){}
-}
-function kilat(){
-try{
-hapus('xmsV39Kilat');
-var w = document.createElement('div');
-w.id = 'xmsV39Kilat';
-w.innerHTML = '<span>\u26A1</span>';
-document.body.appendChild(w);
-setTimeout(function(){ hapus('xmsV39Kilat'); }, 850);
-}catch(e){}
-}
-function goyangLayar(){
-try{
-document.body.classList.remove('xmsV39Goyang');
-void document.body.offsetWidth;
-document.body.classList.add('xmsV39Goyang');
-setTimeout(function(){ document.body.classList.remove('xmsV39Goyang'); }, 550);
-}catch(e){}
-}
-function hujanEmoji(){
-try{
-var emoji = ['\uD83C\uDF89','\uD83C\uDF8A','\u2B50','\uD83C\uDFC6','\uD83C\uDF88','\u2728'];
-for(var i = 0; i < 22; i++){
-var s = document.createElement('span');
-s.className = 'xmsV39EmojiJatuh';
-s.textContent = emoji[i % emoji.length];
-s.style.left = (Math.random() * 96).toFixed(1) + 'vw';
-s.style.fontSize = (20 + Math.random() * 16).toFixed(0) + 'px';
-s.style.animationDelay = (Math.random() * 1).toFixed(2) + 's';
-s.style.animationDuration = (2.4 + Math.random() * 1.2).toFixed(2) + 's';
-document.body.appendChild(s);
-(function(el){ setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 4200); })(s);
-}
-}catch(e){}
-}
-function disko(){
-try{
-hapus('xmsV39Disko');
-var w = document.createElement('div');
-w.id = 'xmsV39Disko';
-document.body.appendChild(w);
-setTimeout(function(){ hapus('xmsV39Disko'); }, 3000);
-}catch(e){}
-}
-function ticker(){
-try{
-hapus('xmsV39Ticker');
-var nama = namaPemenang();
-var teks = '';
-for(var i = 0; i < 3; i++) teks += '\uD83C\uDFC6 ' + nama + ' MENANG! \uD83C\uDFC6 ';
-var w = document.createElement('div');
-w.id = 'xmsV39Ticker';
-var s = document.createElement('span');
-s.textContent = teks;
-w.appendChild(s);
-document.body.appendChild(w);
-setTimeout(function(){ hapus('xmsV39Ticker'); }, 6500);
-}catch(e){}
-}
-function rayakanBingo(el){
-try{
-if(!el || el.dataset.xmsV39Done === '1') return;
-el.dataset.xmsV39Done = '1';
-hurufJatuh();
-kilat();
-goyangLayar();
-hujanEmoji();
-disko();
-ticker();
-chaseMulai();
-}catch(e){}
-}
-siap(function(){
-try{
-CFG.bingo.forEach(function(id){
-var el = $(id);
-if(!el) return;
-new MutationObserver(function(){
-if(terlihat(el)) rayakanBingo(el);
-else { el.dataset.xmsV39Done = ''; chaseStop(); }
-}).observe(el, {attributes:true, attributeFilter:['class','style'], childList:true, subtree:true, characterData:true});
-if(terlihat(el)) rayakanBingo(el);
-});
-}catch(e){}
-try{
-document.querySelectorAll('.hist').forEach(function(hist){
-var pills = hist.querySelectorAll('.pill');
-var terakhir = pills.length ? pills[pills.length - 1].textContent.trim() : '';
-new MutationObserver(function(){
-try{
-var ps = hist.querySelectorAll('.pill');
-if(!ps.length) return;
-var teks = ps[ps.length - 1].textContent.trim();
-if(teks && teks !== terakhir){
-terakhir = teks;
-bolaBesar(teks);
-}
-}catch(e){}
-}).observe(hist, {childList:true, subtree:true});
-});
-}catch(e){}
-try{
-document.addEventListener('click', function(ev){
-try{
-var btn = ev.target && ev.target.closest ? ev.target.closest('button') : null;
-if(!btn) return;
-if(!/bingo|spin|acak/i.test(btn.textContent || '')) return;
-var r = btn.getBoundingClientRect();
-pecahTombol(r.left + r.width / 2, r.top + r.height / 2);
-}catch(e){}
-});
-}catch(e){}
-try{
-var kartu = $('wadahKartu');
-if(kartu){
-var raf = null;
-kartu.addEventListener('pointermove', function(ev){
-if(raf) return;
-raf = requestAnimationFrame(function(){
-raf = null;
-try{
-var r = kartu.getBoundingClientRect();
-var px = (ev.clientX - r.left) / r.width - 0.5;
-var py = (ev.clientY - r.top) / r.height - 0.5;
-kartu.style.transition = 'transform .15s ease';
-kartu.style.transform = 'perspective(700px) rotateX(' + (-py * 10).toFixed(1) + 'deg) rotateY(' + (px * 10).toFixed(1) + 'deg)';
-}catch(e){}
-});
-});
-kartu.addEventListener('pointerleave', function(){
-kartu.style.transform = '';
-});
-}
-}catch(e){}
-});
-})();</script>
 
 <style>body{background:var(--bg-page)!important;color:var(--text-main)!important}.small{color:var(--text-muted)!important}.card .small{color:var(--text-muted) !important}.modal-awal .modal-box .small,#popupInfo .small,#popupTanya .small,#popupWA .small,#popupBingo .small,#modalProfilHost .small{color:#444 !important}.sub{color:var(--text-muted)!important}.card .sub{color:var(--text-muted) !important}.modal-awal .modal-box .sub{color:#333 !important}</style>
 
 <style>.card{background:var(--card-bg)!important;border:2px solid var(--card-border)!important;box-shadow:var(--card-shadow)!important;color:var(--text-main)!important}.card .small,.card .sub{color:var(--text-muted)!important}.card h1,.card h2,.card h3,.card h4,.card b,.card strong{color:var(--text-main)!important}</style>
 
-<style>#hitungMundur{font-size:34px !important;text-shadow:0 0 16px rgba(0,229,255,.8)}#hitungMundur.giliran-saya{text-shadow:0 0 20px rgba(0,229,255,1)}@keyframes xmsTimerDanger{0%{transform:scale(1)}100%{transform:scale(1.08)}}#hitungMundur.xms-timer-danger{color:#ff5252 !important;text-shadow:0 0 18px rgba(255,82,82,.9)!important;animation:xmsTimerDanger .5s ease-in-out infinite alternate}#kartu.bisa-pilih .cell{border-color:#00e5ff !important;box-shadow:0 0 10px rgba(0,229,255,.5)}@keyframes xmsPop{0%{transform:scale(1.25)}100%{transform:scale(1)}}#kartu .cell.kena{background:#00e5ff !important;color:#06121f !important;border-color:#00b8d4 !important;box-shadow:0 0 14px rgba(0,229,255,.8)!important;animation:xmsPop .3s ease}#kartu .cell:active{transform:scale(.9)}#daftarPemain>div{background:rgba(255,255,255,.06)!important;border:1px solid rgba(0,229,255,.3)!important;border-radius:12px !important;padding:8px 10px !important;margin-bottom:6px !important}#labelGarisKu{background:#ffc107 !important;color:#111 !important;border-radius:999px !important;padding:3px 10px !important;font-weight:900 !important;box-shadow:0 0 12px rgba(255,193,7,.6)!important}button:active{transform:scale(.97)}</style>
+<style>#hitungMundur{font-size:20px !important;text-shadow:0 0 16px rgba(0,229,255,.8)}#hitungMundur.giliran-saya{text-shadow:0 0 20px rgba(0,229,255,1)}@keyframes xmsTimerDanger{0%{transform:scale(1)}100%{transform:scale(1.08)}}#hitungMundur.xms-timer-danger{color:#ff5252 !important;text-shadow:0 0 18px rgba(255,82,82,.9)!important;animation:xmsTimerDanger .5s ease-in-out infinite alternate}#kartu.bisa-pilih .cell{border-color:#00e5ff !important;box-shadow:0 0 10px rgba(0,229,255,.5)}@keyframes xmsPop{0%{transform:scale(1.25)}100%{transform:scale(1)}}#kartu .cell.kena{background:#00e5ff !important;color:#06121f !important;border-color:#00b8d4 !important;box-shadow:0 0 14px rgba(0,229,255,.8)!important;animation:xmsPop .3s ease}#kartu .cell:active{transform:scale(.9)}#daftarPemain>div{background:rgba(255,255,255,.06)!important;border:1px solid rgba(0,229,255,.3)!important;border-radius:12px !important;padding:8px 10px !important;margin-bottom:6px !important}#labelGarisKu{background:#ffc107 !important;color:#111 !important;border-radius:999px !important;padding:3px 10px !important;font-weight:900 !important;box-shadow:0 0 12px rgba(255,193,7,.6)!important}button:active{transform:scale(.97)}</style>
 
 <style>.xms-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%)translateY(20px);background:#111;color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;font-size:14px;z-index:100001;opacity:0;transition:all .3s ease;box-shadow:0 8px 24px rgba(0,0,0,.4);max-width:90vw;text-align:center}.xms-toast-ok{border:2px solid #22c55e}.xms-toast-info{border:2px solid #00e5ff}.xms-toast-err{border:2px solid #ff5252}.xms-toast-show{opacity:1 !important;transform:translateX(-50%)translateY(0)!important}@keyframes xmsShimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}.xms-skeleton{background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(0,229,255,.2),rgba(255,255,255,.05))!important;background-size:200% 100% !important;animation:xmsShimmer 1.2s infinite !important;border-radius:8px}#daftarPemain .xms-giliran{border-color:#00e5ff !important;box-shadow:0 0 14px rgba(0,229,255,.7)!important;background:rgba(0,229,255,.12)!important}#daftarPemain .xms-giliran::after{content:' \25B6 GILIRAN';color:#00e5ff;font-weight:900;font-size:12px}#xms-lawan{display:none;text-align:center;font-weight:800;color:var(--text-muted);margin:6px 0 0;animation:xmsDenyutTitik 1s ease-in-out infinite}@keyframes xmsDenyutTitik{0%,100%{opacity:.5}50%{opacity:1}}#xms-reaksi{display:flex;gap:8px;justify-content:center;margin:10px 0}#xms-reaksi button{width:48px !important;height:48px;font-size:24px;border-radius:50% !important;background:rgba(255,255,255,.08)!important;border:1px solid rgba(0,229,255,.4)!important;padding:0 !important}#xms-reaksi button:active{transform:scale(.9)}@keyframes xmsEmojiNaik{0%{transform:translate(-50%,0)scale(.6);opacity:0}15%{opacity:1}100%{transform:translate(-50%,-220px)scale(1.4);opacity:0}}.xms-emoji-terbang{position:fixed;left:50%;bottom:90px;font-size:56px;pointer-events:none;z-index:999999;animation:xmsEmojiNaik 1.6s ease-out forwards}#labelSuara{display:inline-block !important;background:rgba(0,229,255,.15)!important;border:1px solid rgba(0,229,255,.5)!important;border-radius:999px !important;padding:5px 12px !important;cursor:pointer}#labelSuara.xms-suara-off{background:rgba(255,82,82,.15)!important;border-color:rgba(255,82,82,.6)!important;opacity:.75}h1,h2,#hitungMundur,#kartu .cell{font-family:'Orbitron',sans-serif}</style>
 
@@ -1332,9 +1131,8 @@ kartu.style.transform = '';
 setInterval(function(){try{if(!document.querySelector('.xms-skeleton') && !document.body.textContent.includes('Memuat...')) return; document.querySelectorAll('p,div,span').forEach(function(el){if(el.children.length===0){if(el.textContent.trim()==='Memuat...')el.classList.add('xms-skeleton');else el.classList.remove('xms-skeleton');}});}catch(e){}},1500);</script>
 
 <script>function xmsGiliran(){try{var nama=window._giliranNama||'';var kartu=document.getElementById('kartu');var dp=document.getElementById('daftarPemain');if(dp){Array.prototype.forEach.call(dp.children,function(ch){if(nama&&ch.textContent.indexOf(nama)>-1)ch.classList.add('xms-giliran');else ch.classList.remove('xms-giliran');});}var lawan=document.getElementById('xms-lawan');if(!lawan){lawan=document.createElement('div');lawan.id='xms-lawan';var hm=document.getElementById('hitungMundur');if(hm&&hm.parentNode)hm.parentNode.insertBefore(lawan,hm.nextSibling);}if(nama&&kartu&&!kartu.classList.contains('bisa-pilih')&&!window._adaPemenang){lawan.style.display='block';lawan.textContent='\23F3 '+nama+' sedang memilih...';}else{lawan.style.display='none';}}catch(e){}}
-function xmsReaksi(){try{var dp=document.getElementById('daftarPemain');if(!dp||document.getElementById('xms-reaksi'))return;var card=dp.closest('.card');if(!card||!card.parentNode)return;var bar=document.createElement('div');bar.id='xms-reaksi';['\1F44F','\1F62E','\1F389','\1F605'].forEach(function(em){var b=document.createElement('button');b.type='button';b.textContent=em;b.onclick=function(){var f=document.createElement('div');f.className='xms-emoji-terbang';f.textContent=em;document.body.appendChild(f);setTimeout(function(){f.remove();},1600);if(window.xmsToast)window.xmsToast('Reaksi terkirim '+em,'info');};bar.appendChild(b);});card.parentNode.insertBefore(bar,card.nextSibling);}catch(e){}}
 function xmsSuara(){try{var l=document.getElementById('labelSuara');if(!l)return;if(l.textContent.indexOf('OFF')>-1)l.classList.add('xms-suara-off');else l.classList.remove('xms-suara-off');}catch(e){}}
-setInterval(xmsGiliran,800);setInterval(xmsReaksi,1500);setInterval(xmsSuara,1000);</script>
+setInterval(xmsGiliran,800);setInterval(xmsSuara,1000);</script>
 
 <style id="xmsSembunyiPilLama">#badgeOnlineMengambang{display:none!important}</style>
 
@@ -1348,7 +1146,7 @@ var dasar = parent.location.origin + parent.location.pathname;
 var teks = 'Ayo main XMS Bingo! Kode Room: ' + kode + '\n' + dasar + '?' + (jenis === 'multi' ? 'multi' : 'room') + '=' + kode;
 window.open('https://wa.me/?text=' + encodeURIComponent(teks), '_blank');
 }</script>
-<script src="xms-hemat.js?v=104"></script>
+<script src="xms-hemat.js?v=107"></script>
 </body>
 </html>
 <div id="popupTanyaMulti" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:1000000;align-items:center;justify-content:center;padding:16px"><div style="background:#fff;color:#111;border-radius:16px;padding:18px;max-width:360px;width:100%;text-align:center"><b id="teksPopupTanyaMulti" style="font-size:15px">Yakin?</b><div style="display:flex;gap:8px;margin-top:14px"><button onclick="jawabTanyaMulti(true)" style="background:#b00;color:#fff;flex:1;padding:11px;border-radius:10px;font-weight:800;cursor:pointer">Ya</button><button onclick="jawabTanyaMulti(false)" style="background:#111;color:#fff;flex:1;padding:11px;border-radius:10px;font-weight:800;cursor:pointer">Tidak</button></div></div></div>

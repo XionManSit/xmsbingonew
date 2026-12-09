@@ -1,8 +1,8 @@
-XMS BINGO - V98
+XMS BINGO - V107
 ===============
 Link: https://xionmansit.github.io/xmsbingonew/
 
-DAFTAR FILE (14 file - upload SEMUA, timpa yang lama)
+DAFTAR FILE (15 file - upload SEMUA, timpa yang lama)
 ------------------------------------------------------
 HALAMAN:
   index.html    = Induk / shell, halaman pertama yang dibuka
@@ -29,9 +29,9 @@ CATATAN INI:
   README.txt    = File ini, tidak tampil di web
 
 CARA UPLOAD:
-  1. Upload ke-14 file di atas ke GitHub (timpa file lama).
+  1. Upload ke-15 file di atas ke GitHub (timpa file lama).
   2. Jangan hapus file lain yang sudah ada di repo.
-  3. Buka link, cek badge "VERSI V98" di halaman.
+  3. Buka link, cek badge "VERSI V107" di halaman.
   4. Kalau masih muncul versi lama, tutup tab lalu buka lagi
      (atau hapus cache browser) - Service Worker akan update sendiri.
 
@@ -62,8 +62,14 @@ RIWAYAT VERSI:
         Host / pembuat room -> peringatan HAPUS ROOM,
         pemain -> peringatan KELUAR ROOM. Jawab Tidak =
         tetap di room. Multi dapat popup tanya baru.
-  V98 = Halaman dimuat saat dibuka (lebih ringan), database
+  V107 = Halaman dimuat saat dibuka (lebih ringan), database
         pakai token login, tombol jadi Admin & reset PIN
         dihapus, Cara Main disamakan, tombol Bagikan ke
         WhatsApp, ubah role tidak lagi menghapus email akun.
-        WAJIB: pasang database.rules.json (lihat PANDUAN V98).
+        WAJIB: pasang database.rules.json (lihat PANDUAN V107).
+  V99-V106 = Animasi dihapus (lebih ringan), Room Code mudah dibaca,
+        daftar pakai email tanpa verifikasi (verifikasi opsional di Profil),
+        aturan database: hanya Host yang boleh ubah angka room.
+  V107 = Perbaikan error kode, tombol emoji rusak dihapus, tampilan
+        Beranda & Multi dirapikan, panel Admin dobel di Bingo 75 dibuang,
+        logo dikecilkan. Aturan database tetap pakai "Aturan Database V105".

@@ -12,7 +12,7 @@
 </head><body>
 <div id="badgeOnlineMengambang" style="position:fixed;top:6px;left:50%;transform:translateX(-50%);background:#fef08a;color:#111;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:800;z-index:999999;max-width:65vw">⏳ Menghubungkan...</div>
 <div class="salju-natal" id="bgParticles" aria-hidden="true"><span style="left:6%;animation-duration:12s;animation-delay:0s">✨</span><span style="left:20%;animation-duration:15s;animation-delay:2s;font-size:12px">✨</span><span style="left:35%;animation-duration:11s;animation-delay:1s">✨</span><span style="left:50%;animation-duration:14s;animation-delay:3s;font-size:18px">✨</span><span style="left:65%;animation-duration:13s;animation-delay:0.5s">✨</span><span style="left:79%;animation-duration:16s;animation-delay:2.5s;font-size:12px">✨</span><span style="left:90%;animation-duration:12s;animation-delay:1.5s">✨</span></div>
-<div class="wrap"><div id="versiBadge" style="position:fixed;top:6px;right:8px;background:#111;color:#fff;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:800;z-index:999999">VERSI V104</div>
+<div class="wrap"><div id="versiBadge" style="position:fixed;top:6px;right:8px;background:#111;color:#fff;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:800;z-index:999999">VERSI V107</div>
 <div id="popupWA" style="position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:1000001;display:none;align-items:center;justify-content:center;padding:20px"><div style="background:#fff;border-radius:16px;padding:20px;max-width:360px;width:100%;text-align:center"><h3 style="margin:0 0 8px">⚠️ Login Gagal</h3><p id="teksPopupWA" style="margin:0 0 14px;color:#333"></p><a href="https://wa.me/qr/VKA34QOB5H62G1" target="_blank" rel="noopener" style="display:block;background:#25D366;color:#06281a;padding:12px;border-radius:12px;font-weight:800;text-decoration:none">📲 Hubungi Admin via WhatsApp</a><button onclick="tutupPopupWA()" style="background:#111;color:#fff;margin-top:10px">Tutup</button></div></div>
 <div id="popupInfo" style="position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:1000001;display:none;align-items:center;justify-content:center;padding:20px"><div style="background:#fff;border-radius:16px;padding:20px;max-width:360px;width:100%;text-align:center"><h3 style="margin:0 0 8px">ℹ️ Info</h3><p id="teksPopupInfo" style="margin:0 0 14px;color:#333;white-space:pre-line"></p><button onclick="tutupPopupInfo()" style="background:#111;color:#fff">Oke</button></div></div>
 <div id="popupTanya" style="position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:1000001;display:none;align-items:center;justify-content:center;padding:20px"><div style="background:#fff;border-radius:16px;padding:20px;max-width:360px;width:100%;text-align:center"><h3 style="margin:0 0 8px">❓ Konfirmasi</h3><p id="teksPopupTanya" style="margin:0 0 14px;color:#111;white-space:pre-line"></p><div style="display:flex;gap:10px"><button onclick="jawabTanya(false)" style="background:#333;color:#fff;flex:1">Batal</button><button onclick="jawabTanya(true)" style="background:#b00;color:#fff;flex:1">Ya</button></div></div></div>
@@ -51,14 +51,7 @@ document.addEventListener("DOMContentLoaded", ()=>{ syncAuthBingo75(); setTimeou
 <div class="card"><b>Riwayat - Sisa <span id="sisaAngka">75</span> angka</b><div class="hist" id="riwayat"></div></div>
 <div style="text-align:left"></div>
 </div>
-<div id="admin" class="hidden">
-<span class="status" id="statusAdmin">Terhubung ✓ Admin</span>
- <div class="card"><b>📊 Statistik Akun & Room</b><p class="small" id="statAdmin">Memuat...</p></div>
-<div class="card"><b>🔍 Cari & Filter Akun</b><input id="cariHostAdmin" type="text" placeholder="Cari username..." oninput="window._cariHost=this.value; refreshAdmin()" style="width:100%;padding:10px;font-size:15px"><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button onclick="setFilterAdmin('all',this)" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto">Semua</button><button onclick="setFilterAdmin('host',this)" style="background:#7c2d12;color:#fff;padding:8px 12px;font-size:13px;width:auto">🎙️ Host</button><button onclick="setFilterAdmin('player',this)" style="background:#2563eb;color:#fff;padding:8px 12px;font-size:13px;width:auto">👤 Pemain</button><button onclick="setFilterAdmin('online',this)" style="background:#15803d;color:#fff;padding:8px 12px;font-size:13px;width:auto">( 🟢 )</button><button onclick="setFilterAdmin('nyangkut',this)" style="background:#b45309;color:#fff;padding:8px 12px;font-size:13px;width:auto">🟡 Kunci Nyangkut</button><button onclick="setFilterAdmin('nonaktif',this)" style="background:#b00;color:#fff;padding:8px 12px;font-size:13px;width:auto">⛔ Nonaktif</button></div><label class="small">Urutkan:</label><select id="urutHostAdmin" onchange="window._urutHost=this.value; refreshAdmin()" style="width:100%;padding:10px;font-size:15px"><option value="nama">Nama A-Z</option><option value="online">Online duluan</option><option value="role">Host duluan</option></select><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button onclick="minimizeSemuaHost(true)" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto">📂 Minimize Semua</button><button onclick="minimizeSemuaHost(false)" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto">📂 Buka Semua</button></div></div>
-<div class="card"><b>📣 Broadcast ke Semua Room</b><p class="small">1 pesan muncul & dibacakan di semua Room yang lagi jalan.</p><input id="pesanBroadcast" type="text" placeholder="Misal: Game istirahat 10 menit ya" style="width:100%;padding:10px;font-size:15px"><button onclick="kirimBroadcast()" style="background:#7c3aed;color:#fff;margin-top:8px">📣 Kirim Broadcast</button><p class="small" id="infoBroadcast"></p></div>
-<div class="card"><b>📜 Log Aktivitas Admin</b><div id="logAdmin" class="small">Belum ada log.</div><button onclick="hapusLogAdmin()" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin-top:6px">🗑️ Hapus Log</button></div>
-<div class="card"><b>📋 Daftar Semua Akun (Host & Pemain)</b><p class="small" id="infoAdmin">Memuat...</p><div id="daftarAdmin"></div></div>
-</div>
+<div id="admin" class="hidden"></div>
 <div id="player" class="hidden" style="padding-top:42px">
 <h1 style="margin:0">PEMAIN - <span id="namaPemain"></span></h1><span class="status" id="statusPlayer">( 🟢 )</span>
 <div class="card hidden" id="pemenangPlayer"><h2>🏆 BINGO! <span id="namaMenangPlayer"></span> MENANG!</h2><div id="kartuMenangPlayer" style="font-size:15px;font-weight:800;margin-top:4px"></div></div>
@@ -209,17 +202,6 @@ let inpNama = document.getElementById('nama');
 if(inpNama && auth.role !== 'admin'){ inpNama.value = auth.username; inpNama.readOnly = true; }
 return auth;
 }
-window.masukModeAdmin = function(){
-let auth = syncAuthBingo75();
-if(!auth || auth.role !== 'admin'){ popupInfo('Akses ditolak. Bukan akun Admin.'); return; }
-hostUser = 'admin'; mode = 'admin'; roomId = null;
-document.getElementById('home').classList.add('hidden');
-document.getElementById('host').classList.add('hidden');
-document.getElementById('player').classList.add('hidden');
-document.getElementById('admin').classList.remove('hidden');
-setStatus(true);
-tampilkanAdmin();
-};
 window.tampilHomeBingo75 = function(){
 try{ syncAuthBingo75(); }catch(e){}
 try{ document.getElementById('admin').classList.add('hidden'); }catch(e){}
@@ -415,288 +397,6 @@ var i=document.getElementById('inputKodeRoom'); if(i) i.focus();
 function tutupPinHost(){ var c=document.getElementById('pinHost'); if(c) c.style.display='none'; }
 function tutupJoin(){ var j=document.getElementById('join'); if(j) j.style.display='none'; pulihkanCardHost(); }
 function kePemain(){ try{ let auth=syncAuthBingo75(); if(!auth) return; var j=document.getElementById('join'); if(!j){ popupInfo('Form gabung tidak ketemu, refresh halaman.'); return; } var n=document.getElementById('nama'); if(n){ n.value=auth.username; n.readOnly=true; } j.style.display='block'; var k=document.getElementById('kode'); if(k) k.focus(); }catch(e){ popupInfo('Gagal buka form pemain: '+e.message); } }
-async function toggleHostAdmin(idx, btn){ try{ var el=document.getElementById('isiHost-'+idx); if(!el) return; var sembunyi = el.style.display==='none'; el.style.display = sembunyi ? 'block' : 'none'; if(btn) btn.textContent = sembunyi ? '▲ Minimize' : '▼ Lihat'; }catch(e){} } function setFilterAdmin(f, btn){ window._filterHost = f; try{ var p = btn && btn.parentElement; if(p){ p.querySelectorAll('button').forEach(function(b){ b.style.outline=''; }); if(btn) btn.style.outline='3px solid #facc15'; } }catch(e){} refreshAdmin(); }
-function minimizeSemuaHost(tutup){ try{ document.querySelectorAll('[id^="isiHost-"]').forEach(function(el){ el.style.display = tutup ? 'none' : 'block'; }); document.querySelectorAll('#daftarAdmin button').forEach(function(b){ if(b.textContent.indexOf('Minimize')>=0 || b.textContent.indexOf('Lihat')>=0){ b.textContent = tutup ? '▼ Lihat' : '▲ Minimize'; } }); }catch(e){} }
-function catatLogAdmin(teks){ try{ var arr = []; try{ arr = JSON.parse(localStorage.getItem('xms_log_admin')||'[]'); }catch(e){ arr=[]; } arr.unshift(new Date().toLocaleString('id-ID')+' - '+teks); arr = arr.slice(0,50); localStorage.setItem('xms_log_admin', JSON.stringify(arr)); tampilkanLogAdmin(); try{ tampilkanResetPin(); }catch(e){} }catch(e){} }
-function tampilkanLogAdmin(){ try{ var el=document.getElementById('logAdmin'); if(!el) return; var arr=[]; try{ arr=JSON.parse(localStorage.getItem('xms_log_admin')||'[]'); }catch(e){} if(!arr.length){ el.innerHTML='Belum ada log.'; return; } el.innerHTML = arr.map(function(x){ return '<div style="border-bottom:1px solid #eee;padding:4px 0">'+x+'</div>'; }).join(''); }catch(e){} }
-function hapusLogAdmin(){ try{ localStorage.removeItem('xms_log_admin'); tampilkanLogAdmin(); popupInfo('Log dihapus.'); }catch(e){} }
-async function kirimBroadcast(){ var pesan=(document.getElementById('pesanBroadcast').value||'').trim(); if(!pesan){ popupInfo('Isi pesan broadcast dulu.'); return; } if(!await tanya('Kirim broadcast ke SEMUA room yang lagi jalan?\n\n"'+pesan+'"')) return; try{ var locks = await api('GET','/config/hostAktif.json') || {}; var n=0; var payloadPengumuman = {teks: pesan, waktu: serverNow()}; for(var u in locks){ var r = locks[u] && locks[u].roomId; if(r){ try{ await api('PATCH','/rooms/'+r+'.json',{pengumuman:payloadPengumuman}); n++; }catch(e){} } } try{ await api('PUT','/config/broadcast.json',{pesan:pesan, waktu:serverNow()}); }catch(e){} var info=document.getElementById('infoBroadcast'); if(info) info.textContent='Broadcast terkirim ke '+n+' room: "'+pesan+'"'; document.getElementById('pesanBroadcast').value=''; catatLogAdmin('Broadcast ke '+n+' room: "'+pesan+'"'); popupInfo('Broadcast terkirim ke '+n+' room.'); }catch(e){ popupInfo('Gagal broadcast: '+e.message); } }
-async function toggleNonaktifHost(u){
-try{
-var users = await api('GET','/config/users.json') || {};
-var hosts = await api('GET','/config/hosts.json') || {};
-var curNon = (users[u] && users[u].nonaktif) || (hosts[u] && hosts[u].nonaktif);
-var baru = !curNon;
-if(users[u]){ users[u].nonaktif = baru; if(!baru) delete users[u].nonaktif; await api('PUT','/config/users/'+encodeURIComponent(u)+'.json', users[u]); }
-if(hosts[u]){ hosts[u].nonaktif = baru; if(!baru) delete hosts[u].nonaktif; await api('PUT','/config/hosts/'+encodeURIComponent(u)+'.json', hosts[u]); }
-if(baru){ try{ await api('DELETE','/config/userAktif/'+encodeURIComponent(u)+'.json'); }catch(e){} }
-catatLogAdmin((baru?'NONAKTIFKAN':'AKTIFKAN LAGI')+' Akun "'+u+'"');
-popupInfo(baru ? 'Akun "'+u+'" dinonaktifkan. Dia tidak bisa login sampai diaktifkan lagi.' : 'Akun "'+u+'" diaktifkan lagi.');
-refreshAdmin();
-}catch(e){ popupInfo('Gagal: '+e.message); }
-}
-async function ubahRoleUserOlehAdmin(u, roleBaru){
-var labelRole = (roleBaru === 'host') ? 'HOST' : 'PEMAIN';
-if(!await tanya('Ubah role akun "'+u+'" menjadi '+labelRole+'?')) return;
-try{
-var ud = await api('GET','/config/users/'+encodeURIComponent(u)+'.json');
-var hd = await api('GET','/config/hosts/'+encodeURIComponent(u)+'.json');
-var pin = (ud && ud.pin) || (hd && hd.pin) || null;
-var nonaktif = !!((ud && ud.nonaktif) || (hd && hd.nonaktif));
-var userObj = {...ud, username: u, pin: pin, role: roleBaru, createdAt: (ud && ud.createdAt) || serverNow()};
-if(nonaktif) userObj.nonaktif = true;
-await api('PUT','/config/users/'+encodeURIComponent(u)+'.json', userObj);
-if(roleBaru === 'host'){
-var hostObj = {...hd, username: u, email: (ud && ud.email) || null, authUid: (ud && ud.authUid) || null, pin: pin};
-if(nonaktif) hostObj.nonaktif = true;
-await api('PUT','/config/hosts/'+encodeURIComponent(u)+'.json', hostObj);
-} else {
-await api('DELETE','/config/hosts/'+encodeURIComponent(u)+'.json');
-try{ await api('DELETE','/config/hostAktif/'+encodeURIComponent(u)+'.json'); }catch(e){}
-}
-catatLogAdmin('Ubah role "'+u+'" -> '+labelRole);
-popupInfo('Role "'+u+'" berhasil diubah menjadi '+labelRole+'.');
-refreshAdmin();
-}catch(e){ popupInfo('Gagal ubah role: '+e.message); }
-}
-async function lepasKunciUser(u){
-if(!await tanya('Lepas kunci perangkat akun "'+u+'"? Akun ini akan bisa login lagi dari HP lain.')) return;
-try{
-await api('DELETE','/config/userAktif/'+encodeURIComponent(u)+'.json');
-await api('DELETE','/config/hostAktif/'+encodeURIComponent(u)+'.json');
-catatLogAdmin('Lepas kunci perangkat: "'+u+'"');
-popupInfo('Kunci perangkat "'+u+'" sudah dilepas.');
-refreshAdmin();
-}catch(e){ popupInfo('Gagal lepas kunci: '+e.message); }
-}
-async function tampilkanResetPin(){
-return;
-let dk = document.getElementById('daftarResetPin'); if(!dk) return;
-let req = {};
-try{ req = await api('GET','/config/mintaResetPin.json') || {}; }catch(e){}
-let names = Object.keys(req);
-if(!names.length){ dk.innerHTML = 'Tidak ada permintaan reset PIN.'; return; }
-let html = '';
-for(let u of names){
-let w = req[u] && req[u].waktu ? new Date(req[u].waktu).toLocaleString('id-ID') : '-';
-html += '<div style="border:2px solid #111;border-radius:10px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap">'
-+ '<div><b>' + u + '</b><br><span style="opacity:.7">Minta reset: ' + w + '</span></div>'
-+ '<div style="display:flex;gap:6px"><button onclick="resetPinOlehAdmin(\'' + u + '\')" style="background:#15803d;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">🔑 Reset jadi 1234</button>'
-+ '<button onclick="tolakResetPin(\'' + u + '\')" style="background:#57534e;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">✕ Tolak</button></div></div>';
-}
-dk.innerHTML = html;
-}
-async function resetPinOlehAdmin(u){
-if(!await tanya('Reset PIN akun "' + u + '" jadi 1234?')) return;
-try{
-let hashed = await hashPin('1234');
-let ud = await api('GET','/config/users/' + encodeURIComponent(u) + '.json');
-if(ud){ await api('PUT','/config/users/' + encodeURIComponent(u) + '.json', Object.assign({}, ud, {pin: hashed})); }
-else { await api('PUT','/config/users/' + encodeURIComponent(u) + '.json', {username: u, pin: hashed, role: 'player', createdAt: serverNow()}); }
-try{ await api('DELETE','/config/mintaResetPin/' + encodeURIComponent(u) + '.json'); }catch(e){}
-try{ await api('DELETE','/config/userAktif/' + encodeURIComponent(u) + '.json'); }catch(e){}
-try{ await api('DELETE','/config/kunciLogin/' + encodeURIComponent(u) + '.json'); }catch(e){}
-catatLogAdmin('Reset PIN (lupa PIN): "' + u + '" -> 1234');
-popupInfo('PIN "' + u + '" sudah direset jadi 1234. Kasih tahu dia lewat WA, suruh login pakai 1234 lalu Ganti PIN sendiri.');
-tampilkanResetPin(); refreshAdmin();
-}catch(e){ popupInfo('Gagal reset PIN: ' + e.message); }
-}
-async function tolakResetPin(u){
-try{ await api('DELETE','/config/mintaResetPin/' + encodeURIComponent(u) + '.json'); }catch(e){}
-tampilkanResetPin();
-}
-async function refreshAdmin(){
-try{
-let users = await api('GET','/config/users.json') || {};
-let hosts = await api('GET','/config/hosts.json') || {};
-let locks = await api('GET','/config/hostAktif.json') || {};
-let userLocks = await api('GET','/config/userAktif.json') || {};
-let allAccounts = {};
-for(let k in hosts){
-allAccounts[k] = {
-username: k,
-pin: String(hosts[k].pin || ''),
-role: 'host',
-nonaktif: !!hosts[k].nonaktif
-};
-}
-for(let k in users){
-if(k === 'admin') continue;
-allAccounts[k] = {
-username: k,
-pin: String(users[k].pin || (allAccounts[k] && allAccounts[k].pin) || ''),
-role: users[k].role || (allAccounts[k] ? 'host' : 'player'),
-nonaktif: !!(users[k].nonaktif || (allAccounts[k] && allAccounts[k].nonaktif))
-};
-}
-let info=document.getElementById('infoAdmin'); if(info) info.textContent='Terakhir dicek: '+new Date().toLocaleTimeString('id-ID');
-let dk=document.getElementById('daftarAdmin'); if(!dk) return;
-let names=Object.keys(allAccounts);
-var cari=(window._cariHost||'').toLowerCase().trim();
-var filt=window._filterHost||'all';
-var urut=window._urutHost||'nama';
-var _st={};
-names.forEach(function(_u){
-var _acc = allAccounts[_u];
-var _l = locks[_u];
-var _ul = userLocks[_u];
-var _kRoom = _l && _l.roomId;
-var _onRoom = _kRoom && serverNow()-(_l.waktu||0)<30000;
-var _onApp = _ul && serverNow()-(_ul.waktu||0)<60000;
-var _ny = _kRoom && !_onRoom;
-_st[_u]={
-role: _acc.role,
-kunciRoom: !!_kRoom,
-kunciDevice: !!(_ul && _onApp),
-online: !!(_onRoom || _onApp),
-nyangkut: !!_ny,
-nonaktif: !!_acc.nonaktif
-};
-});
-if(cari) names=names.filter(function(n){ return n.toLowerCase().indexOf(cari)>=0; });
-if(filt==='host') names=names.filter(function(n){ return _st[n].role==='host'; });
-if(filt==='player') names=names.filter(function(n){ return _st[n].role==='player'; });
-if(filt==='online') names=names.filter(function(n){ return _st[n].online; });
-if(filt==='nyangkut') names=names.filter(function(n){ return _st[n].nyangkut; });
-if(filt==='nonaktif') names=names.filter(function(n){ return _st[n].nonaktif; });
-if(urut==='online') names.sort(function(a,b){ return (_st[b].online - _st[a].online) || a.localeCompare(b); });
-else if(urut==='role') names.sort(function(a,b){ return ((_st[b].role==='host') - (_st[a].role==='host')) || a.localeCompare(b); });
-else names.sort(function(a,b){ return a.localeCompare(b); });
-var _tot=Object.keys(allAccounts).length;
-var _totHost=Object.keys(_st).filter(k=>_st[k].role==='host').length;
-var _totPlayer=Object.keys(_st).filter(k=>_st[k].role==='player').length;
-var _on2=Object.keys(_st).filter(k=>_st[k].online).length;
-var _room=Object.keys(_st).filter(k=>_st[k].kunciRoom).length;
-var _statEl=document.getElementById('statAdmin');
-if(_statEl) _statEl.innerHTML='Total Akun: <b>'+_tot+'</b> (🎙️ Host: <b>'+_totHost+'</b> • 👤 Pemain: <b>'+_totPlayer+'</b>) • ( 🟢 ): <b>'+_on2+'</b> • Room Jalan: <b>'+_room+'</b>';
-tampilkanLogAdmin();
-if(!names.length){ dk.innerHTML='<div class="small">Tidak ada akun yang cocok dengan filter.</div>'; return; }
-let html='';
-for(let idx=0; idx<names.length; idx++){
-let u=names[idx];
-let acc=allAccounts[u];
-let st=_st[u];
-let lock=locks[u];
-let adaKunci = st.kunciRoom;
-let online = st.online;
-let nyangkut = st.nyangkut;
-let jml=''; let roomTxt='-';
-if(adaKunci){ roomTxt=lock.roomId; try{ let r=await api('GET','/rooms/'+lock.roomId+'.json'); jml = r && r.pemain ? Object.keys(r.pemain).length : 0; }catch(e){} }
-let umurKunci = adaKunci ? Math.max(0, Math.round((serverNow()-(lock.waktu||0))/1000)) : 0;
-let roleBadge = acc.role==='host'
-? '<span style="background:#7c2d12;color:#fff;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;margin-left:6px">🎙️ HOST</span>'
-: '<span style="background:#2563eb;color:#fff;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;margin-left:6px">👤 PEMAIN</span>';
-html += '<div style="border:2px solid #111;border-radius:12px;padding:12px;margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><div style="display:flex;align-items:center;flex-wrap:wrap"><b style="font-size:17px">'+u+'</b>'+roleBadge+'</div><span style="font-size:12px;font-weight:800;color:'+(online?'#15803d':(nyangkut?'#b45309':'#888'))+'">'+(online?'( 🟢 )':(nyangkut?'( 🟡 )':'( ⚪ )'))+'</span><button onclick="toggleHostAdmin('+idx+',this)" style="background:#111;color:#fff;padding:6px 10px;font-size:12px;width:auto;margin:0">▲</button></div>'
-+ '<div id="isiHost-'+idx+'" style="margin-top:6px">'
-+ '<div class="small">Status: '+(acc.nonaktif?'<b style="color:var(--danger-text)">⛔ Nonaktif</b>':'Aktif')+(adaKunci?' • Room: <b>'+roomTxt+'</b> • Pemain: '+jml+(nyangkut?' ('+umurKunci+'d lalu)':''):'')+'</div>'
-+ '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">'
-+ (acc.role==='player'
-? '<button onclick="ubahRoleUserOlehAdmin(\''+u+'\',\'host\')" style="background:#7c2d12;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">⬆️ Jadikan Host</button>'
-: '<button onclick="ubahRoleUserOlehAdmin(\''+u+'\',\'player\')" style="background:#2563eb;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">⬇️ Jadikan Pemain</button>')
-+ '<button onclick="toggleEditAdmin('+idx+',this)" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">✏️ Ubah Username ▼</button>'
-+ '</div>'
-+ '<div id="editAdmin-'+idx+'" style="display:none;margin-top:8px;padding:10px;background:#f8fafc;border-radius:10px;color:#111">'
-+ '<label class="small">Username baru</label><input id="userAdmin-'+idx+'" type="text" value="'+u+'" style="width:100%;padding:10px;font-size:15px">'
-+ '<label class="small">PIN lama (kosongkan jika reset Admin)</label><input id="pinLamaAdmin-'+idx+'" type="tel" inputmode="numeric" oninput="this.value=this.value.replace(/\\D/g,\'\')" placeholder="Kosongkan untuk reset" style="width:100%;padding:10px;font-size:15px">'
-+ '<label class="small">PIN baru (kosongkan jika tidak ganti PIN)</label><input id="pinAdmin-'+idx+'" type="tel" inputmode="numeric" oninput="this.value=this.value.replace(/\\D/g,\'\')" value="" placeholder="'+(String(acc.pin||'').startsWith('sha256:')?'🔒 Terenkripsi (isi angka baru untuk ubah)':'Minimal 4 angka')+'" style="width:100%;padding:10px;font-size:15px;margin-top:6px">'
-+ '<button onclick="simpanHostOlehAdmin(\''+u+'\','+idx+')" style="background:#15803d;color:#fff;padding:8px 12px;font-size:13px;width:auto">💾 Simpan Perubahan</button>'
-+ '</div>'
-+ '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">'
-+ (adaKunci?'<button onclick="ambilAlihHost(\''+u+'\',\''+lock.roomId+'\')" style="background:#7c3aed;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">👑 Ambil Alih Room</button><button onclick="lepasPaksaHost(\''+u+'\',\''+lock.roomId+'\')" style="background:#b00;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">⛔ Lepas Paksa Room</button>':'')
-+ (st.kunciDevice || st.kunciRoom ? '<button onclick="lepasKunciUser(\''+u+'\')" style="background:#0369a1;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">🔓 Lepas Kunci HP</button>' : '')
-+ '<button onclick="toggleNonaktifHost(\''+u+'\')" style="background:#b45309;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">'+(acc.nonaktif?'✅ Aktifkan Lagi':'⛔ Nonaktifkan')+'</button>'
-+ '<button onclick="hapusHostOlehAdmin(\''+u+'\',\''+(adaKunci?lock.roomId:'')+'\')" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto;margin:0">🗑️ Hapus Akun</button>'
-+ '</div></div></div>';
-}
-let aktif=document.activeElement;
-if(aktif && aktif.tagName==='INPUT' && dk.contains(aktif)){ return; }
-let simpanNilai={}; try{ dk.querySelectorAll('input').forEach(function(el){ simpanNilai[el.id]=el.value; }); }catch(e2){}
-if(html !== window._lastAdminHtml){ dk.innerHTML=html; window._lastAdminHtml=html; }
-try{ Object.keys(simpanNilai).forEach(function(id){ let el=document.getElementById(id); if(el && el.value!==simpanNilai[id]) el.value=simpanNilai[id]; }); }catch(e2){}
-tampilkanResetPin();
-}catch(e){ let dk=document.getElementById('daftarAdmin'); if(dk) dk.innerHTML='<div class="small">Gagal memuat: '+e.message+'</div>'; }
-}
-function tampilkanAdmin(){ tampilkanResetPin(); refreshAdmin(); if(window._adminTimer) clearInterval(window._adminTimer); window._adminTimer=setInterval(refreshAdmin, 10000); }
-function keluarAdmin(){ try{ if(window._adminTimer) clearInterval(window._adminTimer); }catch(e){} document.getElementById('admin').classList.add('hidden'); document.getElementById('home').classList.remove('hidden'); pulihkanCardHost(); mode=''; hostUser=''; try{ parent.switchView('landing'); }catch(e){} }
-async function simpanPinAdmin(){
-let pLama=(document.getElementById('pinAdminLama').value||'').trim();
-let p=(document.getElementById('pinAdminBaru').value||'').trim();
-if(!/^\d{4,}$/.test(p)){ popupInfo('PIN Admin hanya angka, minimal 4 angka.'); return; }
-try{
-let sh = await api('GET','/config/admin.json');
-let cekAdm = await verifikasiPin(pLama, sh && sh.pin);
-if(!sh || !cekAdm.ok){ popupInfo('PIN Admin lama salah. Cek lagi.'); return; }
-await api('PUT','/config/admin.json', {pin: await hashPin(p)});
-document.getElementById('pinAdminLama').value=''; document.getElementById('pinAdminBaru').value='';
-popupInfo('PIN Admin tersimpan & terenkripsi.');
-}catch(e){ popupInfo('Gagal simpan PIN Admin: '+e.message); }
-}
-async function simpanHostOlehAdmin(uLama, idx){
-let uBaru=(document.getElementById('userAdmin-'+idx).value||'').trim().toLowerCase().replace(/[^a-z0-9_]/g,'');
-let pLama=(document.getElementById('pinLamaAdmin-'+idx).value||'').trim();
-let pBaru=(document.getElementById('pinAdmin-'+idx).value||'').trim();
-if(!uBaru || uBaru.length<3){ popupInfo('Username minimal 3 huruf/angka, tanpa spasi.'); return; }
-if(uBaru==='admin'){ popupInfo('Username "admin" dipakai untuk Admin.'); return; }
-if(pBaru && !/^\d{4,}$/.test(pBaru)){ popupInfo('PIN hanya angka, minimal 4 angka.'); return; }
-try{
-let users = await api('GET','/config/users.json') || {};
-let hosts = await api('GET','/config/hosts.json') || {};
-let curAcc = users[uLama] || (hosts[uLama] ? {username:uLama, pin:hosts[uLama].pin, role:'host', nonaktif:hosts[uLama].nonaktif} : null);
-if(pLama){
-let cekLama = await verifikasiPin(pLama, curAcc && curAcc.pin);
-if(!curAcc || !cekLama.ok){ popupInfo('PIN lama salah. Kosongkan kalau mau reset.'); return; }
-}
-if(uBaru!==uLama && (users[uBaru] || hosts[uBaru])){ popupInfo('Username "'+uBaru+'" sudah dipakai akun lain.'); return; }
-let pinSimpan = pBaru ? (await hashPin(pBaru)) : ((curAcc && curAcc.pin) ? String(curAcc.pin) : null);
-let roleSimpan = (curAcc && curAcc.role) || 'player';
-let newUserObj = {...curAcc, username: uBaru, pin: pinSimpan, role: roleSimpan, createdAt: (curAcc && curAcc.createdAt) || serverNow()};
-if(curAcc && curAcc.nonaktif) newUserObj.nonaktif = true;
-await api('PUT','/config/users/'+encodeURIComponent(uBaru)+'.json', newUserObj);
-if(uBaru!==uLama) await api('DELETE','/config/users/'+encodeURIComponent(uLama)+'.json');
-if(uBaru!==uLama && newUserObj.email) await api('PUT','/config/emailIndex/'+String(newUserObj.email).trim().toLowerCase().split('@').join('_at_').split('.').join(',').replace(/[^a-z0-9_,-]/g,'_')+'.json', {username:uBaru, uid:newUserObj.authUid||null});
-if(roleSimpan === 'host'){
-let hObj = {...hosts[uLama], username: uBaru, email: newUserObj.email || null, authUid: newUserObj.authUid || null, pin: pinSimpan}; if(newUserObj.nonaktif) hObj.nonaktif = true;
-await api('PUT','/config/hosts/'+encodeURIComponent(uBaru)+'.json', hObj);
-if(uBaru!==uLama) await api('DELETE','/config/hosts/'+encodeURIComponent(uLama)+'.json');
-}
-if(uBaru!==uLama){
-try{ let locks=await api('GET','/config/hostAktif.json')||{}; if(locks[uLama]){ await api('PUT','/config/hostAktif/'+encodeURIComponent(uBaru)+'.json', {roomId:locks[uLama].roomId, waktu:serverNow(), username:uBaru, deviceId:locks[uLama].deviceId}); await api('DELETE','/config/hostAktif/'+encodeURIComponent(uLama)+'.json'); } }catch(e){}
-try{ await api('DELETE','/config/userAktif/'+encodeURIComponent(uLama)+'.json'); }catch(e){}
-}
-catatLogAdmin('Update akun: '+uLama+' -> '+uBaru);
-popupInfo('Akun tersimpan: '+uBaru); refreshAdmin();
-}catch(e){ popupInfo('Gagal simpan akun: '+e.message); }
-}
-async function ambilAlihHost(u, roomIdTarget){
-if(!await tanya('AMBIL ALIH room Host "'+u+'"?\n\nHost lama langsung balik ke menu awal, dan kamu yang jadi Host di room itu. Pemain di room tetap main.')) return;
-try{
-await api('PATCH','/rooms/'+roomIdTarget+'.json',{diambilAlih:true});
-await api('PUT','/config/hostAktif/'+encodeURIComponent(u)+'.json', {roomId:roomIdTarget, waktu:serverNow(), username:u, deviceId:deviceId});
-window._sayaPengambilAlih=true;
-try{ if(window._adminTimer) clearInterval(window._adminTimer); }catch(e){}
-roomId=roomIdTarget; mode='host'; hostUser=u;
-try{ localStorage.setItem('xms_host_room', roomIdTarget); localStorage.setItem('xms_host_user', u); }catch(e){}
-document.getElementById('admin').classList.add('hidden'); document.getElementById('host').classList.remove('hidden'); tampilkanBtnProfilHost();
-document.getElementById('kodeRoom').textContent=roomIdTarget;
-setStatus(true);
-startPoll();
-setTimeout(async()=>{ try{ await api('PATCH','/rooms/'+roomIdTarget+'.json',{diambilAlih:null}); }catch(e){} window._sayaPengambilAlih=false; }, 3000);
-}catch(e){ popupInfo('Gagal ambil alih: '+e.message); }
-}
-async function lepasPaksaHost(u, roomIdTarget){
-if(!await tanya('LEPAS PAKSA Host "'+u+'"?\n\nHost + SEMUA pemain di room itu balik ke menu awal.')) return;
-let sesiLamaPaksa=null;
-try{ let rPaksa = await api('GET','/rooms/'+roomIdTarget+'.json'); if(rPaksa) sesiLamaPaksa = rPaksa.sesi || null; }catch(e){}
-try{ await api('PATCH','/rooms/'+roomIdTarget+'.json',{hostKeluar:true, diambilAlih:true, status:'ditutup'}); }catch(e){}
-try{ await api('DELETE','/config/hostAktif/'+encodeURIComponent(u)+'.json'); }catch(e){}
-setTimeout(async()=>{ try{
-let cekPaksa = await api('GET','/rooms/'+roomIdTarget+'.json');
-if(!cekPaksa) return;
-if(((cekPaksa && cekPaksa.sesi) || null) !== sesiLamaPaksa) return;
-await api('DELETE','/rooms/'+roomIdTarget+'.json');
-}catch(e){} }, 2500);
-popupInfo('Host "'+u+'" sudah dilepas paksa. Kuncinya sudah dihapus, dia bisa login lagi.'); refreshAdmin();
-}
 function tampilkanPopupWA(pesan){ let el=document.getElementById('teksPopupWA'); if(el) el.textContent=pesan; let p=document.getElementById('popupWA'); if(p) p.style.display='flex'; }
 function tutupPopupWA(){ let p=document.getElementById('popupWA'); if(p) p.style.display='none'; }
 let _popupInfoCallback=null;
@@ -705,7 +405,6 @@ function tutupPopupInfo(){ let p=document.getElementById('popupInfo'); if(p) p.s
 let _tanyaResolve=null;
 function tanya(pesan){ return new Promise((resolve)=>{ _tanyaResolve=resolve; let el=document.getElementById('teksPopupTanya'); if(el) el.textContent=pesan; let p=document.getElementById('popupTanya'); if(p) p.style.display='flex'; }); }
 function jawabTanya(ya){ let p=document.getElementById('popupTanya'); if(p) p.style.display='none'; let r=_tanyaResolve; _tanyaResolve=null; if(r) r(!!ya); }
-function toggleEditAdmin(idx, btn){ let w=document.getElementById('editAdmin-'+idx); if(!w) return; let buka=w.style.display==='none'; w.style.display=buka?'block':'none'; if(btn) btn.textContent=(buka?'✏️ Ubah Username ▲':'✏️ Ubah Username ▼'); }
 function tampilkanPopupAngka(){ let p=document.getElementById('popupAngka'); if(p) p.style.display='block'; }
 function tutupPopupAngka(){ let p=document.getElementById('popupAngka'); if(p) p.style.display='none'; }
 function syncPopupAngka(v){ let el=document.getElementById('isiPopupAngka'); if(!el) return; el.textContent=(v!=null ? v : '-'); if(v==null){ el.style.color=''; return; } let n=parseInt(String(v).split('-').pop()); let w=warnaBolaBingo(n); if(w) el.style.color=w.teksPopup; }
@@ -763,32 +462,7 @@ window._modeFokusPemain = !!aktif;
 let p=document.getElementById('player'); if(p) p.classList.toggle('fokus-spin', !!aktif);
 }
 function toggleDaftarPemain(){ let w=document.getElementById('isiDaftarPemain'); if(!w) return; let buka=w.style.display==='none'; w.style.display=buka?'block':'none'; let b=document.getElementById('btnDaftarPemain'); if(b) b.textContent=buka?'▲ Minimize':'▼ Tampilkan'; }
-function toggleAdminPin(){ let w=document.getElementById('isiAdminPin'); if(!w) return; let buka=w.style.display==='none'; w.style.display=buka?'block':'none'; let b=document.getElementById('btnAdminPin'); if(b) b.textContent=buka?'▲ Minimize':'▼ Tampilkan'; }
 function toggleCardHost(){ let w=document.getElementById('isiCardHost'); if(!w) return; let buka=w.style.display==='none'; w.style.display=buka?'block':'none'; let b=document.getElementById('btnCardHost'); if(b) b.textContent=buka?'▲ Minimize':'▼ Tampilkan'; }
-async function hapusHostOlehAdmin(u, roomIdTarget){
-if(!await tanya('HAPUS Akun "'+u+'"?\n\nUsername + PIN-nya hilang permanen dan tidak bisa login lagi.'+(roomIdTarget?'\nRoom-nya juga ikut ditutup.':''))) return;
-try{
-await api('DELETE','/config/users/'+encodeURIComponent(u)+'.json');
-await api('DELETE','/config/hosts/'+encodeURIComponent(u)+'.json');
-try{ catatLogAdmin('Hapus Akun: "'+u+'"'); }catch(e){}
-}catch(e){ popupInfo('Gagal hapus akun: '+e.message); return; }
-let targetRoom = roomIdTarget;
-if(!targetRoom){ try{ let lockDel = await api('GET','/config/hostAktif/'+encodeURIComponent(u)+'.json'); if(lockDel && lockDel.roomId) targetRoom = lockDel.roomId; }catch(e){} }
-if(targetRoom){
-let sesiLamaHapus=null;
-try{ let rHapus = await api('GET','/rooms/'+targetRoom+'.json'); if(rHapus) sesiLamaHapus = rHapus.sesi || null; }catch(e){}
-try{ await api('PATCH','/rooms/'+targetRoom+'.json',{hostKeluar:true, diambilAlih:true, status:'ditutup'}); }catch(e){}
-setTimeout(async()=>{ try{
-let cekHapus = await api('GET','/rooms/'+targetRoom+'.json');
-if(!cekHapus) return;
-if(((cekHapus && cekHapus.sesi) || null) !== sesiLamaHapus) return;
-await api('DELETE','/rooms/'+targetRoom+'.json');
-}catch(e){} }, 2500);
-}
-try{ await api('DELETE','/config/hostAktif/'+encodeURIComponent(u)+'.json'); }catch(e){}
-try{ await api('DELETE','/config/userAktif/'+encodeURIComponent(u)+'.json'); }catch(e){}
-popupInfo('Akun "'+u+'" sudah dihapus.'); refreshAdmin();
-}
 async function konfirmasiPinHost(){
 let infoEl=document.getElementById('infoPinHost'); if(infoEl) infoEl.textContent='Mengecek room...';
 let auth = syncAuthBingo75();
@@ -817,7 +491,7 @@ let roomTerlantar = false;
 if(roomLama){ let terakhir = roomLama.hostLastSeen || roomLama.createdAt || 0; roomTerlantar = (serverNow() - terakhir) > 60*1000; }
 if(roomLama && !roomLama.hostKeluar && roomLama.status!=='ditutup' && !roomTerlantar){ if(infoEl) infoEl.textContent='Kode Room '+kodeBaru+' masih dipakai Host lain. Pilih kode lain.'; popupInfo('Kode Room '+kodeBaru+' masih dipakai Host lain. Pilih kode lain.'); return; }
 let sesiBaru = serverNow()+'-'+Math.random().toString(36).slice(2,8);
-await api('PUT','/rooms/'+encodeURIComponent(kodeBaru)+'.json',{kode:kodeBaru,mode:modeGame,status:'menunggu',angkaTerakhir:null,riwayat:[],pemenang:null,pemain:{},hostKeluar:false,createdAt:serverNow(),sesi:sesiBaru});
+await api('PUT','/rooms/'+encodeURIComponent(kodeBaru)+'.json',{kode:kodeBaru,mode:modeGame,status:'menunggu',angkaTerakhir:null,riwayat:[],pemenang:null,pemain:{},hostKeluar:false,createdAt:serverNow(),sesi:sesiBaru,hostUid:parent.xmsUid()});
 roomId = kodeBaru; mode='host'; hostUser=user;
 try{ await api('PUT','/config/hostAktif/'+encodeURIComponent(user)+'.json', {roomId:roomId, waktu:serverNow(), username:user, deviceId:deviceId}); }catch(err){}
 try{ localStorage.setItem('xms_host_room', roomId); localStorage.setItem('xms_host_user', user); }catch(err){}
@@ -2068,209 +1742,7 @@ setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s); }, 650);
 });
 })();</script>
 
-<script>(function(){
-var CFG = {bingo:['pemenangHost','pemenangPlayer','popupBingo'], namaPemenang:['namaMenangHost','namaMenangPlayer']};
-/* $ disatukan di atas: definisi ganda dihapus */
-function namaPemenang(){
-for(var i = 0; i < CFG.namaPemenang.length; i++){ var el = $(CFG.namaPemenang[i]); if(el && el.textContent.trim()) return el.textContent.trim(); }
-return 'BINGO';
-}
 
-
-function hapus(id){ var el = $(id); if(el && el.parentNode) el.parentNode.removeChild(el); }
-function bolaBesar(nomor){
-try{
-hapus('xmsV39BolaBesar');
-var w = document.createElement('div');
-w.id = 'xmsV39BolaBesar';
-w.innerHTML = '<div class="xmsV39BolaBesarIsi"><span>ANGKA</span><b>' + nomor + '</b></div>';
-document.body.appendChild(w);
-setTimeout(function(){ hapus('xmsV39BolaBesar'); }, 1650);
-}catch(e){}
-}
-function pecahTombol(x, y){
-try{
-var warna = ['#dc2626','#f59e0b','#15803d','#2563eb','#7c3aed','#ec4899'];
-for(var i = 0; i < 14; i++){
-var p = document.createElement('span');
-p.className = 'xmsV39Pecah';
-p.style.left = x + 'px';
-p.style.top = y + 'px';
-p.style.background = warna[i % warna.length];
-var ang = (i / 14) * Math.PI * 2 + Math.random() * 0.4;
-var jarak = 30 + Math.random() * 55;
-p.style.setProperty('--dx', (Math.cos(ang) * jarak).toFixed(0) + 'px');
-p.style.setProperty('--dy', (Math.sin(ang) * jarak).toFixed(0) + 'px');
-document.body.appendChild(p);
-(function(el){ setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 750); })(p);
-}
-}catch(e){}
-}
-function hurufJatuh(){
-try{
-hapus('xmsV39Huruf');
-var w = document.createElement('div');
-w.id = 'xmsV39Huruf';
-var huruf = [['B','#dc2626'],['I','#f59e0b'],['N','#15803d'],['G','#2563eb'],['O','#7c3aed']];
-huruf.forEach(function(h, i){
-var s = document.createElement('span');
-s.className = 'xmsV39Huruf';
-s.textContent = h[0];
-s.style.color = h[1];
-s.style.animationDelay = (i * 0.15).toFixed(2) + 's';
-w.appendChild(s);
-});
-document.body.appendChild(w);
-setTimeout(function(){ hapus('xmsV39Huruf'); }, 2700);
-}catch(e){}
-}
-function chaseMulai(){
-try{
-var cells = document.querySelectorAll('.cell.mark');
-cells.forEach(function(c, i){
-c.style.animationDelay = (i * 0.12).toFixed(2) + 's';
-c.classList.add('xmsV39Chase');
-});
-}catch(e){}
-}
-function chaseStop(){
-try{ document.querySelectorAll('.xmsV39Chase').forEach(function(c){ c.classList.remove('xmsV39Chase'); c.style.animationDelay = ''; }); }catch(e){}
-}
-function kilat(){
-try{
-hapus('xmsV39Kilat');
-var w = document.createElement('div');
-w.id = 'xmsV39Kilat';
-w.innerHTML = '<span>\u26A1</span>';
-document.body.appendChild(w);
-setTimeout(function(){ hapus('xmsV39Kilat'); }, 850);
-}catch(e){}
-}
-function goyangLayar(){
-try{
-document.body.classList.remove('xmsV39Goyang');
-void document.body.offsetWidth;
-document.body.classList.add('xmsV39Goyang');
-setTimeout(function(){ document.body.classList.remove('xmsV39Goyang'); }, 550);
-}catch(e){}
-}
-function hujanEmoji(){
-try{
-var emoji = ['\uD83C\uDF89','\uD83C\uDF8A','\u2B50','\uD83C\uDFC6','\uD83C\uDF88','\u2728'];
-for(var i = 0; i < 22; i++){
-var s = document.createElement('span');
-s.className = 'xmsV39EmojiJatuh';
-s.textContent = emoji[i % emoji.length];
-s.style.left = (Math.random() * 96).toFixed(1) + 'vw';
-s.style.fontSize = (20 + Math.random() * 16).toFixed(0) + 'px';
-s.style.animationDelay = (Math.random() * 1).toFixed(2) + 's';
-s.style.animationDuration = (2.4 + Math.random() * 1.2).toFixed(2) + 's';
-document.body.appendChild(s);
-(function(el){ setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 4200); })(s);
-}
-}catch(e){}
-}
-function disko(){
-try{
-hapus('xmsV39Disko');
-var w = document.createElement('div');
-w.id = 'xmsV39Disko';
-document.body.appendChild(w);
-setTimeout(function(){ hapus('xmsV39Disko'); }, 3000);
-}catch(e){}
-}
-function ticker(){
-try{
-hapus('xmsV39Ticker');
-var nama = namaPemenang();
-var teks = '';
-for(var i = 0; i < 3; i++) teks += '\uD83C\uDFC6 ' + nama + ' MENANG! \uD83C\uDFC6 ';
-var w = document.createElement('div');
-w.id = 'xmsV39Ticker';
-var s = document.createElement('span');
-s.textContent = teks;
-w.appendChild(s);
-document.body.appendChild(w);
-setTimeout(function(){ hapus('xmsV39Ticker'); }, 6500);
-}catch(e){}
-}
-function rayakanBingo(el){
-try{
-if(!el || el.dataset.xmsV39Done === '1') return;
-el.dataset.xmsV39Done = '1';
-hurufJatuh();
-kilat();
-goyangLayar();
-hujanEmoji();
-disko();
-ticker();
-chaseMulai();
-}catch(e){}
-}
-siap(function(){
-try{
-CFG.bingo.forEach(function(id){
-var el = $(id);
-if(!el) return;
-new MutationObserver(function(){
-if(terlihat(el)) rayakanBingo(el);
-else { el.dataset.xmsV39Done = ''; chaseStop(); }
-}).observe(el, {attributes:true, attributeFilter:['class','style'], childList:true, subtree:true, characterData:true});
-if(terlihat(el)) rayakanBingo(el);
-});
-}catch(e){}
-try{
-document.querySelectorAll('.hist').forEach(function(hist){
-var pills = hist.querySelectorAll('.pill');
-var terakhir = pills.length ? pills[pills.length - 1].textContent.trim() : '';
-new MutationObserver(function(){
-try{
-var ps = hist.querySelectorAll('.pill');
-if(!ps.length) return;
-var teks = ps[ps.length - 1].textContent.trim();
-if(teks && teks !== terakhir){
-terakhir = teks;
-bolaBesar(teks);
-}
-}catch(e){}
-}).observe(hist, {childList:true, subtree:true});
-});
-}catch(e){}
-try{
-document.addEventListener('click', function(ev){
-try{
-var btn = ev.target && ev.target.closest ? ev.target.closest('button') : null;
-if(!btn) return;
-if(!/bingo|spin|acak/i.test(btn.textContent || '')) return;
-var r = btn.getBoundingClientRect();
-pecahTombol(r.left + r.width / 2, r.top + r.height / 2);
-}catch(e){}
-});
-}catch(e){}
-try{
-var kartu = $('wadahKartu');
-if(kartu){
-var raf = null;
-kartu.addEventListener('pointermove', function(ev){
-if(raf) return;
-raf = requestAnimationFrame(function(){
-raf = null;
-try{
-var r = kartu.getBoundingClientRect();
-var px = (ev.clientX - r.left) / r.width - 0.5;
-var py = (ev.clientY - r.top) / r.height - 0.5;
-kartu.style.transition = 'transform .15s ease';
-kartu.style.transform = 'perspective(700px) rotateX(' + (-py * 10).toFixed(1) + 'deg) rotateY(' + (px * 10).toFixed(1) + 'deg)';
-}catch(e){}
-});
-});
-kartu.addEventListener('pointerleave', function(){
-kartu.style.transform = '';
-});
-}
-}catch(e){}
-});
-})();</script>
 
 <style>body{background:var(--bg-page)!important;color:var(--text-main)!important}.small{color:var(--text-muted)!important}.card .small{color:var(--text-muted) !important}.modal-awal .modal-box .small,#popupInfo .small,#popupTanya .small,#popupWA .small,#popupBingo .small,#modalProfilHost .small{color:#444 !important}.sub{color:var(--text-muted)!important}.card .sub{color:var(--text-muted) !important}.modal-awal .modal-box .sub{color:#333 !important}</style>
 
@@ -2299,7 +1771,7 @@ var dasar = parent.location.origin + parent.location.pathname;
 var teks = 'Ayo main XMS Bingo! Kode Room: ' + kode + '\n' + dasar + '?' + (jenis === 'multi' ? 'multi' : 'room') + '=' + kode;
 window.open('https://wa.me/?text=' + encodeURIComponent(teks), '_blank');
 }</script>
-<script src="xms-hemat.js?v=104"></script>
+<script src="xms-hemat.js?v=107"></script>
 <style>#kodeRoom{color:#111!important;-webkit-text-fill-color:#111!important;font-size:40px!important;font-weight:900!important;letter-spacing:6px;text-align:center}</style>
 </body></html>
 <script>window.xmsCekKembaliRoom = async function(){
