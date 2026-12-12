@@ -76,3 +76,8 @@ RIWAYAT VERSI:
   V108 = Alat Admin baru: tutup/buka pendaftaran, cek dan hapus room macet,
         statistik akun baru. WAJIB ganti aturan database ke "Aturan Database V108".
   Catatan: icon-192.png dan icon-512.png dipakai untuk "Pasang Aplikasi" (manifest.json).
+  Manifest: id, categories, dan screenshot (ss-1.png, ss-2.png) untuk PWABuilder/Play Store.
+  V109 = Pilihan tema dan tata letak di Menu (3 tata letak: Kartu Rapi, Kisi Ikon, Menu Bawah). Tema: Neon Gaming, Neon Rapi, Terang Ceria, Minimalis, Retro Bingo.
+        Pilihan tema disimpan di HP masing-masing. Aturan database tetap "V108".
+  V110 = Tampilan lebih rapi: logo di atas, tombol seragam, badge versi hanya admin,
+        tema bawaan Neon Rapi + Menu Bawah (bisa diganti di Menu).
