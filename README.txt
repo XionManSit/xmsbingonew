@@ -82,3 +82,5 @@ RIWAYAT VERSI:
   V110 = Tampilan lebih rapi: logo di atas, tombol seragam, badge versi hanya admin,
         tema bawaan Neon Rapi + Menu Bawah (bisa diganti di Menu).
   V111 = Perbaikan tombol "Buka Pendaftaran" (sebelumnya gagal HTTP 400).
+  V112 = Masuk & Daftar baru: daftar 3 langkah, cek username langsung, pilih avatar,
+        langsung masuk setelah daftar, tombol lihat password, ingat username terakhir.
