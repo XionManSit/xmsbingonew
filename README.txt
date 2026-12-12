@@ -81,3 +81,4 @@ RIWAYAT VERSI:
         Pilihan tema disimpan di HP masing-masing. Aturan database tetap "V108".
   V110 = Tampilan lebih rapi: logo di atas, tombol seragam, badge versi hanya admin,
         tema bawaan Neon Rapi + Menu Bawah (bisa diganti di Menu).
+  V111 = Perbaikan tombol "Buka Pendaftaran" (sebelumnya gagal HTTP 400).
