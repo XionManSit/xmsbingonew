@@ -89,3 +89,4 @@ RIWAYAT VERSI:
   V115 = Game Papan ditambah Connect Four, Suit, Memory Match, Tebak Angka. Aturan database tetap V113.
   V116 = Tampilan Masuk/Daftar bergaya panel biru yang bergeser (fungsi sama).
   V117 = Papan Peringkat + statistik pemain, ringkasan game untuk Host, banner sinyal terputus + sambung ulang otomatis. Perlu Aturan Database V117.
+  V118 = Aplikasi terbuka layar penuh (display_override fullscreen). Hapus lalu pasang ulang aplikasi supaya berlaku.
