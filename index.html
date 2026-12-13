@@ -25,13 +25,14 @@
 <b>XMS BINGO</b>
 <p>Memuat game...</p>
 <button onclick="location.reload()">🔄 Muat Ulang</button>
-<small>VERSI V113</small>
+<small>VERSI V117</small>
 </div>
-<iframe id="frame-landing" class="xms-frame aktif" src="landing.html?v=113" allow="autoplay"></iframe>
-<iframe id="frame-bingo75" class="xms-frame" data-src="bingo75.html?v=113" allow="autoplay"></iframe>
-<iframe id="frame-multi" class="xms-frame" data-src="multi.html?v=113" allow="autoplay"></iframe>
-<iframe id="frame-papan" class="xms-frame" data-src="papan.html?v=113" allow="autoplay"></iframe>
-<iframe id="frame-admin" class="xms-frame" data-src="admin.html?v=113" allow="autoplay"></iframe>
+<div id="bannerSinyal" style="display:none;position:fixed;top:0;left:0;right:0;z-index:99999;color:#fff;text-align:center;padding:8px;font-weight:800;font-size:14px"></div>
+<iframe id="frame-landing" class="xms-frame aktif" src="landing.html?v=117" allow="autoplay"></iframe>
+<iframe id="frame-bingo75" class="xms-frame" data-src="bingo75.html?v=117" allow="autoplay"></iframe>
+<iframe id="frame-multi" class="xms-frame" data-src="multi.html?v=117" allow="autoplay"></iframe>
+<iframe id="frame-papan" class="xms-frame" data-src="papan.html?v=117" allow="autoplay"></iframe>
+<iframe id="frame-admin" class="xms-frame" data-src="admin.html?v=117" allow="autoplay"></iframe>
 <script>try{ if(location.search.indexOf('update=1') !== -1){ ['frame-landing','frame-bingo75','frame-multi','frame-papan','frame-admin'].forEach(function(id){ var f = document.getElementById(id); if(f){ var dasar = (f.getAttribute('src') || '').split('?')[0]; if(!dasar){ return; } f.src = dasar + '?update=1&v=' + Date.now(); } }); } }catch(e){}</script>
 <div id="modalProfilHost" onclick="if(event.target===this) tutupProfilShell()">
 <div class="kotak">
@@ -45,7 +46,7 @@
 <button class="btn-tutup" onclick="keluarAkunShell()" style="background:#b91c1c;color:#fff">🚪 Keluar Akun</button><button class="btn-tutup" onclick="tutupProfilShell()">Tutup</button>
 </div>
 </div>
-<script>var VERSI_SHELL = 'V113';
+<script>var VERSI_SHELL = 'V117';
 var DB = 'https://gen-lang-client-0952182913-default-rtdb.asia-southeast1.firebasedatabase.app';
 var serverOffset = 0;
 var pendingRoomCode = '';
@@ -131,8 +132,50 @@ f.src = f.getAttribute('data-src');
 }
 return _janjiFrame[v];
 }
+
+var XMS_KUNCI_ROOM = {bingo75:['xms_host_room','xms_last_player'], multi:['xms_last_multi'], papan:['xms_last_papan']};
+function xmsAdaRoomAktif(v){ try{ var k = XMS_KUNCI_ROOM[v] || []; for(var i=0;i<k.length;i++){ if(localStorage.getItem(k[i])) return true; } }catch(e){ return true; } return false; }
+function xmsJadwalLepas(v){
+if(v === 'landing') return;
+setTimeout(function(){
+try{
+if(window.xmsViewAktif === v) return;
+if(xmsAdaRoomAktif(v)) return;
+var f = document.getElementById('frame-' + v);
+if(!f || !_janjiFrame[v] || !f.getAttribute('data-src')) return;
+f.src = 'about:blank';
+_janjiFrame[v] = null;
+}catch(e){}
+}, 20000);
+}
+
+async function xmsCatatHasil(game, pemenang, kunci){
+try{
+var u = getAuthUser(); if(!u || !u.username || !kunci) return;
+var kk = 'xms_stat_' + kunci; if(localStorage.getItem(kk)) return;
+localStorage.setItem(kk, '1');
+var dft = []; try{ dft = JSON.parse(localStorage.getItem('xms_stat_daftar') || '[]'); }catch(e){}
+dft.push(kk); while(dft.length > 40){ try{ localStorage.removeItem(dft.shift()); }catch(e){} }
+localStorage.setItem('xms_stat_daftar', JSON.stringify(dft));
+var p = '/statistik/' + encodeURIComponent(u.username) + '.json';
+var s = (await xmsApi('GET', p)) || {};
+var menang = String(pemenang || '').toLowerCase() === u.username.toLowerCase();
+var g = s.game || {}; var gg = g[game] || {m:0, w:0};
+g[game] = {m:(gg.m || 0) + 1, w:(gg.w || 0) + (menang ? 1 : 0)};
+await xmsApi('PUT', p, {main:(s.main || 0) + 1, menang:(s.menang || 0) + (menang ? 1 : 0), terakhir:Date.now(), game:g});
+}catch(e){}
+}
+function xmsBannerSinyal(tampil, teks, warna){ var b = document.getElementById('bannerSinyal'); if(!b) return; b.textContent = teks || ''; b.style.background = warna || '#b45309'; b.style.display = tampil ? 'block' : 'none'; }
+window.addEventListener('offline', function(){ xmsBannerSinyal(true, '📡 Sinyal terputus. Menyambung kembali...', '#b45309'); });
+window.addEventListener('online', function(){
+xmsBannerSinyal(true, '✅ Tersambung kembali', '#15803d'); setTimeout(function(){ xmsBannerSinyal(false); }, 2000);
+DAFTAR_VIEW.forEach(function(v){ try{ var w = frameWindow('frame-' + v); if(w && typeof w.xmsSambungUlang === 'function') w.xmsSambungUlang(); }catch(e){} });
+});
+try{ if(navigator.onLine === false) xmsBannerSinyal(true, '📡 Sinyal terputus. Menyambung kembali...', '#b45309'); }catch(e){}
 function switchView(nama){
 if(DAFTAR_VIEW.indexOf(nama) < 0) nama = 'landing'; try{ window.xmsRiwayat = window.xmsRiwayat || ["landing"]; if(!window.xmsSedangKembali){ if(window.xmsRiwayat[window.xmsRiwayat.length-1] !== nama) window.xmsRiwayat.push(nama); } window.xmsSedangKembali = false; if(typeof xmsSyncTombolKembali === "function") xmsSyncTombolKembali(); }catch(e){}
+var _viewSebelum = window.xmsViewAktif; window.xmsViewAktif = nama;
+if(_viewSebelum && _viewSebelum !== nama) xmsJadwalLepas(_viewSebelum);
 xmsMuatFrame(nama);
 DAFTAR_VIEW.forEach(function(v){
 var f = document.getElementById('frame-' + v);
@@ -347,7 +390,7 @@ window.addEventListener("online", xmsCekKoneksi);
 window.addEventListener("offline", xmsCekKoneksi);
 xmsCekKoneksi();</script>
 <div id="pilStatusSatu" style="position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:60000;background:#dcfce7;color:#15803d;font-size:14px;font-weight:800;border-radius:999px;padding:6px 14px;box-shadow:0 6px 20px rgba(0,0,0,0.35);white-space:nowrap">🟢</div>
-<div id="versiBadgeSatu" style="display:none;position:fixed;top:8px;right:8px;z-index:60000;background:#111;color:#fff;font-size:13px;font-weight:800;border-radius:999px;padding:6px 12px;box-shadow:0 6px 20px rgba(0,0,0,0.35);white-space:nowrap">VERSI V113</div>
+<div id="versiBadgeSatu" style="display:none;position:fixed;top:8px;right:8px;z-index:60000;background:#111;color:#fff;font-size:13px;font-weight:800;border-radius:999px;padding:6px 12px;box-shadow:0 6px 20px rgba(0,0,0,0.35);white-space:nowrap">VERSI V117</div>
 <div id="menuMelayangSatu" style="position:fixed;bottom:16px;left:16px;z-index:60000;display:flex;flex-direction:column;align-items:flex-start;gap:8px"><div id="popupMenuShell" style="display:none;flex-direction:column;gap:8px;background:rgba(15,23,42,0.95);padding:12px;border-radius:18px;box-shadow:0 10px 28px rgba(0,0,0,0.55);min-width:210px;border:1px solid rgba(255,255,255,0.15)"><button id="btnSuaraShell" onclick="xmsMenuSuaraShell()" style="background:#15803d;color:#fff;padding:10px 14px;font-size:14px;width:100%;border-radius:10px;margin:0;white-space:nowrap;font-weight:800;cursor:pointer">🔊 Suara: ON</button><button id="btnMusikShell" onclick="xmsMenuMusikShell()" style="background:#b00;color:#fff;padding:10px 14px;font-size:14px;width:100%;border-radius:10px;margin:4px 0 0;white-space:nowrap;font-weight:800;cursor:pointer">🎵 Musik: OFF</button><div style="font-size:12px;font-weight:900;color:#fff;margin-top:6px">🎨 Pilih Tema</div><div id="daftarTemaShell" style="display:flex;flex-direction:column;gap:5px"></div><div style="font-size:12px;font-weight:900;color:#fff;margin-top:6px">🧩 Pilih Tata Letak</div><div id="daftarLayoutShell" style="display:flex;flex-direction:column;gap:5px"></div><button onclick="togglePopupMenuShell()" style="background:#475569;color:#fff;padding:8px 14px;font-size:13px;width:100%;border-radius:10px;margin:2px 0 0;font-weight:800;cursor:pointer">✕ Tutup</button></div><button id="btnMenuShell" onclick="togglePopupMenuShell()" style="background:#111;color:#fff;padding:10px 18px;font-size:14px;width:auto;border-radius:999px;margin:0;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,0.45);font-weight:800;cursor:pointer">☰ Menu</button></div>
 <script>function xmsGambarTema(){var w=document.getElementById('daftarTemaShell');if(!w||!window.xmsDaftarTema)return;var a=window.xmsTemaAktif();w.innerHTML='';Object.keys(window.xmsDaftarTema).forEach(function(id){var b=document.createElement('button');b.textContent=(id===a?'✔ ':'')+window.xmsDaftarTema[id].nama;b.style.cssText='background:'+(id===a?'#facc15':'#334155')+';color:'+(id===a?'#111':'#fff')+';padding:8px 12px;font-size:13px;width:100%;border-radius:10px;margin:0;text-align:left;font-weight:800;cursor:pointer;border:0';b.onclick=function(){window.xmsSetTema(id);xmsGambarTema();};w.appendChild(b);});}
 document.addEventListener('DOMContentLoaded',xmsGambarTema);
@@ -366,6 +409,6 @@ window.xmsSedangKembali = false;
 function xmsSyncTombolKembali(){ try{ var b = document.getElementById("btnKembaliShell"); if(b) b.style.display = (window.xmsRiwayat && window.xmsRiwayat.length > 1) ? "block" : "none"; }catch(e){} }
 async function xmsKembali(){ try{ if(!window.xmsRiwayat || window.xmsRiwayat.length < 2) return; var halaman = window.xmsRiwayat[window.xmsRiwayat.length-1]; if(halaman === 'bingo75' || halaman === 'multi' || halaman === 'papan'){ try{ var w = frameWindow('frame-' + halaman); if(w && typeof w.xmsCekKembaliRoom === 'function'){ var hasil = await w.xmsCekKembaliRoom(); if(hasil === false) return; } }catch(e){} } window.xmsRiwayat.pop(); var tujuan = window.xmsRiwayat[window.xmsRiwayat.length-1]; window.xmsSedangKembali = true; switchView(tujuan); }catch(e){} }
 xmsSyncTombolKembali();</script>
-<script src="xms-hemat.js?v=113"></script>
+<script src="xms-hemat.js?v=117"></script>
 </body>
 </html>

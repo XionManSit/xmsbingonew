@@ -85,3 +85,7 @@ RIWAYAT VERSI:
   V112 = Masuk & Daftar baru: daftar 3 langkah, cek username langsung, pilih avatar,
         langsung masuk setelah daftar, tombol lihat password, ingat username terakhir.
   V113 = Game baru "Game Papan": Tic Tac Toe (2 pemain) dan Ular Tangga (2-4 pemain) online dengan Kode Room (papan.html). Perlu Aturan Database V113.
+  V114 = Halaman game yang tidak dipakai dilepas dari memori setelah 20 detik (kecuali ada room aktif). Cek database Game Papan disesuaikan: 3 dtk saat menunggu, 1,5 dtk saat main, berhenti saat tab tersembunyi.
+  V115 = Game Papan ditambah Connect Four, Suit, Memory Match, Tebak Angka. Aturan database tetap V113.
+  V116 = Tampilan Masuk/Daftar bergaya panel biru yang bergeser (fungsi sama).
+  V117 = Papan Peringkat + statistik pemain, ringkasan game untuk Host, banner sinyal terputus + sambung ulang otomatis. Perlu Aturan Database V117.
