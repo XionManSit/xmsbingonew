@@ -84,3 +84,4 @@ RIWAYAT VERSI:
   V111 = Perbaikan tombol "Buka Pendaftaran" (sebelumnya gagal HTTP 400).
   V112 = Masuk & Daftar baru: daftar 3 langkah, cek username langsung, pilih avatar,
         langsung masuk setelah daftar, tombol lihat password, ingat username terakhir.
+  V113 = Game baru "Game Papan": Tic Tac Toe (2 pemain) dan Ular Tangga (2-4 pemain) online dengan Kode Room (papan.html). Perlu Aturan Database V113.
