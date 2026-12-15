@@ -12,18 +12,18 @@ if(typeof window[n] === 'function') window[n] = function(){};
 /* V128: pilihan tema (disimpan di HP masing-masing) */
 (function(){
 var T={
-neon:{nama:'🎮 Neon Gaming',bg:'#0a0330'},
-rapi:{nama:'🌙 Neon Rapi',bg:'#0b1020',
- v:{'bg-page':'linear-gradient(180deg,#0b1020,#0f172a)','text-main':'#f1f5f9','text-muted':'#94a3b8','card-bg':'#121a33','card-border':'rgba(56,189,248,.4)','card-shadow':'none','tile-bg':'#0f172a','tile-border':'rgba(56,189,248,.4)','tile-text':'#f1f5f9','linkbox-bg':'#0f172a','accent':'#38bdf8','btn-sec-bg':'#1e293b','btn-sec-text':'#38bdf8','btn-dis-bg':'#1e293b','btn-dis-text':'#64748b','input-bg':'#0f172a','input-border':'rgba(56,189,248,.45)','input-ro-bg':'#111a30','modal-bg':'#121a33','placeholder-color':'#64748b','on-accent':'#04121c'},
- h1:'linear-gradient(90deg,#38bdf8,#818cf8)'},
+neon:{nama:'🎮 Neon Gaming',bg:'#101027'},
+rapi:{nama:'🌙 Neon Rapi',bg:'#0b1120',
+ v:{'bg-page':'#0b1120','text-main':'#f1f5f9','text-muted':'#94a3b8','card-bg':'#172235','card-border':'#2b3b55','card-shadow':'none','tile-bg':'#0f172a','tile-border':'#34445e','tile-text':'#f1f5f9','linkbox-bg':'#0f172a','accent':'#a5b4fc','btn-sec-bg':'#1e293b','btn-sec-text':'#c7d2fe','btn-dis-bg':'#1e293b','btn-dis-text':'#64748b','input-bg':'#0f172a','input-border':'#3b4a65','input-ro-bg':'#111a30','modal-bg':'#172235','placeholder-color':'#64748b','on-accent':'#04121c'},
+ h1:'linear-gradient(90deg,#e0e7ff,#a5b4fc)'},
 ceria:{nama:'☀️ Terang Ceria',bg:'#fff3c4',
- v:{'bg-page':'linear-gradient(180deg,#fff3c4 0%,#ffe0f0 55%,#d6efff 100%)','text-main':'#2a1450','text-muted':'#5b4b8a','card-bg':'#ffffff','card-border':'#ff7ab8','card-shadow':'none','tile-bg':'#ffffff','tile-border':'#ff7ab8','tile-text':'#2a1450','linkbox-bg':'#fff3c4','accent':'#d6197f','btn-sec-bg':'#ffe0f0','btn-sec-text':'#b0136e','btn-dis-bg':'#e5e0f0','btn-dis-text':'#8a84a8','input-bg':'#ffffff','input-border':'#ff7ab8','input-ro-bg':'#f6efff','modal-bg':'#ffffff','placeholder-color':'#8b7bb5','on-accent':'#ffffff','danger-text':'#c0143c','warn-text':'#9a6700','ok-text':'#15803d'},
+ v:{'bg-page':'#fff5f8','text-main':'#2a1450','text-muted':'#5b4b8a','card-bg':'#ffffff','card-border':'#eac8d9','card-shadow':'none','tile-bg':'#ffffff','tile-border':'#eac8d9','tile-text':'#2a1450','linkbox-bg':'#fff3c4','accent':'#a91e66','btn-sec-bg':'#ffe0f0','btn-sec-text':'#b0136e','btn-dis-bg':'#e5e0f0','btn-dis-text':'#8a84a8','input-bg':'#ffffff','input-border':'#bd8ba6','input-ro-bg':'#f6efff','modal-bg':'#ffffff','placeholder-color':'#8b7bb5','on-accent':'#ffffff','danger-text':'#c0143c','warn-text':'#9a6700','ok-text':'#15803d'},
  h1:'linear-gradient(90deg,#f97316,#ec4899,#8b5cf6)'},
 minimal:{nama:'⬜ Minimalis',bg:'#f3f4f6',
  v:{'bg-page':'#f3f4f6','text-main':'#111827','text-muted':'#4b5563','card-bg':'#ffffff','card-border':'#d1d5db','card-shadow':'none','tile-bg':'#ffffff','tile-border':'#d1d5db','tile-text':'#111827','linkbox-bg':'#f9fafb','accent':'#2563eb','btn-sec-bg':'#e5e7eb','btn-sec-text':'#1f2937','btn-dis-bg':'#e5e7eb','btn-dis-text':'#9ca3af','input-bg':'#ffffff','input-border':'#9ca3af','input-ro-bg':'#f3f4f6','modal-bg':'#ffffff','placeholder-color':'#9ca3af','on-accent':'#ffffff','danger-text':'#b91c1c','warn-text':'#92400e','ok-text':'#15803d'},
  h1:'linear-gradient(90deg,#111827,#374151)'},
 retro:{nama:'🎱 Retro Bingo',bg:'#2a0a0a',
- v:{'bg-page':'linear-gradient(180deg,#5a1010 0%,#2a0a0a 100%)','text-main':'#fff3c4','text-muted':'#f2cf86','card-bg':'#3d0f0f','card-border':'#facc15','card-shadow':'none','tile-bg':'#4a1212','tile-border':'#facc15','tile-text':'#fff3c4','linkbox-bg':'#2f0b0b','accent':'#facc15','btn-sec-bg':'#5a1a1a','btn-sec-text':'#facc15','btn-dis-bg':'#3a1c1c','btn-dis-text':'#a78b6b','input-bg':'#2a0a0a','input-border':'#facc15','input-ro-bg':'#341010','modal-bg':'#3d0f0f','placeholder-color':'#b79a6a','on-accent':'#2a0a0a'},
+ v:{'bg-page':'#281518','text-main':'#fff3c4','text-muted':'#f2cf86','card-bg':'#43262a','card-border':'#775049','card-shadow':'none','tile-bg':'#4a1212','tile-border':'#775049','tile-text':'#fff3c4','linkbox-bg':'#2f0b0b','accent':'#facc15','btn-sec-bg':'#5a1a1a','btn-sec-text':'#facc15','btn-dis-bg':'#3a1c1c','btn-dis-text':'#a78b6b','input-bg':'#2a0a0a','input-border':'#916a59','input-ro-bg':'#341010','modal-bg':'#3d0f0f','placeholder-color':'#b79a6a','on-accent':'#2a0a0a'},
  h1:'linear-gradient(90deg,#facc15,#ef4444,#22c55e)'}
 };
 var css='';

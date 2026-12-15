@@ -1,3 +1,31 @@
+XMS BINGO V129 — MODERN EDITION (KANDIDAT UJI)
+================================================
+Paket: 23 file, berbasis XMS Bingo V128. Tambahan: xms-modern.css.
+
+PERUBAHAN V129
+- Beranda baru dengan banner Game Arena, logo asli, dan hierarki informasi lebih jelas.
+- Kartu katalog, login/daftar, tombol, panel, lobi Bingo 75, Multi dan Game Papan,
+  panel Admin, halaman Tentang serta 404 disegarkan dengan gaya modern.
+- Lima tema dan tiga tata letak lama tetap tersedia, dengan ID/preferensi yang sama.
+- Menu kiri bawah dan Kembali kanan bawah tetap dipertahankan. Menu naik saat layout tab.
+- Tidak ada framework, font baru, atau logika database baru. Warna state permainan dipertahankan.
+- Cache Service Worker, versi aplikasi, dan screenshot manifest diperbarui ke V129.
+
+INSTALASI
+Cadangkan V128, ekstrak ZIP, unggah seluruh file web ke folder hosting yang sama.
+Jangan mengubah aturan Firebase hanya untuk pembaruan UI. Rules revisi V128 tetap
+merupakan kandidat uji; V129 tidak menambah rules atau mengubah struktur database.
+PANDUAN-KEAMANAN-V128.txt tetap relevan. Firebase Functions tidak tersedia di sumber.
+
+PENGUJIAN
+51 blok/file JS diperiksa sintaksnya, ID HTML unik. Preview HTML lokal terisolasi
+Chromium 390x844: 8 halaman tanpa overflow horizontal; 5 tema x 3 layout Beranda.
+Screenshot adalah render statis, bukan sesi akun aktif. Browser memblokir server
+lokal; login, transaksi live, multiplayer, admin, dan update PWA belum diuji end-to-end.
+Uji di branch/proyek staging sebelum mengganti produksi.
+
+RIWAYAT V128 (dipertahankan):
+
 XMS BINGO - V128 (KANDIDAT UJI)
 =============================
 Link asli: https://xionmansit.github.io/xmsbingonew/
