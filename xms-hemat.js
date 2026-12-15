@@ -9,7 +9,7 @@ if(typeof window[n] === 'function') window[n] = function(){};
 });
 })();
 
-/* V124: pilihan tema (disimpan di HP masing-masing) */
+/* V126: pilihan tema (disimpan di HP masing-masing) */
 (function(){
 var T={
 neon:{nama:'🎮 Neon Gaming',bg:'#0a0330'},
@@ -47,7 +47,7 @@ window.addEventListener('storage',function(e){if(e.key==='xms_tema')terap(ambil(
 terap(ambil());
 })();
 
-/* V124: pilihan tata letak Beranda */
+/* V126: pilihan tata letak Beranda */
 (function(){
 var LY={kartu:{nama:'🃏 Kartu Rapi'},grid:{nama:'🔲 Kisi Ikon'},tab:{nama:'📱 Menu Bawah'}};
 var B='html[data-layout="';
@@ -62,6 +62,7 @@ c+=B+'grid"] #areaLoggedIn{display:grid!important;grid-template-columns:1fr 1fr;
  +B+'grid"] #areaLoggedIn>.xms-accent-cyan,'+B+'grid"] #areaLoggedIn>.xms-accent-magenta{text-align:center;display:flex!important;flex-direction:column;justify-content:space-between;padding:14px 8px!important;min-height:150px;height:auto!important;align-self:stretch}'
  +B+'grid"] #areaLoggedIn>.xms-accent-cyan button,'+B+'grid"] #areaLoggedIn>.xms-accent-magenta button{font-size:13px!important;padding:12px 4px!important}'
  +B+'grid"] #barisBantuan{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px!important}'+B+'grid"] #barisBantuan button{width:100%!important;margin:0!important;font-size:14px!important;padding:14px 6px!important}';
+c+=B+'grid"] #areaLoggedIn>.xmsKartuPapan{flex-direction:column;text-align:center;justify-content:space-between}'+B+'grid"] #areaLoggedIn>.xmsKartuPapan p{display:none!important}'+B+'grid"] #areaLoggedIn>.xmsKartuPapan button{width:100%!important;margin-top:8px!important}';
 /* tab: bilah bawah */
 c+=B+'tab"] #barisBantuan{position:fixed!important;left:0;right:0;bottom:0;margin:0!important;display:flex!important;z-index:9000;background:var(--card-bg,#150838);border-top:2px solid var(--card-border,#00f0ff);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}'
  +B+'tab"] #barisBantuan button{flex:1;width:50%!important;margin:0 3px!important;background:transparent!important;color:var(--text-main,#fff)!important;font-size:13px!important;padding:10px 4px!important;border-radius:10px!important;border:0!important;box-shadow:none!important}'
@@ -79,7 +80,7 @@ window.addEventListener('storage',function(e){if(e.key==='xms_layout')terap(ambi
 terap(ambil());
 })();
 
-/* V124: tampilan lebih rapi */
+/* V126: tampilan lebih rapi */
 (function(){
 var c=':root{--on-accent:#04121c}'
 +'html{min-height:100%}body{min-height:100vh;background-attachment:fixed!important}'

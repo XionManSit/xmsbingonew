@@ -31,6 +31,13 @@ input{width:100%;padding:13px;border-radius:12px;border:2px solid var(--input-bo
 .ular div i{font-style:normal;font-size:10px;position:absolute;bottom:0;right:1px;font-weight:900}
 .ular div .bk{display:flex;flex-wrap:wrap;justify-content:center;gap:0;font-size:12px;line-height:1}
 .dadu{font-size:64px;text-align:center;margin:6px 0}
+.rk{background:rgba(128,128,128,.25);border:0;border-radius:12px;padding:8px 12px;font-size:20px;cursor:pointer;margin:0;width:auto}
+.gomo{display:grid;grid-template-columns:repeat(11,1fr);gap:2px;max-width:380px;margin:10px auto}
+.gomo button{aspect-ratio:1;padding:0;border-radius:4px;border:1px solid var(--tile-border);background:var(--tile-bg);font-size:15px;line-height:1;cursor:pointer;margin:0;width:auto}
+.gomo button.g{background:#ca8a04}
+.kk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:260px;margin:10px auto}
+.kk div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;border-radius:12px;background:var(--tile-bg);border:2px solid var(--tile-border)}
+.kk div.t{background:#16a34a;color:#fff;border-color:#22c55e}
 .c4{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:380px;margin:10px auto}
 .c4 button{padding:7px 0;font-size:18px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent,#001018);cursor:pointer}
 .c4 button:disabled{background:var(--btn-dis-bg);color:var(--btn-dis-text)}
@@ -50,7 +57,7 @@ input{width:100%;padding:13px;border-radius:12px;border:2px solid var(--input-bo
 .top{display:flex;gap:8px}.top .btn{margin-top:0}
 </style>
 <link rel="stylesheet" href="xms.css">
-<script src="xms-hemat.js?v=124"></script>
+<script src="xms-hemat.js?v=126"></script>
 </head><body><div class="wrap">
 <h1>🎲 Game Papan</h1>
 <p class="small" style="text-align:center;margin:0">Main bareng teman lewat Kode Room</p>
@@ -58,7 +65,7 @@ input{width:100%;padding:13px;border-radius:12px;border:2px solid var(--input-bo
 <div id="vMenu">
  <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px">🎮 Mulai Bermain</b><button id="btnMulaiMain" onclick="toggleMulaiMain()" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto;border:0;border-radius:10px;cursor:pointer">▲ Minimize</button></div>
   <div id="isiMulaiMain" style="margin-top:10px">
-   <button class="btn" style="background:#15803d;color:#fff" onclick="bukaPopupBuat()">➕ Buat Room</button><p class="small" style="margin:6px 0 0">Pilih game, tentukan Kode Room sendiri (angka, max 6 digit), lalu bagikan ke teman. Kamu jadi Host.</p>
+   <button class="btn" style="background:#15803d;color:#fff" onclick="bukaPopupBuat()">➕ Buat Room</button><p class="small" style="margin:6px 0 0">Tentukan Kode Room sendiri (angka, max 6 digit), lalu bagikan ke teman. Kamu jadi Host.</p>
    <button class="btn" style="background:#111;color:#fff;margin-top:12px" onclick="bukaPopupGabung()">🚪 Gabung Room</button><p class="small" style="margin:6px 0 0">Masukkan Kode Room dari temanmu.</p>
   </div></div>
  <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>🎮 Cara Bermain</b><button id="btnCaraMenu" onclick="toggleCara('btnCaraMenu','isiCaraMenu')" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto;border:0;border-radius:10px;cursor:pointer">▶️ Lihat</button></div>
@@ -95,6 +102,8 @@ input{width:100%;padding:13px;border-radius:12px;border:2px solid var(--input-bo
   <div id="areaKuis" style="display:none"><div class="small" style="text-align:center" id="kuisNo"></div><div class="dadu" style="font-size:20px;font-weight:800;margin:8px 0" id="kuisTanya"></div><div class="skor" id="kuisWaktu"></div><div id="kuisPilihan"></div><div id="kuisHasil" class="small" style="text-align:center;margin-top:6px"></div></div>
   <div id="areaKata" style="display:none"><div class="small" style="text-align:center" id="kataInfo"></div><div id="kataSaya"></div><input id="inputKata" maxlength="5" autocapitalize="characters" placeholder="KATA" style="text-transform:uppercase;margin-top:8px"><button class="btn" id="btnKata" onclick="kirimKata()">🔤 Tebak</button><div id="kataLain" class="small" style="margin-top:10px;text-align:center"></div></div>
   <div id="areaC4" style="display:none"><div id="papanC4" class="c4"></div></div>
+  <div id="areaGomo" style="display:none"><div id="papanGomo" class="gomo"></div></div>
+  <div id="areaKilat" style="display:none"><div class="dadu" id="kilatAngka">-</div><div class="small" id="kilatRiwayat" style="text-align:center;min-height:18px"></div><div class="small" id="kilatPola" style="text-align:center;margin-top:4px"></div><div id="kilatKartu" class="kk"></div><button class="btn" id="btnKilat" onclick="klaimKilat()">🎉 BINGO!</button><div id="kilatPesan" class="small" style="text-align:center"></div></div>
   <div id="areaSuit" style="display:none"><div class="skor" id="skorSuit"></div><div class="small" style="text-align:center" id="logSuit"></div><div class="suit" id="tombolSuit"></div></div>
   <div id="areaMem" style="display:none"><div id="papanMem" class="mem"></div></div>
   <div id="areaTebak" style="display:none"><div class="dadu" style="font-size:34px" id="rentangTebak">-</div><input id="inputTebak" inputmode="numeric" maxlength="3" placeholder="?" style="letter-spacing:2px"><button class="btn" id="btnTebak" onclick="kirimTebak()">🔢 Tebak</button><div id="riwayatTebak" class="small" style="text-align:center;margin-top:8px"></div></div>
@@ -107,6 +116,7 @@ input{width:100%;padding:13px;border-radius:12px;border:2px solid var(--input-bo
   </div>
   <div id="areaAkhir"></div>
  </div>
+ <div class="card" style="padding:10px"><div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap"><button onclick="kirimReaksi('👏')" class="rk">👏</button><button onclick="kirimReaksi('😂')" class="rk">😂</button><button onclick="kirimReaksi('😮')" class="rk">😮</button><button onclick="kirimReaksi('🔥')" class="rk">🔥</button><button onclick="kirimReaksi('❤️')" class="rk">❤️</button><button onclick="bukaUndang()" style="background:#2563eb;color:#fff;border:0;border-radius:12px;padding:8px 12px;font-size:14px;cursor:pointer;margin:0;width:auto">👥 Undang Teman</button></div><div id="reaksiTampil" style="text-align:center;font-weight:800;min-height:26px;margin-top:6px"></div><div id="undangBox" class="small" style="display:none;margin-top:8px"></div></div>
  <button class="btn merah" onclick="keluarRoom()">🚪 Keluar Room</button>
  <div id="pesanRoom" class="msg" style="display:none"></div>
 </div>
@@ -122,11 +132,16 @@ var GAMES=[
  {k:'memory',n:'🧠 Memory Match',m:4,w:'#16a34a',d:'2 sampai 4 pemain. Buka kartu, cari pasangan emoji. Pasangan terbanyak menang.'},
  {k:'tebak',n:'🔢 Tebak Angka',m:4,w:'#f59e0b',d:'2 sampai 4 pemain. Tebak angka rahasia 1 sampai 100 bergantian. Yang tepat menang.'},
  {k:'kuis',n:'❓ Kuis Cepat',m:6,w:'#0891b2',d:'2 sampai 6 pemain. 10 soal pilihan ganda, 15 detik per soal. Benar dapat 1 poin, tercepat dapat bonus 1. Host jangan menutup layar.'},
- {k:'kata',n:'🔤 Tebak Kata',m:4,w:'#be185d',d:'2 sampai 4 pemain. Tebak kata rahasia 5 huruf dalam 6 kali coba. Yang pertama benar menang.'}
+ {k:'kata',n:'🔤 Tebak Kata',m:4,w:'#be185d',d:'2 sampai 4 pemain. Tebak kata rahasia 5 huruf dalam 6 kali coba. Yang pertama benar menang.'},
+ {k:'gomo',n:'⚫ Gomoku',m:2,w:'#334155',d:'2 pemain di papan 11x11. Lima bidak sejajar menang.'},
+ {k:'kilat',n:'🎱 Bingo Kilat',m:6,w:'#16a34a',d:'2 sampai 6 pemain. Kartu kecil 3x3, angka keluar otomatis. Selesaikan pola, tekan BINGO.'},
+ {k:'emo',n:'😀 Tebak Emoji',m:6,w:'#d97706',d:'2 sampai 6 pemain. Tebak arti rangkaian emoji. 10 soal, 15 detik per soal.'}
 ];
 var KATA=["ANGIN", "ANGKA", "BEBEK", "BESAR", "BINGO", "BOTOL", "BUAYA", "BUKIT", "BULAN", "BUNGA", "CABAI", "CEPAT", "CINTA", "DANAU", "DAPUR", "DOMBA", "GAJAH", "GARPU", "GELAS", "HARGA", "HUJAN", "HUTAN", "JALAN", "JERUK", "JUARA", "KAKAK", "KAKEK", "KALAH", "KAMAR", "KAPAL", "KARTU", "KECIL", "KERJA", "KIRIM", "KOTAK", "KUNCI", "KURSI", "LAMPU", "LAWAN", "LEBAH", "MALAM", "MANIS", "MARAH", "MOBIL", "MOTOR", "MURID", "MUSIK", "NENEK", "PAHIT", "PANAS", "PAPAN", "PASAR", "PASIR", "PEDAS", "PERAK", "PETIR", "PINTU", "PISAU", "PULAU", "RUANG", "RUMAH", "SAYUR", "SEDIH", "SEMUT", "SIANG", "TAKUT", "TAMAN", "TANAH", "TELUR", "TEMAN", "TIKUS", "TOMAT", "UDANG"];
 var SOAL=[{"q": "Ibu kota Jawa Barat adalah...", "o": ["Bandung", "Semarang", "Surabaya", "Medan"], "a": 0}, {"q": "Berapa hasil 7 x 8?", "o": ["54", "56", "58", "64"], "a": 1}, {"q": "Planet yang paling dekat dengan Matahari adalah...", "o": ["Venus", "Mars", "Merkurius", "Bumi"], "a": 2}, {"q": "Hewan darat terbesar di dunia adalah...", "o": ["Badak", "Gajah", "Jerapah", "Kuda nil"], "a": 1}, {"q": "Indonesia merdeka pada tahun...", "o": ["1942", "1950", "1949", "1945"], "a": 3}, {"q": "Campuran warna merah dan putih menjadi...", "o": ["Jingga", "Merah muda", "Ungu", "Cokelat"], "a": 1}, {"q": "Alat musik bambu dari Jawa Barat adalah...", "o": ["Sasando", "Gamelan", "Angklung", "Tifa"], "a": 2}, {"q": "Gunung tertinggi di dunia adalah...", "o": ["Kilimanjaro", "Fuji", "Everest", "Semeru"], "a": 2}, {"q": "Berapa jumlah hari dalam seminggu?", "o": ["5", "6", "8", "7"], "a": 3}, {"q": "Mata uang negara Jepang adalah...", "o": ["Yen", "Won", "Yuan", "Ringgit"], "a": 0}, {"q": "Samudra terluas di dunia adalah...", "o": ["Atlantik", "Hindia", "Arktik", "Pasifik"], "a": 3}, {"q": "Rumus kimia H2O adalah...", "o": ["Garam", "Air", "Gula", "Udara"], "a": 1}, {"q": "Tari Kecak berasal dari daerah...", "o": ["Bali", "Papua", "Aceh", "Sumatera Utara"], "a": 0}, {"q": "Presiden pertama Republik Indonesia adalah...", "o": ["Soeharto", "Habibie", "Soekarno", "Gus Dur"], "a": 2}, {"q": "Bulan dengan hari paling sedikit adalah...", "o": ["Januari", "April", "Juni", "Februari"], "a": 3}, {"q": "Segitiga memiliki berapa sisi?", "o": ["3", "4", "5", "6"], "a": 0}, {"q": "Benua terluas di dunia adalah...", "o": ["Afrika", "Asia", "Eropa", "Amerika"], "a": 1}, {"q": "Makanan khas Sumatera Barat dari daging yang dimasak santan lama adalah...", "o": ["Gudeg", "Pempek", "Rendang", "Rawon"], "a": 2}, {"q": "Gas yang dilepas tumbuhan saat fotosintesis adalah...", "o": ["Oksigen", "Nitrogen", "Karbon dioksida", "Helium"], "a": 0}, {"q": "Bahasa resmi negara Brasil adalah...", "o": ["Spanyol", "Inggris", "Prancis", "Portugis"], "a": 3}, {"q": "Berapa menit dalam 2 jam?", "o": ["100", "110", "120", "150"], "a": 2}, {"q": "Satu tim sepak bola memiliki berapa pemain di lapangan?", "o": ["9", "10", "12", "11"], "a": 3}, {"q": "Benda langit yang mengelilingi Bumi adalah...", "o": ["Bulan", "Mars", "Bintang", "Komet"], "a": 0}, {"q": "Alat untuk mengukur suhu adalah...", "o": ["Barometer", "Termometer", "Speedometer", "Higrometer"], "a": 1}, {"q": "Pencipta lagu Indonesia Raya adalah...", "o": ["Ismail Marzuki", "Ibu Sud", "W.R. Supratman", "C. Simanjuntak"], "a": 2}];
 
+var SOALEMO=[{"q": "🌧️ + ☂️ = ?", "o": ["Hujan", "Panas", "Salju", "Gerhana"], "a": 0}, {"q": "🐝 + 🍯 = ?", "o": ["Susu", "Madu", "Kopi", "Teh"], "a": 1}, {"q": "🔥 + 🏔️ = ?", "o": ["Danau", "Pantai", "Gunung berapi", "Sawah"], "a": 2}, {"q": "🌙 + ⭐ + 😴 = ?", "o": ["Sarapan", "Olahraga", "Belanja", "Tidur malam"], "a": 3}, {"q": "🚗 + ⛽ = ?", "o": ["Isi bensin", "Cuci mobil", "Parkir", "Ganti ban"], "a": 0}, {"q": "⚽ + 🥅 = ?", "o": ["Basket", "Sepak bola", "Voli", "Tenis"], "a": 1}, {"q": "🍚 + 🍳 = ?", "o": ["Bubur", "Soto", "Nasi goreng", "Rendang"], "a": 2}, {"q": "✈️ + 🧳 = ?", "o": ["Memasak", "Belajar", "Menyapu", "Bepergian"], "a": 3}, {"q": "📚 + ✏️ + 🏫 = ?", "o": ["Belajar", "Tidur", "Menari", "Memancing"], "a": 0}, {"q": "🐟 + 🎣 = ?", "o": ["Berenang", "Memancing", "Berlari", "Menyanyi"], "a": 1}, {"q": "🇮🇩 + 🦅 = ?", "o": ["Harimau", "Komodo", "Garuda Pancasila", "Cenderawasih"], "a": 2}, {"q": "🎂 🕯️ 🎉 = ?", "o": ["Pernikahan", "Lebaran", "Natal", "Ulang tahun"], "a": 3}, {"q": "🌊 🏄 ☀️ = ?", "o": ["Pantai", "Gunung", "Kota", "Hutan"], "a": 0}, {"q": "📱 💬 ❤️ = ?", "o": ["Menggambar", "Chatting", "Memasak", "Berkebun"], "a": 1}, {"q": "🎬 🍿 🎟️ = ?", "o": ["Pasar", "Rumah sakit", "Bioskop", "Bandara"], "a": 2}, {"q": "☕ 📖 🌧️ = ?", "o": ["Lari pagi", "Naik gunung", "Berenang", "Santai di rumah"], "a": 3}, {"q": "🚌 🚏 👥 = ?", "o": ["Halte bus", "Stasiun kereta", "Pelabuhan", "Bandara"], "a": 0}, {"q": "🌾 👨‍🌾 🐃 = ?", "o": ["Nelayan", "Petani di sawah", "Pilot", "Dokter"], "a": 1}, {"q": "🏥 💉 👨‍⚕️ = ?", "o": ["Guru", "Koki", "Dokter", "Sopir"], "a": 2}, {"q": "🎤 🎶 🎸 = ?", "o": ["Lomba lari", "Pasar malam", "Rapat kantor", "Konser musik"], "a": 3}];
+function bankSoal(r){return (r&&r.game==='emo')?SOALEMO:SOAL;}
 var NAMA_GAME={},MAKS={};GAMES.forEach(function(g){NAMA_GAME[g.k]=g.n;MAKS[g.k]=g.m;});
 var EMO_MEM=['🍎','🍌','🍇','🍓','🍒','🍋','🥝','🍉'];
 var EMO_SUIT={b:'✊',k:'✋',g:'✌️'};
@@ -139,6 +154,9 @@ function auth(){try{if(parent&&typeof parent.getAuthUser==='function')return par
 function saya(){var a=auth();return a&&a.username?a.username:null;}
 async function api(m,p,b){return parent.xmsApi(m,p,b);}
 var CARA={
+ gomo:'1️⃣ Tunggu 1 teman bergabung, lalu Host tekan <b>Mulai Game</b>.<br>2️⃣ Bergantian ketuk kotak kosong untuk menaruh bidak ⚫ atau ⚪.<br>3️⃣ <b>Lima bidak sejajar</b> (mendatar, tegak, atau miring) menang.<br>4️⃣ Kalau papan penuh tanpa pemenang, hasilnya seri.',
+ kilat:'1️⃣ Tunggu 2 sampai 6 pemain, lalu Host pilih <b>pola</b> dan tekan <b>Mulai Game</b>.<br>2️⃣ Kamu dapat kartu 3x3. Angka keluar sendiri tiap beberapa detik dan <b>otomatis ditandai hijau</b>.<br>3️⃣ Kalau polamu lengkap (garis, empat sudut, atau kartu penuh), tekan <b>BINGO!</b> secepatnya.<br>4️⃣ Yang pertama menekan BINGO dengan pola benar menang.',
+ emo:'1️⃣ Tunggu 2 sampai 6 pemain, lalu Host tekan <b>Mulai Game</b>.<br>2️⃣ Ada 10 soal. Tebak arti rangkaian emoji, waktunya 15 detik.<br>3️⃣ Jawaban benar dapat 1 poin, yang <b>tercepat</b> dapat bonus 1.<br>4️⃣ Poin tertinggi di akhir menang. Host jangan menutup layar selama game.',
  ttt:'1️⃣ Tunggu 1 teman bergabung, lalu Host tekan <b>Mulai Game</b>.<br>2️⃣ Bergantian ketuk kotak kosong untuk menaruh ❌ atau ⭕.<br>3️⃣ <b>Tiga tanda sejajar</b> (mendatar, tegak, atau miring) = menang 🏆.<br>4️⃣ Kalau semua kotak penuh tanpa pemenang = seri.',
  ular:'1️⃣ Tunggu 2 sampai 4 pemain, lalu Host tekan <b>Mulai Game</b>.<br>2️⃣ Bergantian <b>lempar dadu</b> 🎲 dan bidakmu maju.<br>3️⃣ Mendarat di dasar <b>tangga</b> (hijau) = naik. Mendarat di kepala <b>ular</b> (merah) = turun.<br>4️⃣ Harus mendarat <b>pas di kotak 100</b> untuk menang. Kalau kelebihan, bidak tetap di tempat.',
  c4:'1️⃣ Tunggu 1 teman bergabung, lalu Host tekan <b>Mulai Game</b>.<br>2️⃣ Bergantian tekan <b>⬇️</b> di atas kolom untuk menjatuhkan bidak.<br>3️⃣ <b>Empat bidak sejajar</b> (mendatar, tegak, atau miring) = menang 🏆.<br>4️⃣ Papan penuh tanpa pemenang = seri.',
@@ -148,8 +166,8 @@ var CARA={
  kuis:'1️⃣ Tunggu 2 sampai 6 pemain, lalu Host tekan <b>Mulai Game</b>.<br>2️⃣ Ada <b>10 soal</b>, tiap soal <b>15 detik</b>. Pilih satu jawaban.<br>3️⃣ Jawaban benar = <b>1 poin</b>. Yang benar paling cepat dapat <b>bonus 1 poin</b>.<br>4️⃣ Skor tertinggi di akhir menang 🏆. Host jangan menutup layar selama kuis.',
  kata:'1️⃣ Tunggu 2 sampai 4 pemain, lalu Host tekan <b>Mulai Game</b>.<br>2️⃣ Tebak <b>kata rahasia 5 huruf</b>, maksimal 6 kali coba.<br>3️⃣ 🟩 hijau = huruf benar dan tepat posisi. 🟨 kuning = ada tapi salah posisi. Abu-abu = tidak ada.<br>4️⃣ Yang <b>pertama menebak benar</b> menang 🏆.'
 };
-var gamePilih='ttt';var GAME_OFF={};
-async function muatGameOff(){try{var r=await api('GET','/config/pengaturan/gameOff.json');GAME_OFF=r||{};}catch(e){} try{var bt=await api('GET','/config/pengaturan/batas.json');if(bt&&bt.maxPapan){GAMES.forEach(function(g){if(g.m>2)MAKS[g.k]=Math.max(2,Math.min(g.m,Number(bt.maxPapan)));});}}catch(e){} try{var ada=GAMES.filter(function(g){return !GAME_OFF[g.k];});if(ada.length&&GAME_OFF[gamePilih])gamePilih=ada[0].k;}catch(e){}}
+var gamePilih='ttt';var GAME_OFF={};var GAME_TETAP='';
+async function muatGameOff(){try{var r=await api('GET','/config/pengaturan/gameOff.json');GAME_OFF=r||{};}catch(e){} try{var bt=await api('GET','/config/pengaturan/batas.json');if(bt&&bt.maxPapan){GAMES.forEach(function(g){if(g.m>2)MAKS[g.k]=Math.max(2,Math.min(g.m,Number(bt.maxPapan)));});}}catch(e){} try{var ada=GAMES.filter(function(g){return !GAME_OFF[g.k];});if(!GAME_TETAP&&ada.length&&GAME_OFF[gamePilih])gamePilih=ada[0].k;}catch(e){}}
 setTimeout(muatGameOff,800);
 function toggleCara(b,i){var w=$(i),t=$(b);if(!w)return;var buka=w.style.display==='none';w.style.display=buka?'block':'none';if(t)t.textContent=buka?'▼ Tutup':'▶️ Lihat';}
 function toggleMulaiMain(){var w=$('isiMulaiMain'),t=$('btnMulaiMain');var buka=w.style.display==='none';w.style.display=buka?'block':'none';t.textContent=buka?'▲ Minimize':'▶️ Buka';}
@@ -159,8 +177,10 @@ function tutupPopup(){$('popBuat').style.display='none';$('popGabung').style.dis
 function pilihGameBuat(k){gamePilih=k;var h='';GAMES.forEach(function(g){if(GAME_OFF[g.k])return;var on=g.k===k;h+='<button onclick="pilihGameBuat(\''+g.k+'\')" style="display:block;width:100%;text-align:left;padding:10px 12px;margin:6px 0;border-radius:12px;border:2px solid '+(on?'#22c55e':'var(--tile-border)')+';background:'+(on?'rgba(34,197,94,.18)':'var(--tile-bg)')+';color:var(--text-main);cursor:pointer;font-size:15px"><b>'+g.n+'</b> <span class="small">('+(MAKS[g.k]>2?'2-'+MAKS[g.k]:'2')+' pemain)</span></button>';});$('pilihGame').innerHTML=h;}
 function pesanM(t){pesan('pesanMenu',t);pesan('pesanBuat',t);pesan('pesanGabung',t);}
 
+window.xmsPapanPilih=function(k){var ok=GAMES.some(function(g){return g.k===k;});GAME_TETAP=ok?k:'';if(ok)gamePilih=k;tataMenu();};
+function tataMenu(){var g=GAMES.filter(function(x){return x.k===GAME_TETAP;})[0];var jd=document.querySelector('h1');if(jd)jd.textContent=g?g.n:'🎲 Game Papan';var pg=$('pilihGame'),lab=pg&&pg.previousElementSibling;if(pg)pg.style.display=g?'none':'';if(lab)lab.style.display=g?'none':'';gambarMenu();}
 function gambarMenu(){
-  var h='';GAMES.forEach(function(g){h+='<p class="small" style="margin:8px 0 0"><b>'+g.n+'</b><br>'+CARA[g.k]+'</p>';});
+  var h='';GAMES.forEach(function(g){if(GAME_TETAP&&g.k!==GAME_TETAP)return;h+='<p class="small" style="margin:8px 0 0"><b>'+g.n+'</b><br>'+CARA[g.k]+'</p>';});
   $('isiCaraMenu').innerHTML=h;
 }
 function pesan(id,t){var e=$(id);if(!e)return;e.textContent=t||'';e.style.display=t?'block':'none';}
@@ -227,7 +247,7 @@ function jadwal(ms){
     if(!kode)return;
     try{ if(!document.hidden) await segarkan(); }catch(e){}
     var st=data&&data.status,ms2=(st==='main')?1500:(st==='selesai'?4000:3000);
-    if(kode)jadwal(ms2);
+    if(kode)jadwal(ms2*(hemat()?2:1));
   },ms);
 }
 async function segarkan(){
@@ -236,12 +256,12 @@ async function segarkan(){
     var r=await api('GET',pathRoom());
     if(!r){ var tadi=!!data; bersihkan(true); if(tadi)pesanM('Room sudah ditutup oleh Host.'); return; }
     if(!r.pemain||!r.pemain[saya()]){ bersihkan(true); pesanM('Kamu sudah tidak ada di room ini.'); return; }
-    data=r; gambar(); if(r.game==='suit')cekSuit(); if(r.game==='kuis')cekKuis();
+    data=r; gambar(); if(r.game==='suit')cekSuit(); if((r.game==='kuis'||r.game==='emo'))cekKuis(); if(r.game==='kilat')cekKilat();
   }catch(e){}
 }
 function bersihkan(kembali){
   if(poll){clearTimeout(poll);poll=null;}
-  kode=null;data=null;try{localStorage.removeItem('xms_last_papan');}catch(e){}
+  kode=null;data=null;_reakBase=undefined;try{localStorage.removeItem('xms_last_papan');}catch(e){}
   if(kembali){$('vRoom').style.display='none';$('vMenu').style.display='block';}
 }
 function urutanPemain(r){
@@ -250,12 +270,13 @@ function urutanPemain(r){
 }
 function gambar(){
   var r=data,u=saya(),host=(r.host===u);
+  try{cekReaksi(r);}catch(e){}
   $('judulGame').textContent=NAMA_GAME[r.game]||r.game;
   $('isiCaraRoom').innerHTML='<p class="small" style="margin:0">'+(CARA[r.game]||'')+'</p>';
   var ur=urutanPemain(r);
   var h='';
   ur.forEach(function(n,i){
-    var tp=(r.game==='ttt')?(i===0?'❌ ':'⭕ '):((r.game==='c4')?(i===0?'🔴 ':'🟡 '):((r.game==='ular'||r.game==='memory'||r.game==='tebak')?WARNA[i]+' ':''));
+    var tp=(r.game==='ttt')?(i===0?'❌ ':'⭕ '):((r.game==='c4')?(i===0?'🔴 ':'🟡 '):(r.game==='gomo')?(i===0?'⚫ ':'⚪ '):((r.game==='ular'||r.game==='memory'||r.game==='tebak')?WARNA[i]+' ':''));
     var sk=(r.skor&&r.skor[n]!=null&&r.status!=='tunggu')?' ['+r.skor[n]+']':'';
     var lbl=tp+esc(n)+sk+(n===r.host?' 👑':'')+(n===u?' (kamu)':'');
     h+='<span class="org'+(r.status==='main'&&r.giliran===n?' giliran':'')+'">'+lbl+'</span>';
@@ -266,7 +287,7 @@ function gambar(){
     main.style.display='none';
     var n=ur.length,min=2;
     if(host){
-      tunggu.innerHTML='<div class="small">Menunggu pemain... ('+n+'/'+MAKS[r.game]+')</div><button class="btn" '+(n<min?'disabled':'')+' onclick="mulai()">▶️ Mulai Game</button>';
+      tunggu.innerHTML='<div class="small">Menunggu pemain... ('+n+'/'+MAKS[r.game]+')</div>'+(r.game==='kilat'?polaSelect():'')+'<button class="btn" '+(n<min?'disabled':'')+' onclick="mulai()">▶️ Mulai Game</button>';
     }else{
       tunggu.innerHTML='<div class="msg">⏳ Menunggu Host memulai game...</div>';
     }
@@ -274,8 +295,8 @@ function gambar(){
   }
   tunggu.innerHTML='';main.style.display='block';
   var info=$('infoGiliran');
-  var peta={ttt:'papanTtt',c4:'areaC4',suit:'areaSuit',memory:'areaMem',tebak:'areaTebak',ular:'areaUlar',kuis:'areaKuis',kata:'areaKata'};
-  Object.keys(peta).forEach(function(k){var e=$(peta[k]);if(e)e.style.display=(r.game===k)?(k==='ttt'?'grid':'block'):'none';});
+  var peta={ttt:'papanTtt',c4:'areaC4',suit:'areaSuit',memory:'areaMem',tebak:'areaTebak',ular:'areaUlar',kuis:'areaKuis',emo:'areaKuis',kata:'areaKata',gomo:'areaGomo',kilat:'areaKilat'};
+  var aktifArea=peta[r.game];Object.keys(peta).forEach(function(k){var e=$(peta[k]);if(e&&peta[k]!==aktifArea)e.style.display='none';});var ea=$(aktifArea);if(ea)ea.style.display=(r.game==='ttt')?'grid':'block';
   var selesai=r.status==='selesai';
   if(selesai){
     info.className='msg menang';
@@ -283,8 +304,9 @@ function gambar(){
   }else{
     info.className='msg';
     if(r.game==='suit')info.textContent='✊✋✌️ Ronde '+(r.ronde||1)+' - pilih sekarang!';
-    else if(r.game==='kuis')info.textContent='❓ Jawab secepat mungkin!';
+    else if((r.game==='kuis'||r.game==='emo'))info.textContent='❓ Jawab secepat mungkin!';
     else if(r.game==='kata')info.textContent='🔤 Tebak kata rahasia 5 huruf!';
+    else if(r.game==='kilat')info.textContent='🎱 Tekan BINGO kalau polamu lengkap!';
     else info.textContent=r.giliran===u?'👉 Giliran kamu!':'⏳ Giliran '+r.giliran;
   }
   if(r.game==='ttt')gambarTtt(r,selesai);
@@ -293,8 +315,10 @@ function gambar(){
   else if(r.game==='suit')gambarSuit(r,selesai);
   else if(r.game==='memory')gambarMem(r,selesai);
   else if(r.game==='tebak')gambarTebak(r,selesai);
-  else if(r.game==='kuis')gambarKuis(r,selesai);
+  else if((r.game==='kuis'||r.game==='emo'))gambarKuis(r,selesai);
   else if(r.game==='kata')gambarKata(r,selesai);
+  else if(r.game==='gomo')gambarGomo(r,selesai);
+  else if(r.game==='kilat')gambarKilat(r,selesai);
   var akhir='';
   if(selesai){ try{ parent.xmsCatatHasil(r.game, r.pemenang, kode+':'+(r.putaran||0)); }catch(e){}akhir=host?'<button class="btn" onclick="mulai()">🔁 Main Lagi</button>':'<div class="small" style="text-align:center">Menunggu Host memulai ulang...</div>';}
   else if(host&&r.giliran&&r.giliran!==u&&r.game!=='suit'){akhir='<button class="btn sec" onclick="lewati()">⏭️ Lewati giliran '+esc(r.giliran)+' (kalau macet)</button>';}
@@ -314,8 +338,10 @@ async function mulai(){
   else if(r.game==='suit'){var sk={};ur.forEach(function(n){sk[n]=0;});s.skor=sk;s.ronde=1;s.pilih=null;s.giliran=null;s.log='';}
   else if(r.game==='memory'){var kt=EMO_MEM.concat(EMO_MEM);for(var q=kt.length-1;q>0;q--){var w=Math.floor(Math.random()*(q+1));var tmp=kt[q];kt[q]=kt[w];kt[w]=tmp;}
     var sk2={};ur.forEach(function(n){sk2[n]=0;});s.kartu=kt;s.cocok=null;s.terbuka=null;s.tunda=null;s.skor=sk2;}
-  else if(r.game==='kuis'){var idx=SOAL.map(function(_,i){return i;});for(var a2=idx.length-1;a2>0;a2--){var b2=Math.floor(Math.random()*(a2+1));var t2=idx[a2];idx[a2]=idx[b2];idx[b2]=t2;}
+  else if((r.game==='kuis'||r.game==='emo')){var idx=bankSoal(r).map(function(_,i){return i;});for(var a2=idx.length-1;a2>0;a2--){var b2=Math.floor(Math.random()*(a2+1));var t2=idx[a2];idx[a2]=idx[b2];idx[b2]=t2;}
     var sk3={};ur.forEach(function(n){sk3[n]=0;});s.soal=idx.slice(0,10);s.no=0;s.fase='tanya';s.mulaiSoal=Date.now();s.tampilMulai=null;s.jawab=null;s.hasil=null;s.skor=sk3;s.giliran=null;}
+  else if(r.game==='gomo'){s.papan=new Array(122).join('-');s.urutan=[awal].concat(ur.filter(function(x){return x!==awal;}));s.giliran=awal;}
+  else if(r.game==='kilat'){var pool=[];for(var z=1;z<=25;z++)pool.push(z);acak(pool);var kk2={};ur.forEach(function(n){var c=[];for(var z2=1;z2<=25;z2++)c.push(z2);acak(c);kk2[n]=c.slice(0,9);});s.urut=pool;s.kartuK=kk2;s.n=0;s.tDraw=Date.now();s.pola=POLA_KILAT;s.giliran=null;}
   else if(r.game==='kata'){s.kata=KATA[Math.floor(Math.random()*KATA.length)];s.tebakan=null;s.giliran=null;}
   else if(r.game==='tebak'){s.rahasia=1+Math.floor(Math.random()*100);s.rendah=0;s.tinggi=101;s.riwayat=null;}
   await tulis(s);
@@ -325,6 +351,43 @@ async function tulis(s){
   try{await api('PATCH',pathRoom(),s);}catch(e){pesan('pesanRoom','Gagal mengirim: '+(e&&e.message||e));}
   sibuk=false;await segarkan();
 }
+
+// ---- util baru
+function hemat(){try{return localStorage.getItem('xms_hemat_data')==='ON';}catch(e){return false;}}
+function acak(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+// ---- Gomoku
+function cariG5(p){var D=[[0,1],[1,0],[1,1],[1,-1]],N=11;for(var r=0;r<N;r++)for(var c=0;c<N;c++){var x=p[r*N+c];if(x==='-')continue;for(var d=0;d<4;d++){var ok=true,idx=[];for(var k=0;k<5;k++){var rr=r+D[d][0]*k,cc=c+D[d][1]*k;if(rr<0||rr>=N||cc<0||cc>=N||p[rr*N+cc]!==x){ok=false;break;}idx.push(rr*N+cc);}if(ok)return idx;}}return null;}
+function gambarGomo(r,selesai){var p=r.papan||new Array(122).join('-'),u=saya(),g=r.garis||[],h='';for(var i=0;i<121;i++){var x=p[i];h+='<button class="'+(g.indexOf(i)>=0?'g':'')+'" '+((!selesai&&r.giliran===u&&x==='-')?'':'disabled')+' onclick="langkahGomo('+i+')">'+(x==='R'?'⚫':(x==='Y'?'⚪':''))+'</button>';}$('papanGomo').innerHTML=h;}
+async function langkahGomo(i){var r=data,u=saya();if(!r||r.status!=='main'||r.giliran!==u||sibuk)return;var p=r.papan||new Array(122).join('-');if(p[i]!=='-')return;var ur=r.urutan,t=(ur[0]===u)?'R':'Y';p=p.substr(0,i)+t+p.substr(i+1);var g=cariG5(p),s={papan:p};if(g){s.status='selesai';s.pemenang=u;s.garis=g;}else if(p.indexOf('-')<0){s.status='selesai';s.pemenang='seri';}else s.giliran=(ur[0]===u)?ur[1]:ur[0];await tulis(s);}
+// ---- Bingo Kilat
+var POLA_KILAT='garis',_kilatProses=false;
+var POLA_NAMA={garis:'Satu garis (mendatar, tegak, atau miring)',sudut:'Empat sudut',penuh:'Kartu penuh'};
+var POLA_IDX={garis:[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]],sudut:[[0,2,6,8]],penuh:[[0,1,2,3,4,5,6,7,8]]};
+function polaSelect(){var o='';Object.keys(POLA_NAMA).forEach(function(k){o+='<option value="'+k+'"'+(k===POLA_KILAT?' selected':'')+'>'+POLA_NAMA[k]+'</option>';});return '<div class="small" style="margin-top:8px"><b>Pola kemenangan:</b></div><select onchange="POLA_KILAT=this.value" style="width:100%;padding:10px;font-size:15px">'+o+'</select>';}
+function keluarKilat(r){return (r.urut||[]).slice(0,r.n||0);}
+function polaLengkap(kartu,keluar,pola){var set={};keluar.forEach(function(x){set[x]=1;});var tanda=kartu.map(function(x){return !!set[x];});return (POLA_IDX[pola]||POLA_IDX.garis).some(function(ix){return ix.every(function(i){return tanda[i];});});}
+function gambarKilat(r,selesai){var u=saya(),keluar=keluarKilat(r),kartu=(r.kartuK||{})[u]||[],set={};keluar.forEach(function(x){set[x]=1;});
+  $('kilatAngka').textContent=keluar.length?'🎱 '+keluar[keluar.length-1]:'Bersiap...';
+  $('kilatRiwayat').textContent=keluar.length>1?'Sebelumnya: '+keluar.slice(0,-1).reverse().slice(0,10).join(' • '):'';
+  $('kilatPola').textContent='Pola: '+(POLA_NAMA[r.pola]||'')+' • angka keluar: '+keluar.length+'/25';
+  $('kilatKartu').innerHTML=kartu.map(function(x){return '<div class="'+(set[x]?'t':'')+'">'+x+'</div>';}).join('');
+  $('btnKilat').disabled=!!selesai;if(selesai)$('kilatPesan').textContent='';}
+async function cekKilat(){var r=data,u=saya();if(_kilatProses||!r||r.game!=='kilat'||r.status!=='main'||r.host!==u)return;_kilatProses=true;
+  try{var n=Date.now(),jml=r.n||0;if(n-(r.tDraw||0)>=2800){if(jml>=25)await tulis({status:'selesai',pemenang:'seri'});else await tulis({n:jml+1,tDraw:n});}}catch(e){}
+  _kilatProses=false;}
+async function klaimKilat(){var r=data,u=saya();if(!r||r.status!=='main'||sibuk)return;var kartu=(r.kartuK||{})[u]||[];
+  if(!polaLengkap(kartu,keluarKilat(r),r.pola)){$('kilatPesan').textContent='Belum BINGO. Polamu belum lengkap.';return;}
+  var cur=await api('GET',pathRoom());if(!cur||cur.status!=='main')return;await tulis({status:'selesai',pemenang:u});}
+// ---- Reaksi & undang teman
+var _reakBase,_reakKirim=0,_reakHide=null;
+function cekReaksi(r){var x=r.reaksi;if(_reakBase===undefined){_reakBase=x?x.t:0;return;}if(x&&x.t!==_reakBase){_reakBase=x.t;var el=$('reaksiTampil');if(!el)return;el.textContent=x.e+' '+x.n;clearTimeout(_reakHide);_reakHide=setTimeout(function(){el.textContent='';},2500);}}
+async function kirimReaksi(e){if(!kode||Date.now()-_reakKirim<1500)return;_reakKirim=Date.now();try{await api('PATCH',pathRoom(),{reaksi:{n:saya(),e:e,t:Date.now()}});}catch(x){}}
+async function bukaUndang(){var b=$('undangBox');if(b.style.display==='block'){b.style.display='none';return;}b.style.display='block';b.textContent='Memuat teman...';
+  try{var t=await api('GET','/teman/'+encodeURIComponent(saya())+'.json')||{},ks=Object.keys(t);
+    if(!ks.length){b.innerHTML='Belum ada teman. Tambah teman lewat tombol 👥 Teman di Beranda.';return;}
+    b.innerHTML=ks.map(function(n){return '<div style="display:flex;gap:6px;align-items:center;padding:4px 0"><span style="flex:1">👤 '+esc(n)+'</span><button onclick="undangTeman(\''+esc(n)+'\')" style="background:#16a34a;color:#fff;border:0;border-radius:10px;padding:6px 10px;font-size:13px;margin:0;width:auto;cursor:pointer">Undang</button></div>';}).join('');
+  }catch(e){b.textContent='Gagal memuat.';}}
+async function undangTeman(n){try{await api('POST','/undangan/'+encodeURIComponent(n)+'.json',{dari:saya(),kode:kode,game:(data&&data.game)||'',waktu:parent.xmsServerNow()});pesan('pesanRoom','✅ Undangan terkirim ke '+n+'.');}catch(e){pesan('pesanRoom','Gagal mengirim undangan.');}}
 // ---- Tic Tac Toe
 var MENANG=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 function cariMenang(p){for(var i=0;i<MENANG.length;i++){var a=MENANG[i];if(p[a[0]]!=='-'&&p[a[0]]===p[a[1]]&&p[a[1]]===p[a[2]])return a;}return null;}
@@ -514,7 +577,7 @@ async function kirimTebak(){
 var _tiba={},_kuisProses=false,_kuisKunci=null;
 function kunciSoal(r){return kode+':'+(r.putaran||0)+':'+(r.no||0);}
 function gambarKuis(r,selesai){
-  var u=saya(),no=r.no||0,q=SOAL[(r.soal||[])[no]],jw=r.jawab||{},sk=r.skor||{},ur=urutanPemain(r);
+  var u=saya(),no=r.no||0,q=bankSoal(r)[(r.soal||[])[no]],jw=r.jawab||{},sk=r.skor||{},ur=urutanPemain(r);
   if(selesai){
     $('kuisNo').textContent='Selesai';$('kuisTanya').textContent='Skor akhir';$('kuisWaktu').textContent='';$('kuisPilihan').innerHTML='';
     $('kuisHasil').innerHTML=ur.slice().sort(function(a,b){return (sk[b]||0)-(sk[a]||0);}).map(function(n){return esc(n)+': <b>'+(sk[n]||0)+'</b> poin';}).join('<br>');return;
@@ -531,7 +594,7 @@ function gambarKuis(r,selesai){
   else{$('kuisHasil').textContent=jw[u]?'Jawabanmu terkirim. Menunggu pemain lain...':'';}
 }
 setInterval(function(){try{
-  var r=data;if(!r||r.game!=='kuis'||r.status!=='main'||r.fase!=='tanya'||!_kuisKunci||!_tiba[_kuisKunci])return;
+  var r=data;if(!r||(r.game!=='kuis'&&r.game!=='emo')||r.status!=='main'||r.fase!=='tanya'||!_kuisKunci||!_tiba[_kuisKunci])return;
   var s=Math.max(0,15-Math.floor((Date.now()-_tiba[_kuisKunci])/1000));$('kuisWaktu').textContent='⏱️ '+s+' detik';
 }catch(e){}},500);
 async function jawabKuis(i){
@@ -544,14 +607,14 @@ async function jawabKuis(i){
 }
 async function cekKuis(){
   var r=data,u=saya();
-  if(_kuisProses||!r||r.game!=='kuis'||r.status!=='main'||r.host!==u)return;
+  if(_kuisProses||!r||(r.game!=='kuis'&&r.game!=='emo')||r.status!=='main'||r.host!==u)return;
   _kuisProses=true;
   try{
     var n=Date.now(),ur=r.urutan||urutanPemain(r),jw=r.jawab||{},sk=r.skor||{};
     if(r.fase==='tanya'){
       var semua=ur.every(function(x){return jw[x];});
       if(semua||n-(r.mulaiSoal||n)>16500){
-        var q=SOAL[r.soal[r.no||0]],benar=ur.filter(function(x){return jw[x]&&jw[x].i===q.a;});
+        var q=bankSoal(r)[r.soal[r.no||0]],benar=ur.filter(function(x){return jw[x]&&jw[x].i===q.a;});
         var cepat=null;benar.forEach(function(x){if(cepat===null||jw[x].d<jw[cepat].d)cepat=x;});
         var s={fase:'tampil',tampilMulai:n},hs={};
         ur.forEach(function(x){var pt=benar.indexOf(x)>=0?(1+(x===cepat?1:0)):0;hs[x]=pt;if(pt)s['skor/'+x]=(sk[x]||0)+pt;});

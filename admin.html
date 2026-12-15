@@ -741,7 +741,7 @@ function xmsWaktuRelatif(){try{var el=document.getElementById('logAdmin');if(!el
 setInterval(xmsRingkas,2000);setInterval(xmsWaktuRelatif,3000);</script>
 
 <style id="xmsSembunyiPilLama">#badgeOnlineMengambang{display:none!important}</style>
-<script src="xms-hemat.js?v=124"></script>
+<script src="xms-hemat.js?v=126"></script>
 <script>
 function _e(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 // ---- Pengumuman & Event
@@ -766,7 +766,7 @@ async function cekRoomLain(){ var el=document.getElementById('hasilRoomLain'); e
 async function hapusRoomLain(){ var tp=(window._roomLain||[]).slice(); if(!tp.length) return; if(!await tanya('HAPUS '+tp.length+' room yang dibuat lebih dari 6 jam lalu?')) return; var ok=0; for(var i=0;i<tp.length;i++){ try{ await api('DELETE','/'+tp[i]+'.json'); ok++; }catch(e){} } catatLogAdmin('Hapus '+ok+' room papan/multi lama'); popupInfo(ok+' room dihapus.'); cekRoomLain(); }
 </script>
 <script>
-var NAMA_PAPAN={ttt:'Tic Tac Toe',ular:'Ular Tangga',c4:'Connect Four',suit:'Suit',memory:'Memory Match',tebak:'Tebak Angka',kuis:'Kuis Cepat',kata:'Tebak Kata'};
+var NAMA_PAPAN={gomo:'Gomoku',kilat:'Bingo Kilat',emo:'Tebak Emoji',ttt:'Tic Tac Toe',ular:'Ular Tangga',c4:'Connect Four',suit:'Suit',memory:'Memory Match',tebak:'Tebak Angka',kuis:'Kuis Cepat',kata:'Tebak Kata'};
 function _h(t){return String(t==null?'':t).replace(/[<>&"']/g,'');}
 async function muatPemel(){ try{ var p=await api('GET','/config/pengaturan/pemeliharaan.json'); window._pemel=!!(p&&p.aktif); var el=document.getElementById('infoPemel'); if(el) el.innerHTML='Mode pemeliharaan: <b>'+(window._pemel?'🔴 MENYALA':'🟢 MATI')+'</b>'+(window._pemel&&p.pesan?' • '+_h(p.pesan):'')+'<br>Saat menyala, pemain biasa tidak bisa membuka game. Admin tetap bisa.'; var go=await api('GET','/config/pengaturan/gameOff.json')||{}; window._gameOff=go; var h=''; Object.keys(NAMA_PAPAN).forEach(function(k){ var off=!!go[k]; h+='<button onclick="toggleGameOff(\''+k+'\')" style="display:block;width:100%;text-align:left;padding:10px;margin:5px 0;border-radius:10px;border:2px solid '+(off?'#b91c1c':'#22c55e')+';background:transparent;color:inherit;font-size:14px;cursor:pointer">'+(off?'🔴 MATI':'🟢 NYALA')+' — '+NAMA_PAPAN[k]+'</button>'; }); var d=document.getElementById('daftarGameOff'); if(d) d.innerHTML=h; }catch(e){ var el2=document.getElementById('infoPemel'); if(el2) el2.textContent='Gagal memuat: '+e.message; } }
 async function togglePemel(){ var nyala=!window._pemel; if(!await tanya(nyala?'NYALAKAN mode pemeliharaan?\n\nPemain biasa tidak bisa membuka game baru.':'MATIKAN mode pemeliharaan?')) return; try{ if(nyala){ var pesan=(document.getElementById('pesanPemel').value||'').trim()||'Game sedang dalam pemeliharaan. Coba lagi nanti.'; await api('PUT','/config/pengaturan/pemeliharaan.json',{aktif:true,pesan:pesan,waktu:serverNow()}); } else { await api('DELETE','/config/pengaturan/pemeliharaan.json'); } catatLogAdmin('Pemeliharaan '+(nyala?'dinyalakan':'dimatikan')); await muatPemel(); }catch(e){ popupInfo('Gagal: '+e.message); } }
@@ -799,5 +799,10 @@ async function cabutMod(k){ if(!await tanya('Cabut moderator ini?')) return; try
 setTimeout(async function(){ try{ await muatBatas(); muatMod(); bersihOtomatis(); cekLonjakan(); }catch(e){} },2200);
 setInterval(function(){ if(!document.hidden){ try{ cekLonjakan(); }catch(e){} } },60000);
 setInterval(function(){ if(!document.hidden){ try{ bersihOtomatis(); }catch(e){} } },600000);
+</script>
+<script>
+function muatInfoCadangan(){ var el=document.getElementById('infoCadangan'); if(!el){ var b=document.getElementById('infoDaftar'); if(!b) return; el=document.createElement('p'); el.id='infoCadangan'; el.className='small'; b.parentNode.insertBefore(el,b.nextSibling); } var t=0; try{ t=parseInt(localStorage.getItem('xms_cadangan_terakhir')||'0',10)||0; }catch(e){} var hari=t?Math.floor((Date.now()-t)/86400000):null; if(hari===null) el.innerHTML='⚠️ <b>Belum pernah mencadangkan data.</b> Tekan Unduh Cadangan di bawah.'; else if(hari>=7) el.innerHTML='⚠️ Cadangan terakhir <b>'+hari+' hari lalu</b>. Sebaiknya unduh cadangan baru.'; else el.innerHTML='💾 Cadangan terakhir: '+(hari===0?'hari ini':hari+' hari lalu')+'.'; }
+if(typeof unduhCadangan==='function'){ var _uc=unduhCadangan; unduhCadangan=async function(){ var r=await _uc.apply(this,arguments); try{ localStorage.setItem('xms_cadangan_terakhir',String(Date.now())); }catch(e){} muatInfoCadangan(); return r; }; }
+setTimeout(muatInfoCadangan,2500);
 </script>
 </body></html>
