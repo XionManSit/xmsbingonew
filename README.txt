@@ -1,3 +1,7 @@
+XMS BINGO V130 — UI REDESIGN
+
+BARU: navigasi Beranda/Game/Ranking/Profil, katalog dengan pencarian, akses cepat, tiga tata letak tetap, tab kategori admin, urutan panel permainan, cache V130. Tidak ada perubahan aturan Firebase atau logika game yang disengaja. Uji UI offline dengan simulasi akun; login dan multiplayer langsung belum diuji.
+
 XMS BINGO V129 — MODERN EDITION (KANDIDAT UJI)
 ================================================
 Paket: 23 file, berbasis XMS Bingo V128. Tambahan: xms-modern.css.

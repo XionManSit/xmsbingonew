@@ -50,25 +50,6 @@ terap(ambil());
 /* V128: pilihan tata letak Beranda */
 (function(){
 var LY={kartu:{nama:'🃏 Kartu Rapi'},grid:{nama:'🔲 Kisi Ikon'},tab:{nama:'📱 Menu Bawah'}};
-var B='html[data-layout="';
-var c='';
-/* kartu: Bantuan & Cara Main sejajar */
-c+=B+'kartu"] #barisBantuan{display:flex!important;gap:8px}'+B+'kartu"] #barisBantuan button{flex:1;width:50%!important;margin:0!important;font-size:14px!important;padding:12px 6px!important}';
-/* kisi: dua kolom */
-c+=B+'grid"] #areaLoggedIn{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}'
- +B+'grid"] #areaLoggedIn>*{margin:0!important;max-width:none!important;width:auto!important}'
- +B+'grid"] #areaLoggedIn>.xms-accent-yellow,'+B+'grid"] #areaLoggedIn>#menuRoleAdmin{grid-column:1/3}'
- +B+'grid"] #areaLoggedIn>.xms-accent-cyan p,'+B+'grid"] #areaLoggedIn>.xms-accent-magenta p,'+B+'grid"] #areaLoggedIn>.xms-accent-cyan .small,'+B+'grid"] #areaLoggedIn>.xms-accent-magenta .small{display:none!important}'
- +B+'grid"] #areaLoggedIn>.xms-accent-cyan,'+B+'grid"] #areaLoggedIn>.xms-accent-magenta{text-align:center;display:flex!important;flex-direction:column;justify-content:space-between;padding:14px 8px!important;min-height:150px;height:auto!important;align-self:stretch}'
- +B+'grid"] #areaLoggedIn>.xms-accent-cyan button,'+B+'grid"] #areaLoggedIn>.xms-accent-magenta button{font-size:13px!important;padding:12px 4px!important}'
- +B+'grid"] #barisBantuan{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px!important}'+B+'grid"] #barisBantuan button{width:100%!important;margin:0!important;font-size:14px!important;padding:14px 6px!important}';
-c+=B+'grid"] #areaLoggedIn>.xmsKartuPapan{flex-direction:column;text-align:center;justify-content:space-between}'+B+'grid"] #areaLoggedIn>.xmsKartuPapan p{display:none!important}'+B+'grid"] #areaLoggedIn>.xmsKartuPapan button{width:100%!important;margin-top:8px!important}';
-/* tab: bilah bawah */
-c+=B+'tab"] #barisBantuan{position:fixed!important;left:0;right:0;bottom:0;margin:0!important;display:flex!important;z-index:9000;background:var(--card-bg,#150838);border-top:2px solid var(--card-border,#00f0ff);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}'
- +B+'tab"] #barisBantuan button{flex:1;width:50%!important;margin:0 3px!important;background:transparent!important;color:var(--text-main,#fff)!important;font-size:13px!important;padding:10px 4px!important;border-radius:10px!important;border:0!important;box-shadow:none!important}'
- +B+'tab"][data-view="landing"] #menuMelayangSatu{bottom:74px!important}'+B+'tab"] #menuMelayang{display:none!important}'
- +B+'tab"] body{padding-bottom:120px!important}';
-var st=document.createElement('style');st.id='xmsLayoutCss';st.textContent=c;document.head.appendChild(st);
 function ambil(){var x='tab';try{x=localStorage.getItem('xms_layout')||'tab'}catch(e){}return LY[x]?x:'tab';}
 function terap(id){if(!LY[id])id='tab';document.documentElement.setAttribute('data-layout',id);}
 window.xmsDaftarLayout=LY;

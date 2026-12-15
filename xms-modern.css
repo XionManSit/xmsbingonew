@@ -1,4 +1,4 @@
-/* XMS Bingo V129 Modern Edition — layer visual; no game logic. */
+/* XMS Bingo V130 Modern Edition — layer visual; no game logic. */
 html[data-ui]{--ui-primary:#4338ca;--ui-primary-text:#fff;--ui-surface:var(--card-bg,#172235);--ui-line:var(--card-border,#2b3b55);--ui-text:var(--text-main,#f8fafc);--ui-muted:var(--text-muted,#94a3b8);--ui-radius:18px;--ui-bg:var(--bg-page,#0b1120);font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 html[data-ui][data-tema=neon]{--bg-page:#101027;--card-bg:#20203c;--card-border:#393858;--text-main:#f5f3ff;--text-muted:#c0bad8;--accent:#c4b5fd;--on-accent:#24144c;--tile-bg:#292846;--tile-border:#484568;--tile-text:#f5f3ff;--btn-sec-bg:#302e50;--btn-sec-text:#ddd6fe;--input-bg:#17172e;--input-border:#575478;--input-ro-bg:#292846;--modal-bg:#20203c;--placeholder-color:#a29bb9;--ui-primary:#6d28d9}
 html[data-ui][data-tema=ceria]{--ui-primary:#a91e66;--ui-primary-text:#fff}
