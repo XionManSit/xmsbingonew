@@ -98,3 +98,4 @@ RIWAYAT VERSI:
   V124 = Admin: kotak saran/laporan, pemain online, ringkasan harian, pemakaian %, kelola akun, pesan pribadi, moderator, batas, auto tutup pendaftaran, bersih otomatis. Aturan database V124.
   V125 = Tiap game papan punya kartu sendiri di Beranda (di luar), game yang dimatikan admin disembunyikan. Aturan database tetap V124.
   V126 = Banner versi baru, lipat Game Papan, tutorial, profil+lencana+misi harian, teman+undangan, Gomoku, Bingo Kilat, Tebak Emoji, reaksi emoji (Papan+Multi), Tentang & Privasi, hemat data, pengingat cadangan. Aturan database V126.
+  V127 = Tombol Menu diturunkan ke pojok kiri bawah, sejajar tombol Kembali (naik hanya di Beranda dengan tata letak Menu Bawah).

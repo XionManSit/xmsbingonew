@@ -9,7 +9,7 @@ if(typeof window[n] === 'function') window[n] = function(){};
 });
 })();
 
-/* V126: pilihan tema (disimpan di HP masing-masing) */
+/* V127: pilihan tema (disimpan di HP masing-masing) */
 (function(){
 var T={
 neon:{nama:'🎮 Neon Gaming',bg:'#0a0330'},
@@ -47,7 +47,7 @@ window.addEventListener('storage',function(e){if(e.key==='xms_tema')terap(ambil(
 terap(ambil());
 })();
 
-/* V126: pilihan tata letak Beranda */
+/* V127: pilihan tata letak Beranda */
 (function(){
 var LY={kartu:{nama:'🃏 Kartu Rapi'},grid:{nama:'🔲 Kisi Ikon'},tab:{nama:'📱 Menu Bawah'}};
 var B='html[data-layout="';
@@ -66,7 +66,7 @@ c+=B+'grid"] #areaLoggedIn>.xmsKartuPapan{flex-direction:column;text-align:cente
 /* tab: bilah bawah */
 c+=B+'tab"] #barisBantuan{position:fixed!important;left:0;right:0;bottom:0;margin:0!important;display:flex!important;z-index:9000;background:var(--card-bg,#150838);border-top:2px solid var(--card-border,#00f0ff);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}'
  +B+'tab"] #barisBantuan button{flex:1;width:50%!important;margin:0 3px!important;background:transparent!important;color:var(--text-main,#fff)!important;font-size:13px!important;padding:10px 4px!important;border-radius:10px!important;border:0!important;box-shadow:none!important}'
- +B+'tab"] #menuMelayangSatu{bottom:74px!important}'+B+'tab"] #menuMelayang{display:none!important}'
+ +B+'tab"][data-view="landing"] #menuMelayangSatu{bottom:74px!important}'+B+'tab"] #menuMelayang{display:none!important}'
  +B+'tab"] body{padding-bottom:120px!important}';
 var st=document.createElement('style');st.id='xmsLayoutCss';st.textContent=c;document.head.appendChild(st);
 function ambil(){var x='tab';try{x=localStorage.getItem('xms_layout')||'tab'}catch(e){}return LY[x]?x:'tab';}
@@ -80,7 +80,7 @@ window.addEventListener('storage',function(e){if(e.key==='xms_layout')terap(ambi
 terap(ambil());
 })();
 
-/* V126: tampilan lebih rapi */
+/* V127: tampilan lebih rapi */
 (function(){
 var c=':root{--on-accent:#04121c}'
 +'html{min-height:100%}body{min-height:100vh;background-attachment:fixed!important}'
