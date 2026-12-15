@@ -47,25 +47,13 @@ window.addEventListener('storage',function(e){if(e.key==='xms_tema')terap(ambil(
 terap(ambil());
 })();
 
-/* V128: pilihan tata letak Beranda */
-(function(){
-var LY={kartu:{nama:'🃏 Kartu Rapi'},grid:{nama:'🔲 Kisi Ikon'},tab:{nama:'📱 Menu Bawah'}};
-function ambil(){var x='tab';try{x=localStorage.getItem('xms_layout')||'tab'}catch(e){}return LY[x]?x:'tab';}
-function terap(id){if(!LY[id])id='tab';document.documentElement.setAttribute('data-layout',id);}
-window.xmsDaftarLayout=LY;
-window.xmsLayoutAktif=function(){return document.documentElement.getAttribute('data-layout')||'kartu'};
-window.xmsTerapLayout=terap;
-window.xmsSetLayout=function(id){if(!LY[id])return;try{localStorage.setItem('xms_layout',id)}catch(e){}terap(id);
- try{[].forEach.call(document.querySelectorAll('iframe'),function(f){try{f.contentWindow.xmsTerapLayout&&f.contentWindow.xmsTerapLayout(id)}catch(e){}})}catch(e){}};
-window.addEventListener('storage',function(e){if(e.key==='xms_layout')terap(ambil())});
-terap(ambil());
-})();
+/* V132: satu tata letak; abaikan pilihan lama yang tersimpan. */
+try{localStorage.removeItem('xms_layout')}catch(e){}
 
 /* V128: tampilan lebih rapi */
 (function(){
 var c=':root{--on-accent:#04121c}'
 +'html{min-height:100%}body{min-height:100vh;background-attachment:fixed!important}'
-+'html body #pilStatusSatu{background:rgba(255,255,255,.18)!important;color:#fff!important;padding:2px 8px!important;font-size:11px!important;top:10px!important;left:12px!important;transform:none!important;box-shadow:none!important}'
 +'html body #badgeOnlineMengambang{background:rgba(255,255,255,.16)!important;padding:2px 8px!important;font-size:11px!important;top:8px!important;left:12px!important;transform:none!important;box-shadow:none!important;color:#fff!important}'
 +'h1.xmsV37Judul{display:none!important}'
 +'#logoAtas{display:block;margin:44px auto 0;width:104px;height:104px;object-fit:contain}'

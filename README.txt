@@ -1,6 +1,56 @@
-XMS BINGO V130 — UI REDESIGN
+XMS BINGO V133 — KODE ROOM KHUSUS GAME
+bingo75: BG + angka
+multi: MP + angka
+ttt: TT + angka
+ular: UT + angka
+c4: CF + angka
+suit: SU + angka
+memory: MM + angka
+tebak: TA + angka
+kuis: KC + angka
+kata: TK + angka
+gomo: GM + angka
+kilat: BK + angka
+emo: TE + angka
+ludo: LD + angka
+gaple: DG + angka
+warna: KW + angka
+kapal: PK + angka
+kotak: SK + angka
+reversi: RV + angka
+catur: CT + angka
+gambar: TG + angka
+Kode lengkap maksimal 8 karakter. Room baru dibuat dengan ETag transaksi; kode angka lama tetap untuk gabung/pemulihan. Wajib update semua perangkat agar kode baru dikenali.
+Tidak ada migrasi database atau perubahan game. Uji Firebase aktif diperlukan.
 
-BARU: navigasi Beranda/Game/Ranking/Profil, katalog dengan pencarian, akses cepat, tiga tata letak tetap, tab kategori admin, urutan panel permainan, cache V130. Tidak ada perubahan aturan Firebase atau logika game yang disengaja. Uji UI offline dengan simulasi akun; login dan multiplayer langsung belum diuji.
+XMS BINGO V132 — 21 PERMAINAN (KANDIDAT UJI)
+================================================
+Dibangun dari ZIP V131 asli, mempertahankan navigasi kartu bawah, indikator online tengah atas, lima tema, dan 13 permainan lama. Tidak ada perubahan konfigurasi proyek Firebase.
+
+BARU: 8 GAME PAPAN (total 19 game papan + Bingo 75 + Bingo Multiplayer)
+- Ludo (2–4): empat bidak, lintasan ringkas 52 kotak + jalur finis, keluar dengan 6, tangkap bidak lawan, bonus giliran, tiga angka enam berturut-turut kehilangan giliran. Varian sederhana tanpa blokade bidak.
+- Domino Gaple (2–4): domino double-six, tujuh kartu, sambung ujung kiri/kanan, ambil stok bila tidak punya langkah, hasil buntu berdasarkan jumlah mata tersisa terkecil.
+- Kartu Warna (2–6): cocokkan warna/angka/aksi, +2, balik arah, lewati, bebas warna, tarik satu kartu lalu lewati. Varian sederhana tanpa penumpukan penalti atau seruan kartu terakhir.
+- Perang Kapal (2): armada acak (3,3,2,2) di papan 7×7, satu tembakan per giliran, kemenangan bila seluruh petak kapal lawan terkena.
+- Sambung Kotak (2–4): kisi 4×4 titik, 9 kotak, menutup kotak memberi giliran ekstra, skor terbanyak menang.
+- Reversi (2): papan 8×8, pembalikan semua arah, lewat otomatis bila tak punya langkah, jumlah bidak menentukan hasil.
+- Catur (2): langkah legal, perlindungan raja, skakmat, pat, rokade, en passant, promosi, menyerah. Seri otomatis untuk pengulangan tiga kali, 50 langkah tanpa gerak pion/tangkapan, atau kasus material tidak cukup yang umum; tanpa jam catur.
+- Tebak Gambar (2–6): menggambar lewat sentuhan/mouse lalu kirim; pemain lain masing-masing mendapat satu tebakan, jawaban benar memberi penebak 2 poin dan penggambar 1. Dua putaran per pemain, tidak ada penggambaran streaming langsung atau pengatur waktu.
+
+INTEGRASI: katalog/pencarian, buat/gabung room, undangan, pemulihan room, admin game on/off, statistik dan hasil ronde memakai jalur lama /rooms-papan. Jika pemain keluar di tengah game baru, pertandingan ditutup (lawan menang bila dua pemain; seri bila lebih dari dua). Host keluar menutup room.
+
+FIREBASE: tidak ada node tingkat atas baru dan tidak membutuhkan perubahan rules hanya untuk menambah game ini. Field baru `baru` di room lama menyimpan state permainan. Rules lama dan revisi V128 yang diberikan sebelumnya tidak membatasi daftar game atau field ini. Namun kesesuaian ini berdasarkan pembacaan kode/rules, belum uji Firebase aktif/emulator. Jangan menerbitkan rules baru hanya untuk V132. Cadangkan database dan uji dengan proyek percobaan. Seluruh klien di room baru harus memakai V132; jangan bermain bersama versi lama. 
+PERINGATAN KEAMANAN: room dibaca oleh pengguna login dan aturan penulisan room masih longgar. Kartu, armada, jawaban, RNG, giliran dan statistik belum otoritatif di server. Game rahasia ditutupi di UI saja dan dapat dilihat melalui database oleh pengguna yang punya akses. Jangan gunakan untuk kompetisi berhadiah/uang. Perlu backend tepercaya dan pemisahan data privat untuk keamanan serius. Tidak ada Functions source dalam V131 dan paket ini tidak mengarang pengganti.
+
+UJI: delapan game disimulasikan hingga selesai dengan normalisasi data ala RTDB; perft catur 20/400/8902 dan skakmat empat langkah; render delapan game pada viewport 390x844 dengan akun/room simulasi, klik satu langkah Sambung Kotak. 53 blok/file JavaScript lolos node --check; ID HTML unik; 19 kartu game papan. Login, rules, statistik dan permainan melalui beberapa perangkat dengan Firebase aktif belum diuji. Screenshot PWA bawaan dari V131 dipertahankan sebagai ilustrasi navigasi; screenshot catur terpisah merupakan simulasi UI V132.
+
+INSTALASI: ekstrak ZIP, cadangkan hosting lama, unggah semua file web termasuk xms-game132.js dan xms-game132.css. Cache Service Worker V132. Jangan gunakan firebase deploy --only functions karena source functions memang tidak tersedia pada basis. Buka aplikasi, pasang update dan tes dengan dua akun di lingkungan uji. 
+
+RIWAYAT SEBELUM V132
+
+XMS BINGO V131 — SATU TATA LETAK
+
+BARU: navigasi Beranda/Game/Ranking/Profil, katalog dengan pencarian, akses cepat, satu tata letak Menu Bawah (kartu), tab kategori admin, urutan panel permainan, cache V131. Pilihan tata letak lain dihapus, preferensi lama dibersihkan otomatis, dan indikator koneksi dipusatkan di atas. Tidak ada perubahan aturan Firebase atau logika game yang disengaja. Uji UI offline dengan simulasi akun; login dan multiplayer langsung belum diuji.
 
 XMS BINGO V129 — MODERN EDITION (KANDIDAT UJI)
 ================================================

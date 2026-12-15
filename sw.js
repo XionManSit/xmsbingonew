@@ -1,5 +1,5 @@
-const CACHE_NAMA='xms-bingo-v130';
-const FILE_INTI=['index.html','landing.html','bingo75.html','multi.html','papan.html','admin.html','xms.css','xms-modern.css','xms-redesign.css','xms-redesign.js','xms-hemat.js','logo.png','favicon.ico','manifest.json','404.html','tentang.html','icon-192.png','icon-512.png'];
+const CACHE_NAMA='xms-bingo-v133';
+const FILE_INTI=['index.html','landing.html','bingo75.html','multi.html','papan.html','admin.html','xms.css','xms-modern.css','xms-redesign.css','xms-redesign.js','xms-game132.js','xms-room133.js','xms-game132.css','xms-hemat.js','logo.png','favicon.ico','manifest.json','404.html','tentang.html','icon-192.png','icon-512.png'];
 const scope=new URL(self.registration.scope);
 const allowed=new Set(FILE_INTI.map(f=>new URL(f,scope).pathname));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE_NAMA).then(c=>c.addAll(FILE_INTI.map(f=>new Request(new URL(f,scope),{cache:'reload'}))))));

@@ -1,4 +1,4 @@
-/* V130: structural UI, independent of the selected color theme. */
+/* V132: structural UI, independent of the selected color theme. */
 html[data-ui=landing] body{padding:14px 14px 100px!important}
 html[data-ui=landing] .wrap{max-width:900px!important;padding-top:12px!important}
 html[data-ui=landing] .wrap:has(#areaLoggedIn:not(.hidden))>.xms-modern-hero{padding:8px 4px!important;background:none!important;border:0!important;box-shadow:none!important;margin:0 0 12px!important}
@@ -31,22 +31,17 @@ html[data-ui=landing] .wrap:has(#areaLoggedIn:not(.hidden)) h1.judul-utama{font-
 #areaLoggedIn[data-papan=tutup] .arena-search,#areaLoggedIn[data-papan=tutup] .arena-empty{display:none!important}
 #areaLoggedIn .arena-game.arena-filtered{display:none!important}.arena-empty[hidden]{display:none!important}
 .arena-nav{display:none}.arena-extra{display:none}
-html[data-ui=landing][data-layout=tab] .arena-nav{display:flex;position:fixed;z-index:9000;bottom:0;left:0;right:0;padding:5px 6px calc(5px + env(safe-area-inset-bottom));background:var(--ui-surface);border-top:1px solid var(--ui-line);gap:3px;min-height:64px}
+html[data-ui=landing] .arena-nav{display:flex;position:fixed;z-index:9000;bottom:0;left:0;right:0;padding:5px 6px calc(5px + env(safe-area-inset-bottom));background:var(--ui-surface);border-top:1px solid var(--ui-line);gap:3px;min-height:64px}
 .arena-nav button{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;color:var(--ui-text)!important;background:transparent!important;border:0!important;box-shadow:none!important;margin:0!important;padding:5px 1px!important;font-size:11px!important;border-radius:10px!important;min-height:48px}
 .arena-nav button span{font-size:21px;line-height:1.1}.arena-nav button[aria-current=page]{color:var(--ui-primary-text)!important;background:var(--ui-primary)!important}
-html[data-ui=landing][data-layout=tab] .wrap:has(#areaLoggedIn:not(.hidden)) #barisBantuan{display:none!important}
-html[data-ui=landing][data-layout=tab] body{padding-bottom:145px!important}
-html[data-ui=landing][data-layout=tab] #areaLoggedIn[data-arena-tab=home] .arena-catalog{display:none}
-html[data-ui=landing][data-layout=tab] #areaLoggedIn[data-arena-tab=games] :is(.arena-account,.arena-quick,.arena-admin){display:none!important}
-html[data-ui=landing][data-layout=tab] #areaLoggedIn[data-arena-tab=home] .arena-featured::after{content:'';display:block}
+html[data-ui=landing] .wrap:has(#areaLoggedIn:not(.hidden)) #barisBantuan{display:none!important}
+html[data-ui=landing] body{padding-bottom:145px!important}
+html[data-ui=landing] #areaLoggedIn[data-arena-tab=home] .arena-catalog{display:none}
+html[data-ui=landing] #areaLoggedIn[data-arena-tab=games] :is(.arena-account,.arena-quick,.arena-admin){display:none!important}
+html[data-ui=landing] #areaLoggedIn[data-arena-tab=home] .arena-featured::after{content:'';display:block}
 #areaLoggedIn .arena-all-games{display:none}
-html[data-layout=tab] #areaLoggedIn[data-arena-tab=home] .arena-all-games{display:block;width:100%;margin-top:10px!important;background:var(--ui-surface)!important;color:var(--ui-text)!important;border:1px solid var(--ui-line)!important;min-height:44px;font-size:14px!important}
-html[data-layout=kartu] .arena-feature-grid,html[data-layout=kartu] .arena-game-grid{grid-template-columns:1fr}
-html[data-layout=kartu] #areaLoggedIn .arena-game{flex-direction:row;align-items:center!important;gap:12px!important}
-html[data-layout=kartu] .arena-game-art{width:58px;height:58px;flex:none;font-size:28px}
-html[data-layout=kartu] #areaLoggedIn .arena-game button{width:auto!important;flex:none}
-html[data-layout=kartu] .arena-feature-grid{grid-template-columns:1fr}
-html[data-ui=index][data-layout=tab][data-view=landing] :is(#menuMelayangSatu,#btnKembaliShell){bottom:calc(76px + env(safe-area-inset-bottom))!important}
+html[data-ui=landing] #areaLoggedIn[data-arena-tab=home] .arena-all-games{display:block;width:100%;margin-top:10px!important;background:var(--ui-surface)!important;color:var(--ui-text)!important;border:1px solid var(--ui-line)!important;min-height:44px;font-size:14px!important}
+html[data-ui=index][data-view=landing] :is(#menuMelayangSatu,#btnKembaliShell){bottom:calc(76px + env(safe-area-inset-bottom))!important}
 #barisBantuan{display:flex;gap:8px;margin:16px 0 0!important}#barisBantuan button{flex:1;font-size:12px!important;min-width:0;margin:0!important}
 /* Admin tabs and wider operational dashboard. */
 html[data-ui=admin] #kontenAdmin #admin{max-width:1100px!important;margin:auto}
@@ -64,16 +59,22 @@ html[data-ui=bingo75] #host>.card:has(#angkaTerakhir){order:-6}html[data-ui=bing
 html[data-ui=bingo75] #areaMainPemain>.card:has(#isiKartuUtama){order:-1}html[data-ui=bingo75] #areaMainPemain>.card:has(#angkaPlayer){order:-2}html[data-ui=bingo75] #areaMainPemain>.card:has(#isiDaftarPemainPlayer){order:3}
 /* Use normal-flow grid for room cards at desktop widths only; do not override inline hidden state. */
 @media(min-width:680px){
- .arena-game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}html[data-layout=grid] .arena-game-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .arena-game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
  html[data-ui=admin] #admin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}html[data-ui=admin] #admin>.arena-admin-nav,html[data-ui=admin] #admin>#statusAdmin,html[data-ui=admin] #admin>.card:has(#daftarAdmin){grid-column:1/-1}
  html[data-ui=multi] #areaMain{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}html[data-ui=multi] #areaMain>.card:has(#wadahKartu){grid-row:span 2}html[data-ui=multi] #bannerPemenang{grid-column:1/-1}
  html[data-ui=papan] #vRoom:not([style*='display: none']):not([style*='display:none']){display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}html[data-ui=papan] #vRoom>.card:has(#kodeRoom),html[data-ui=papan] #vRoom>#pesanRoom{grid-column:1/-1}html[data-ui=papan] #vRoom>#areaMain{grid-row:2/span 3;grid-column:1}
 }
 @media(max-width:360px){.arena-quick{grid-template-columns:repeat(2,minmax(0,1fr))}.arena-feature-grid{grid-template-columns:1fr}}
 /* Catalog is the first destination of the Game tab. Notices stay ahead of it. */
-html[data-ui=landing][data-layout=tab] #areaLoggedIn[data-arena-tab=games] #xmsInfoBeranda{order:-2}
-html[data-ui=landing][data-layout=tab] #areaLoggedIn[data-arena-tab=games] .arena-catalog{order:-1}
+html[data-ui=landing] #areaLoggedIn[data-arena-tab=games] #xmsInfoBeranda{order:-2}
+html[data-ui=landing] #areaLoggedIn[data-arena-tab=games] .arena-catalog{order:-1}
 html[data-ui=landing] .arena-search{background:var(--input-bg)!important;color:var(--ui-text)!important;border:1px solid var(--ui-line)!important}
 html[data-ui=papan] #vRoom[style*='display: block']{display:flex!important;flex-direction:column;gap:10px}
 html[data-ui=papan] #vRoom>.card:has(#kodeRoom){order:-4}html[data-ui=papan] #vRoom>#areaMain{order:-3}html[data-ui=papan] #vRoom>.card:has(#daftarPemain){order:-2}html[data-ui=papan] #vRoom>.card:has(#btnCaraRoom){order:4}
 @media(min-width:680px){html[data-ui=papan] #vRoom[style*='display: block']{display:grid!important}}
+/* V132: status tunggal di tengah atas shell, berlaku untuk semua halaman. */
+html[data-ui=index] body #pilStatusSatu{position:fixed!important;top:calc(8px + env(safe-area-inset-top))!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;margin:0!important;min-width:32px;text-align:center;}
+
+/* V133: room codes now have up to eight characters. */
+#kodeRoom{overflow-wrap:anywhere;letter-spacing:clamp(1px,0.7vw,4px)!important;font-size:clamp(25px,7vw,40px)!important;}
+#labelKodeRoom{overflow-wrap:anywhere;}

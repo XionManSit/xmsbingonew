@@ -1,4 +1,4 @@
-/* XMS Bingo V130 Modern Edition — layer visual; no game logic. */
+/* XMS Bingo V132 Modern Edition — layer visual; no game logic. */
 html[data-ui]{--ui-primary:#4338ca;--ui-primary-text:#fff;--ui-surface:var(--card-bg,#172235);--ui-line:var(--card-border,#2b3b55);--ui-text:var(--text-main,#f8fafc);--ui-muted:var(--text-muted,#94a3b8);--ui-radius:18px;--ui-bg:var(--bg-page,#0b1120);font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 html[data-ui][data-tema=neon]{--bg-page:#101027;--card-bg:#20203c;--card-border:#393858;--text-main:#f5f3ff;--text-muted:#c0bad8;--accent:#c4b5fd;--on-accent:#24144c;--tile-bg:#292846;--tile-border:#484568;--tile-text:#f5f3ff;--btn-sec-bg:#302e50;--btn-sec-text:#ddd6fe;--input-bg:#17172e;--input-border:#575478;--input-ro-bg:#292846;--modal-bg:#20203c;--placeholder-color:#a29bb9;--ui-primary:#6d28d9}
 html[data-ui][data-tema=ceria]{--ui-primary:#a91e66;--ui-primary-text:#fff}
@@ -28,7 +28,7 @@ html[data-ui=index] #splash b{letter-spacing:.04em}
 html[data-ui=index] #splash button,html[data-ui] :is(#btnMenuShell,#btnKembaliShell,#btnMenuFloat){background:var(--ui-primary)!important;color:var(--ui-primary-text)!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:14px!important;min-height:44px;padding:10px 15px!important;font-size:14px!important;font-weight:750!important}
 html[data-ui=index] #menuMelayangSatu{left:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important}
 html[data-ui=index] #btnKembaliShell{right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important}
-html[data-ui=index][data-layout=tab][data-view=landing] #menuMelayangSatu{bottom:calc(74px + env(safe-area-inset-bottom))!important}
+html[data-ui=index][data-view=landing] #menuMelayangSatu{bottom:calc(74px + env(safe-area-inset-bottom))!important}
 html[data-ui] :is(#popupMenuShell,#popupMenuFloat){background:var(--ui-surface)!important;color:var(--ui-text)!important;border:1px solid var(--ui-line)!important;border-radius:18px!important;max-height:65vh;overflow:auto;max-width:calc(100vw - 24px);width:260px;min-width:0!important}
 /* Landing hero and game library. */
 html[data-ui=landing] .wrap{padding-top:32px;gap:14px!important}
@@ -60,10 +60,7 @@ html[data-ui=landing] .xmsJudulPapan{border:1px solid var(--ui-line);background:
 html[data-ui=landing] .xmsJudulPapan .small{display:block;margin-top:4px;color:var(--ui-muted)}
 html[data-ui=landing] :is(#areaTombolLoginDaftar button[onclick*="bukaPopupMasuk"],#areaLoggedIn button[onclick*="openBingo75Home"],#areaLoggedIn button[onclick*="openMultiPlayer"],#areaLoggedIn button[onclick*="openPapan"]){background:var(--ui-primary)!important;color:var(--ui-primary-text)!important;border:0!important}
 html[data-ui=landing] #areaLoggedIn .xmsKartuPapan button{font-size:13px!important;min-height:40px;padding:9px 12px!important}
-html[data-ui=landing][data-layout=grid] #areaLoggedIn>.card:has(#lblUserAktif){grid-column:1/-1}
-html[data-ui=landing][data-layout=grid] #areaLoggedIn{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-html[data-ui=landing][data-layout=grid] #areaLoggedIn>.card{padding:12px!important}
-html[data-ui=landing][data-layout=tab] #barisBantuan{border-top:1px solid var(--ui-line)!important}
+html[data-ui=landing] #barisBantuan{border-top:1px solid var(--ui-line)!important}
 /* Form surfaces retain their existing show/hide and validation. */
 html[data-ui=landing] :is(#modalMasuk,#modalDaftar) .card{border-radius:22px!important}
 html[data-ui=landing] .xaPanel{background:var(--ui-primary)!important;color:var(--ui-primary-text)!important;border-radius:0!important;padding:20px!important}
