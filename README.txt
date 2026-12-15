@@ -1,3 +1,11 @@
+XMS BINGO V141 — PROFESSIONAL RELEASE & QUALITY ASSURANCE EDITION
+Kandidat uji. Panduan aktif: PANDUAN-V141.txt. Hasil: HASIL-UJI-V141.txt.
+Catatan: riwayat versi berikut dipertahankan, jangan pakai instruksi versi lama untuk instalasi V141.
+
+XMS BINGO V140 — ULTIMATE PREMIUM & PLAY STORE READY EDITION (KANDIDAT UJI)
+Mulai dari PANDUAN-V140.txt; hasil tes HASIL-UJI-V140.txt. Firebase Spark didukung, backend functions opsional. Lihat batasan pengujian.
+
+--- RIWAYAT V139 DAN SEBELUMNYA ---
 XMS BINGO V135 — STABILITY SECURITY & PERFORMANCE EDITION
 Kandidat uji; baca PANDUAN-V135.txt terlebih dahulu.
 Seluruh 21 game dan fitur V134 dipertahankan; backend opsional belum di-deploy.
@@ -195,3 +203,9 @@ RIWAYAT VERSI:
 
 === V137 Android Professional Edition ===
 Basis V136; lihat PANDUAN-V137-ANDROID.txt untuk perubahan, cara pasang, serta batas pengujian. Firebase Rules V135 tidak berubah. Web version V137, package APK aktual io.github.xionmansit.twa; tidak ada binary APK/AAB baru.
+
+V138 — Premium Gaming & Competition Edition (kandidat uji)
+Lihat PANDUAN-V138.txt dan HASIL-UJI-V138.txt. Rules V138 diperlukan untuk fitur /xms138. Spark: kompetisi santai, klub, chat, toko, statistik, replay lokal terbatas, permintaan penghapusan akun. Backend opsional: ranked Tic Tac Toe, auto-seed turnamen dan push undangan. Tidak ada APK baru. Semua game dan konfigurasi TWA lama dipertahankan.
+
+V139 Ultimate Stability & Security Edition (kandidat uji)
+Lihat PANDUAN-V139.txt dan HASIL-UJI-V139.txt. Rules V139 tidak kompatibel penuh dengan klien V138; migrasikan bersama setelah pengujian. Backend functions tetap opsional. Jangan gunakan sebagai kompetisi berhadiah uang atau menganggap anti-cheat sepenuhnya aman.

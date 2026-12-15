@@ -15,15 +15,33 @@
       "users": {
         ".read": "auth != null",
         "$u": {
-          ".read": true,
-          ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || (auth != null && auth.token.email != null && $u != 'admin' && newData.exists() && newData.child('email').val() == auth.token.email && newData.child('authUid').val() == auth.uid && newData.child('username').val() == $u && (newData.child('emailVerified').val() != true || auth.token.email_verified == true) && (data.exists() ? ((data.child('authUid').val() == auth.uid || (!data.child('authUid').exists() && (data.child('email').val() == auth.token.email || (!data.child('email').exists() && data.child('role').val() == 'player')))) && newData.child('role').val() == data.child('role').val() && newData.child('nonaktif').val() == data.child('nonaktif').val()) : (newData.child('role').val() == 'player' && !newData.child('nonaktif').exists() && !root.child('config/hosts/' + $u).exists() && root.child('config/pengaturan/daftarTutup').val() != true)))"
+          ".read": "auth != null",
+          ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || (auth != null && auth.token.email != null && $u != 'admin' && newData.exists() && newData.child('email').val() == auth.token.email && newData.child('authUid').val() == auth.uid && newData.child('username').val() == $u && (newData.child('emailVerified').val() != true || auth.token.email_verified == true) && (data.exists() ? ((data.child('authUid').val() == auth.uid || (!data.child('authUid').exists() && (data.child('email').exists() && data.child('email').val() == auth.token.email && auth.token.email_verified == true))) && newData.child('role').val() == data.child('role').val() && newData.child('nonaktif').val() == data.child('nonaktif').val()) : (newData.child('role').val() == 'player' && !newData.child('nonaktif').exists() && !root.child('config/hosts/' + $u).exists() && root.child('config/pengaturan/daftarTutup').val() != true)))",
+          "email": {
+            ".read": true
+          },
+          "role": {
+            ".read": true
+          },
+          "username": {
+            ".read": true
+          }
         }
       },
       "hosts": {
         ".read": "auth != null",
         "$u": {
-          ".read": true,
-          ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || (auth != null && data.exists() && newData.exists() && (data.child('authUid').val() == auth.uid || (!data.child('authUid').exists() && auth.token.email != null && data.child('email').val() == auth.token.email)) && newData.child('role').val() == data.child('role').val() && newData.child('nonaktif').val() == data.child('nonaktif').val() && newData.child('authUid').val() == data.child('authUid').val() && newData.child('email').val() == data.child('email').val() && newData.child('username').val() == data.child('username').val())"
+          ".read": "auth != null",
+          ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || (auth != null && data.exists() && newData.exists() && (data.child('authUid').val() == auth.uid || (!data.child('authUid').exists() && auth.token.email != null && data.child('email').val() == auth.token.email)) && newData.child('role').val() == data.child('role').val() && newData.child('nonaktif').val() == data.child('nonaktif').val() && newData.child('authUid').val() == data.child('authUid').val() && newData.child('email').val() == data.child('email').val() && newData.child('username').val() == data.child('username').val())",
+          "email": {
+            ".read": true
+          },
+          "role": {
+            ".read": true
+          },
+          "username": {
+            ".read": true
+          }
         }
       },
       "emailIndex": {
@@ -105,21 +123,21 @@
           ".write": "(auth != null && root.child('rooms/' + $id).child('hostUid').exists())",
           ".validate": "newData.child('teks').isString() && newData.child('teks').val().length <= 500 && newData.child('waktu').isNumber()"
         },
-        ".validate": "(true) && ((data.exists() && $id.matches(/^[0-9]{1,6}$/)) || ($id.matches(/^BG[0-9]{1,6}$/)))"
+        ".validate": "((true) && ((data.exists() && $id.matches(/^[0-9]{1,6}$/)) || ($id.matches(/^BG[0-9]{1,6}$/)))) && ((auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || root.child('config/pengaturan/pemeliharaan/aktif').val() != true || (data.exists() && newData.child('createdAt').val() == data.child('createdAt').val()))"
       }
     },
     "rooms-multi": {
       ".read": "auth != null",
       "$id": {
         ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || (auth != null && ((!data.exists() && newData.exists() && newData.child('hostUid').val() == auth.uid && newData.child('penarik').isString() && ((auth != null && ((root.child('config/users/' + newData.child('penarik').val() + '/authUid').val() == auth.uid || (!root.child('config/users/' + newData.child('penarik').val() + '/authUid').exists() && auth.token.email != null && root.child('config/users/' + newData.child('penarik').val() + '/email').val() == auth.token.email)) || (root.child('config/hosts/' + newData.child('penarik').val() + '/authUid').val() == auth.uid || (!root.child('config/hosts/' + newData.child('penarik').val() + '/authUid').exists() && auth.token.email != null && root.child('config/hosts/' + newData.child('penarik').val() + '/email').val() == auth.token.email)))))) || (data.exists() && newData.exists() && ((data.child('hostUid').val() == auth.uid || (root.child('xms134/identity/' + auth.uid).isString() && data.child('pemain').child(root.child('xms134/identity/' + auth.uid).val()).exists())) || (root.child('xms134/identity/' + auth.uid).isString() && !data.child('pemain').child(root.child('xms134/identity/' + auth.uid).val()).exists() && newData.child('pemain').child(root.child('xms134/identity/' + auth.uid).val()).exists() && (data.child('status').val() == 'tunggu' || data.child('status').val() == 'main') && newData.child('status').val() == data.child('status').val() && newData.child('pemenang').val() == data.child('pemenang').val() && newData.child('putaran').val() == data.child('putaran').val() && newData.child('giliran').val() == data.child('giliran').val() && newData.child('createdAt').val() == data.child('createdAt').val() && newData.child('dibuat').val() == data.child('dibuat').val() && newData.child('game').val() == data.child('game').val() && newData.child('host').val() == data.child('host').val() && newData.child('penarik').val() == data.child('penarik').val() && newData.child('angkaTerakhir').val() == data.child('angkaTerakhir').val() && newData.child('giliranMulai').val() == data.child('giliranMulai').val())) && newData.child('penarik').val() == data.child('penarik').val() && (data.child('hostUid').exists() ? newData.child('hostUid').val() == data.child('hostUid').val() : (!newData.child('hostUid').exists() || (newData.child('hostUid').val() == auth.uid && (auth != null && ((root.child('config/users/' + data.child('penarik').val() + '/authUid').val() == auth.uid || (!root.child('config/users/' + data.child('penarik').val() + '/authUid').exists() && auth.token.email != null && root.child('config/users/' + data.child('penarik').val() + '/email').val() == auth.token.email)) || (root.child('config/hosts/' + data.child('penarik').val() + '/authUid').val() == auth.uid || (!root.child('config/hosts/' + data.child('penarik').val() + '/authUid').exists() && auth.token.email != null && root.child('config/hosts/' + data.child('penarik').val() + '/email').val() == auth.token.email)))))))) || (data.exists() && !newData.exists() && (data.child('hostUid').val() == auth.uid || (auth != null && ((root.child('config/users/' + data.child('penarik').val() + '/authUid').val() == auth.uid || (!root.child('config/users/' + data.child('penarik').val() + '/authUid').exists() && auth.token.email != null && root.child('config/users/' + data.child('penarik').val() + '/email').val() == auth.token.email)) || (root.child('config/hosts/' + data.child('penarik').val() + '/authUid').val() == auth.uid || (!root.child('config/hosts/' + data.child('penarik').val() + '/authUid').exists() && auth.token.email != null && root.child('config/hosts/' + data.child('penarik').val() + '/email').val() == auth.token.email)))) || !data.child('pemain').exists()))))",
-        ".validate": "((true) && ((data.exists() && $id.matches(/^[0-9]{1,6}$/)) || ($id.matches(/^MP[0-9]{1,6}$/)))) && ((auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || ((!data.exists() || newData.child('createdAt').val() == data.child('createdAt').val()) && (!data.exists() || newData.child('v135').val() == data.child('v135').val()) && (!newData.child('pemenang').exists() || newData.child('pemenang').val() == data.child('pemenang').val() || newData.child('pemenang').val() == 'seri' || (newData.child('pemenang').isString() && newData.child('pemain').child(newData.child('pemenang').val()).exists()))))"
+        ".validate": "(((true) && ((data.exists() && $id.matches(/^[0-9]{1,6}$/)) || ($id.matches(/^MP[0-9]{1,6}$/)))) && ((auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || ((!data.exists() || newData.child('createdAt').val() == data.child('createdAt').val()) && (!data.exists() || newData.child('v135').val() == data.child('v135').val()) && (!newData.child('pemenang').exists() || newData.child('pemenang').val() == data.child('pemenang').val() || newData.child('pemenang').val() == 'seri' || (newData.child('pemenang').isString() && newData.child('pemain').child(newData.child('pemenang').val()).exists()))))) && ((auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || root.child('config/pengaturan/pemeliharaan/aktif').val() != true || (data.exists() && newData.child('createdAt').val() == data.child('createdAt').val()))"
       }
     },
     "rooms-papan": {
       ".read": "auth != null",
       "$id": {
         ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || (auth != null && ((!data.exists() && newData.exists() && newData.child('hostUid').val() == auth.uid && newData.child('host').isString() && ((auth != null && ((root.child('config/users/' + newData.child('host').val() + '/authUid').val() == auth.uid || (!root.child('config/users/' + newData.child('host').val() + '/authUid').exists() && auth.token.email != null && root.child('config/users/' + newData.child('host').val() + '/email').val() == auth.token.email)) || (root.child('config/hosts/' + newData.child('host').val() + '/authUid').val() == auth.uid || (!root.child('config/hosts/' + newData.child('host').val() + '/authUid').exists() && auth.token.email != null && root.child('config/hosts/' + newData.child('host').val() + '/email').val() == auth.token.email)))))) || (data.exists() && newData.exists() && ((data.child('hostUid').val() == auth.uid || (root.child('xms134/identity/' + auth.uid).isString() && data.child('pemain').child(root.child('xms134/identity/' + auth.uid).val()).exists())) || (root.child('xms134/identity/' + auth.uid).isString() && !data.child('pemain').child(root.child('xms134/identity/' + auth.uid).val()).exists() && newData.child('pemain').child(root.child('xms134/identity/' + auth.uid).val()).exists() && data.child('status').val() == 'tunggu' && newData.child('status').val() == data.child('status').val() && newData.child('pemenang').val() == data.child('pemenang').val() && newData.child('putaran').val() == data.child('putaran').val() && newData.child('giliran').val() == data.child('giliran').val() && newData.child('createdAt').val() == data.child('createdAt').val() && newData.child('dibuat').val() == data.child('dibuat').val() && newData.child('game').val() == data.child('game').val() && newData.child('host').val() == data.child('host').val() && newData.child('penarik').val() == data.child('penarik').val() && newData.child('angkaTerakhir').val() == data.child('angkaTerakhir').val() && newData.child('giliranMulai').val() == data.child('giliranMulai').val())) && newData.child('host').val() == data.child('host').val() && (data.child('hostUid').exists() ? newData.child('hostUid').val() == data.child('hostUid').val() : (!newData.child('hostUid').exists() || (newData.child('hostUid').val() == auth.uid && (auth != null && ((root.child('config/users/' + data.child('host').val() + '/authUid').val() == auth.uid || (!root.child('config/users/' + data.child('host').val() + '/authUid').exists() && auth.token.email != null && root.child('config/users/' + data.child('host').val() + '/email').val() == auth.token.email)) || (root.child('config/hosts/' + data.child('host').val() + '/authUid').val() == auth.uid || (!root.child('config/hosts/' + data.child('host').val() + '/authUid').exists() && auth.token.email != null && root.child('config/hosts/' + data.child('host').val() + '/email').val() == auth.token.email)))))))) || (data.exists() && !newData.exists() && (data.child('hostUid').val() == auth.uid || (auth != null && ((root.child('config/users/' + data.child('host').val() + '/authUid').val() == auth.uid || (!root.child('config/users/' + data.child('host').val() + '/authUid').exists() && auth.token.email != null && root.child('config/users/' + data.child('host').val() + '/email').val() == auth.token.email)) || (root.child('config/hosts/' + data.child('host').val() + '/authUid').val() == auth.uid || (!root.child('config/hosts/' + data.child('host').val() + '/authUid').exists() && auth.token.email != null && root.child('config/hosts/' + data.child('host').val() + '/email').val() == auth.token.email)))) || !data.child('pemain').exists()))))",
-        ".validate": "((newData.hasChildren(['game','host','status'])) && ((data.exists() && $id.matches(/^[0-9]{1,6}$/) && newData.child('game').val() == data.child('game').val()) || ((newData.child('game').val() == 'ttt' && $id.matches(/^TT[0-9]{3,6}$/)) || (newData.child('game').val() == 'ular' && $id.matches(/^UT[0-9]{3,6}$/)) || (newData.child('game').val() == 'c4' && $id.matches(/^CF[0-9]{3,6}$/)) || (newData.child('game').val() == 'suit' && $id.matches(/^SU[0-9]{3,6}$/)) || (newData.child('game').val() == 'memory' && $id.matches(/^MM[0-9]{3,6}$/)) || (newData.child('game').val() == 'tebak' && $id.matches(/^TA[0-9]{3,6}$/)) || (newData.child('game').val() == 'kuis' && $id.matches(/^KC[0-9]{3,6}$/)) || (newData.child('game').val() == 'kata' && $id.matches(/^TK[0-9]{3,6}$/)) || (newData.child('game').val() == 'gomo' && $id.matches(/^GM[0-9]{3,6}$/)) || (newData.child('game').val() == 'kilat' && $id.matches(/^BK[0-9]{3,6}$/)) || (newData.child('game').val() == 'emo' && $id.matches(/^TE[0-9]{3,6}$/)) || (newData.child('game').val() == 'ludo' && $id.matches(/^LD[0-9]{3,6}$/)) || (newData.child('game').val() == 'gaple' && $id.matches(/^DG[0-9]{3,6}$/)) || (newData.child('game').val() == 'warna' && $id.matches(/^KW[0-9]{3,6}$/)) || (newData.child('game').val() == 'kapal' && $id.matches(/^PK[0-9]{3,6}$/)) || (newData.child('game').val() == 'kotak' && $id.matches(/^SK[0-9]{3,6}$/)) || (newData.child('game').val() == 'reversi' && $id.matches(/^RV[0-9]{3,6}$/)) || (newData.child('game').val() == 'catur' && $id.matches(/^CT[0-9]{3,6}$/)) || (newData.child('game').val() == 'gambar' && $id.matches(/^TG[0-9]{3,6}$/))))) && ((auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || ((!data.exists() || newData.child('dibuat').val() == data.child('dibuat').val()) && (!data.exists() || newData.child('v135').val() == data.child('v135').val()) && (!newData.child('pemenang').exists() || newData.child('pemenang').val() == data.child('pemenang').val() || newData.child('pemenang').val() == 'seri' || (newData.child('pemenang').isString() && newData.child('pemain').child(newData.child('pemenang').val()).exists())) && (!data.exists() || newData.child('game').val() == data.child('game').val()) && (!data.exists() || newData.child('timerSeconds').val() == data.child('timerSeconds').val()) && (!newData.child('timerSeconds').exists() || newData.child('timerSeconds').val() == 90) && (!(data.child('baru/step').exists() && data.child('status').val() == 'main' && data.child('game').val() != 'gambar') || newData.child('baru/step').val() == data.child('baru/step').val() || (root.child('xms134/identity/' + auth.uid).isString() && root.child('xms134/identity/' + auth.uid).val() == data.child('giliran').val() && newData.child('baru/step').isNumber() && newData.child('baru/step').val() == data.child('baru/step').val() + 1))))"
+        ".validate": "(((newData.hasChildren(['game','host','status'])) && ((data.exists() && $id.matches(/^[0-9]{1,6}$/) && newData.child('game').val() == data.child('game').val()) || ((newData.child('game').val() == 'ttt' && $id.matches(/^TT[0-9]{3,6}$/)) || (newData.child('game').val() == 'ular' && $id.matches(/^UT[0-9]{3,6}$/)) || (newData.child('game').val() == 'c4' && $id.matches(/^CF[0-9]{3,6}$/)) || (newData.child('game').val() == 'suit' && $id.matches(/^SU[0-9]{3,6}$/)) || (newData.child('game').val() == 'memory' && $id.matches(/^MM[0-9]{3,6}$/)) || (newData.child('game').val() == 'tebak' && $id.matches(/^TA[0-9]{3,6}$/)) || (newData.child('game').val() == 'kuis' && $id.matches(/^KC[0-9]{3,6}$/)) || (newData.child('game').val() == 'kata' && $id.matches(/^TK[0-9]{3,6}$/)) || (newData.child('game').val() == 'gomo' && $id.matches(/^GM[0-9]{3,6}$/)) || (newData.child('game').val() == 'kilat' && $id.matches(/^BK[0-9]{3,6}$/)) || (newData.child('game').val() == 'emo' && $id.matches(/^TE[0-9]{3,6}$/)) || (newData.child('game').val() == 'ludo' && $id.matches(/^LD[0-9]{3,6}$/)) || (newData.child('game').val() == 'gaple' && $id.matches(/^DG[0-9]{3,6}$/)) || (newData.child('game').val() == 'warna' && $id.matches(/^KW[0-9]{3,6}$/)) || (newData.child('game').val() == 'kapal' && $id.matches(/^PK[0-9]{3,6}$/)) || (newData.child('game').val() == 'kotak' && $id.matches(/^SK[0-9]{3,6}$/)) || (newData.child('game').val() == 'reversi' && $id.matches(/^RV[0-9]{3,6}$/)) || (newData.child('game').val() == 'catur' && $id.matches(/^CT[0-9]{3,6}$/)) || (newData.child('game').val() == 'gambar' && $id.matches(/^TG[0-9]{3,6}$/))))) && ((auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || ((!data.exists() || newData.child('dibuat').val() == data.child('dibuat').val()) && (!data.exists() || newData.child('v135').val() == data.child('v135').val()) && (!newData.child('pemenang').exists() || newData.child('pemenang').val() == data.child('pemenang').val() || newData.child('pemenang').val() == 'seri' || (newData.child('pemenang').isString() && newData.child('pemain').child(newData.child('pemenang').val()).exists())) && (!data.exists() || newData.child('game').val() == data.child('game').val()) && (!data.exists() || newData.child('timerSeconds').val() == data.child('timerSeconds').val()) && (!newData.child('timerSeconds').exists() || newData.child('timerSeconds').val() == 90) && (!(data.child('baru/step').exists() && data.child('status').val() == 'main' && data.child('game').val() != 'gambar') || newData.child('baru/step').val() == data.child('baru/step').val() || (root.child('xms134/identity/' + auth.uid).isString() && root.child('xms134/identity/' + auth.uid).val() == data.child('giliran').val() && newData.child('baru/step').isNumber() && newData.child('baru/step').val() == data.child('baru/step').val() + 1))))) && ((auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || root.child('config/pengaturan/pemeliharaan/aktif').val() != true || (data.exists() && newData.child('dibuat').val() == data.child('dibuat').val()))"
       }
     },
     "statistik": {
@@ -127,13 +145,42 @@
       ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())",
       "$u": {
         ".write": "((auth != null && ((root.child('config/users/' + $u + '/authUid').val() == auth.uid || (!root.child('config/users/' + $u + '/authUid').exists() && auth.token.email != null && root.child('config/users/' + $u + '/email').val() == auth.token.email)) || (root.child('config/hosts/' + $u + '/authUid').val() == auth.uid || (!root.child('config/hosts/' + $u + '/authUid').exists() && auth.token.email != null && root.child('config/hosts/' + $u + '/email').val() == auth.token.email)))) && newData.exists())",
-        ".validate": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || (newData.child('main').isNumber() && newData.child('menang').isNumber() && newData.child('main').val() >= 0 && newData.child('menang').val() >= 0 && newData.child('menang').val() <= newData.child('main').val() && ((!data.child('main').exists() && newData.child('main').val() <= 1) || (newData.child('main').val() >= data.child('main').val() && newData.child('main').val() <= data.child('main').val() + 1)) && ((!data.child('menang').exists() && newData.child('menang').val() <= 1) || (newData.child('menang').val() >= data.child('menang').val() && newData.child('menang').val() <= data.child('menang').val() + 1)))",
+        ".validate": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || (((newData.child('last139').hasChildren(['id','type','code','game','session','round','winner'])) && (newData.child('last139/code').isString()) && (newData.child('last139/code').val().matches(/^([A-Z]{2})?[0-9]{1,6}$/)) && (newData.child('last139/session').isNumber()) && (newData.child('last139/session').val() > 0) && (newData.child('last139/round').isNumber()) && (newData.child('last139/round').val() >= 0) && (newData.child('last139/round').val() % 1 == 0) && (((newData.child('last139/type').val() == 'rooms' && newData.child('last139/game').val() == 'bingo75') || (newData.child('last139/type').val() == 'rooms-multi' && newData.child('last139/game').val() == 'multi') || (newData.child('last139/type').val() == 'rooms-papan' && (newData.child('last139/game').val() == 'ttt' || newData.child('last139/game').val() == 'ular' || newData.child('last139/game').val() == 'c4' || newData.child('last139/game').val() == 'suit' || newData.child('last139/game').val() == 'memory' || newData.child('last139/game').val() == 'tebak' || newData.child('last139/game').val() == 'kuis' || newData.child('last139/game').val() == 'kata' || newData.child('last139/game').val() == 'gomo' || newData.child('last139/game').val() == 'kilat' || newData.child('last139/game').val() == 'emo' || newData.child('last139/game').val() == 'ludo' || newData.child('last139/game').val() == 'gaple' || newData.child('last139/game').val() == 'warna' || newData.child('last139/game').val() == 'kapal' || newData.child('last139/game').val() == 'kotak' || newData.child('last139/game').val() == 'reversi' || newData.child('last139/game').val() == 'catur' || newData.child('last139/game').val() == 'gambar') && root.child(newData.child('last139/type').val() + '/' + newData.child('last139/code').val()).child('game').val() == newData.child('last139/game').val() && root.child(newData.child('last139/type').val() + '/' + newData.child('last139/code').val()).child('status').val() == 'selesai'))) && (root.child(newData.child('last139/type').val() + '/' + newData.child('last139/code').val()).child('pemain').child($u).exists()) && (newData.child('last139/winner').isString()) && (root.child(newData.child('last139/type').val() + '/' + newData.child('last139/code').val()).child('pemenang').val() == newData.child('last139/winner').val()) && ((root.child(newData.child('last139/type').val() + '/' + newData.child('last139/code').val()).child('createdAt').exists() ? root.child(newData.child('last139/type').val() + '/' + newData.child('last139/code').val()).child('createdAt').val() : root.child(newData.child('last139/type').val() + '/' + newData.child('last139/code').val()).child('dibuat').val()) == newData.child('last139/session').val()) && ((root.child(newData.child('last139/type').val() + '/' + newData.child('last139/code').val()).child('putaran').exists() ? root.child(newData.child('last139/type').val() + '/' + newData.child('last139/code').val()).child('putaran').val() : 0) == newData.child('last139/round').val()) && (newData.child('last139/id').val() == (newData.child('last139/type').val() + '|' + newData.child('last139/code').val() + '|' + newData.child('last139/session').val() + '|' + newData.child('last139/round').val())) && (!data.child('hasilTercatat').child(newData.child('last139/id').val()).exists()) && (newData.child('hasilTercatat').child(newData.child('last139/id').val()).isNumber()) && ((!data.child('last139/id').exists() || data.child('last139/id').val() != newData.child('last139/id').val())) && (newData.child('main').isNumber()) && (newData.child('main').val() == (data.child('main').exists() ? data.child('main').val() : 0) + 1) && (newData.child('menang').isNumber()) && (newData.child('menang').val() == (data.child('menang').exists() ? data.child('menang').val() : 0) + (newData.child('last139/winner').val() == $u ? 1 : 0)) && (newData.child('classified138').isNumber()) && (newData.child('classified138').val() == (data.child('classified138').exists() ? data.child('classified138').val() : 0) + 1) && (newData.child('seri138').isNumber()) && (newData.child('seri138').val() == (data.child('seri138').exists() ? data.child('seri138').val() : 0) + (newData.child('last139/winner').val() == 'seri' ? 1 : 0)) && (newData.child('kalah139').isNumber()) && (newData.child('kalah139').val() == (data.child('kalah139').exists() ? data.child('kalah139').val() : 0) + (newData.child('last139/winner').val() != $u && newData.child('last139/winner').val() != 'seri' ? 1 : 0)) && (newData.child('game/' + newData.child('last139/game').val()).child('m').val() == (data.child('game/' + newData.child('last139/game').val()).child('m').exists() ? data.child('game/' + newData.child('last139/game').val()).child('m').val() : 0) + 1) && (newData.child('game/' + newData.child('last139/game').val()).child('w').val() == (data.child('game/' + newData.child('last139/game').val()).child('w').exists() ? data.child('game/' + newData.child('last139/game').val()).child('w').val() : 0) + (newData.child('last139/winner').val() == $u ? 1 : 0)) && (newData.child('menang').val() <= newData.child('main').val())) && (!data.child('last139/id').exists() || (data.child('hasilTercatat').child(data.child('last139/id').val()).exists() && newData.child('hasilTercatat').child(data.child('last139/id').val()).val() == data.child('hasilTercatat').child(data.child('last139/id').val()).val())))",
         "game": {
           "$game": {
-            ".validate": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || (newData.hasChildren(['m','w']) && newData.child('m').isNumber() && newData.child('w').isNumber() && newData.child('m').val() >= 0 && newData.child('w').val() >= 0 && newData.child('w').val() <= newData.child('m').val() && ((!data.exists() && newData.child('m').val() <= 1) || (data.exists() && newData.child('m').val() >= data.child('m').val() && newData.child('m').val() <= data.child('m').val() + 1)) && ((!data.exists() && newData.child('w').val() <= 1) || (data.exists() && newData.child('w').val() >= data.child('w').val() && newData.child('w').val() <= data.child('w').val() + 1)))"
+            ".validate": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || (((auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || (newData.hasChildren(['m','w']) && newData.child('m').isNumber() && newData.child('m').val() % 1 == 0 && newData.child('w').isNumber() && newData.child('w').val() % 1 == 0 && newData.child('m').val() >= 0 && newData.child('w').val() >= 0 && newData.child('w').val() <= newData.child('m').val() && ((!data.exists() && newData.child('m').val() <= 1) || (data.exists() && newData.child('m').val() >= data.child('m').val() && newData.child('m').val() <= data.child('m').val() + 1)) && ((!data.exists() && newData.child('w').val() <= 1) || (data.exists() && newData.child('w').val() >= data.child('w').val() && newData.child('w').val() <= data.child('w').val() + 1)))) && ($game == newData.parent().parent().child('last139/game').val() || (data.exists() && newData.child('m').val() == data.child('m').val() && newData.child('w').val() == data.child('w').val())))"
+          }
+        },
+        "hasilTercatat": {
+          "$receipt": {
+            ".validate": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) || (newData.isNumber() && (data.exists() ? newData.val() == data.val() : $receipt == newData.parent().parent().child('last139/id').val()))"
           }
         }
-      }
+      },
+      ".indexOn": [
+        "menang",
+        "game/bingo75/w",
+        "game/multi/w",
+        "game/ttt/w",
+        "game/ular/w",
+        "game/c4/w",
+        "game/suit/w",
+        "game/memory/w",
+        "game/tebak/w",
+        "game/kuis/w",
+        "game/kata/w",
+        "game/gomo/w",
+        "game/kilat/w",
+        "game/emo/w",
+        "game/ludo/w",
+        "game/gaple/w",
+        "game/warna/w",
+        "game/kapal/w",
+        "game/kotak/w",
+        "game/reversi/w",
+        "game/catur/w",
+        "game/gambar/w"
+      ]
     },
     "log": {
       ".read": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())",
@@ -424,7 +471,10 @@
             "$other": {
               ".validate": false
             }
-          }
+          },
+          ".indexOn": [
+            "time"
+          ]
         }
       }
     },
@@ -565,6 +615,242 @@
           },
           "status": {
             ".validate": "true"
+          }
+        }
+      }
+    },
+    "xms138": {
+      "chat": {
+        ".read": "((auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())) || (auth != null && query.orderByChild == \"time\" && query.limitToLast != null && query.limitToLast <= 40)",
+        ".indexOn": [
+          "time"
+        ],
+        "$uid": {
+          ".read": "auth != null && auth.uid == $uid",
+          ".write": "((auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())) || (auth != null && auth.uid == $uid && (!newData.exists() || !data.exists() || data.child(\"time\").val() <= now - 5000))",
+          ".validate": "newData.child('name').isString() && newData.child('name').val() == root.child('xms134/identity/' + auth.uid).val() && newData.child('time').isNumber() && newData.child('time').val() >= now - 30000 && newData.child('time').val() <= now + 30000 && newData.child(\"text\").isString() && newData.child(\"text\").val().length > 0 && newData.child(\"text\").val().length <= 240 && !newData.child(\"text\").val().matches(/.*([hH][tT][tT][pP][sS]?:\\/\\/|[wW][wW][wW]\\.).*/)",
+          "name": {
+            ".validate": true
+          },
+          "text": {
+            ".validate": true
+          },
+          "time": {
+            ".validate": true
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "clubs": {
+        ".read": "auth != null && query.orderByChild == \"created\" && query.limitToLast != null && query.limitToLast <= 40",
+        ".indexOn": [
+          "created"
+        ],
+        "$uid": {
+          ".read": "auth != null",
+          ".write": "((auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())) || (auth != null && auth.uid == $uid && newData.exists())",
+          ".validate": "newData.child(\"owner\").val() == root.child('xms134/identity/' + auth.uid).val() && newData.child(\"title\").isString() && newData.child(\"title\").val().length > 0 && newData.child(\"title\").val().length <= 40 && newData.child(\"created\").isNumber() && ((!data.exists() && newData.child(\"created\").val() >= now - 30000 && newData.child(\"created\").val() <= now + 30000) || (data.exists() && newData.child(\"created\").val() == data.child(\"created\").val()))",
+          "title": {
+            ".validate": true
+          },
+          "owner": {
+            ".validate": true
+          },
+          "created": {
+            ".validate": true
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "members": {
+        ".read": "auth != null && query.orderByChild == \"club\" && query.equalTo != null && query.limitToFirst != null && query.limitToFirst <= 50",
+        ".indexOn": [
+          "club"
+        ],
+        "$uid": {
+          ".read": "auth != null && auth.uid == $uid",
+          ".write": "auth != null && auth.uid == $uid",
+          ".validate": "newData.child('name').isString() && newData.child('name').val() == root.child('xms134/identity/' + auth.uid).val() && newData.child('time').isNumber() && newData.child('time').val() >= now - 30000 && newData.child('time').val() <= now + 30000 && newData.child(\"club\").isString() && root.child(\"xms138/clubs/\" + newData.child(\"club\").val()).exists() && newData.child(\"clubTitle\").val() == root.child(\"xms138/clubs/\" + newData.child(\"club\").val() + \"/title\").val()",
+          "club": {
+            ".validate": true
+          },
+          "clubTitle": {
+            ".validate": true
+          },
+          "name": {
+            ".validate": true
+          },
+          "time": {
+            ".validate": true
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "league": {
+        "$period": {
+          ".read": "auth != null && query.orderByChild == \"points\" && query.limitToLast != null && query.limitToLast <= 30",
+          ".indexOn": [
+            "points"
+          ],
+          "$uid": {
+            ".read": "auth != null && auth.uid == $uid",
+            ".write": "auth != null && auth.uid == $uid",
+            ".validate": "($period.matches(/^w[0-9]{4,6}$/) || $period.matches(/^m[0-9]{6}$/)) && newData.child('name').isString() && newData.child('name').val() == root.child('xms134/identity/' + auth.uid).val() && newData.child('time').isNumber() && newData.child('time').val() >= now - 30000 && newData.child('time').val() <= now + 30000 && newData.child(\"played\").isNumber() && newData.child(\"played\").val() >= 0 && newData.child(\"played\").val() <= 50 && newData.child(\"wins\").isNumber() && newData.child(\"wins\").val() >= 0 && newData.child(\"wins\").val() <= newData.child(\"played\").val() && newData.child(\"points\").isNumber() && newData.child(\"points\").val() >= newData.child(\"wins\").val() * 30 && newData.child(\"points\").val() <= newData.child(\"wins\").val() * 30 + (newData.child(\"played\").val() - newData.child(\"wins\").val()) * 10 && newData.child(\"played\").val() % 1 == 0 && newData.child(\"wins\").val() % 1 == 0 && newData.child(\"points\").val() % 1 == 0",
+            "name": {
+              ".validate": true
+            },
+            "points": {
+              ".validate": true
+            },
+            "played": {
+              ".validate": true
+            },
+            "wins": {
+              ".validate": true
+            },
+            "time": {
+              ".validate": true
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      },
+      "wallet": {
+        "$uid": {
+          ".read": "auth != null && auth.uid == $uid",
+          ".write": "auth != null && auth.uid == $uid && newData.exists()",
+          ".validate": "root.child('xms134/identity/' + auth.uid).isString() && ((newData.child(\"crown\").val() == true ? 100 : 0) + (newData.child(\"dragon\").val() == true ? 200 : 0) + (newData.child(\"diamond\").val() == true ? 300 : 0) + (newData.child(\"rocket\").val() == true ? 150 : 0)) <= ((root.child('statistik/' + root.child('xms134/identity/' + auth.uid).val()).child(\"main\").exists() ? root.child('statistik/' + root.child('xms134/identity/' + auth.uid).val()).child(\"main\").val() : 0) * 5 + (root.child('statistik/' + root.child('xms134/identity/' + auth.uid).val()).child(\"menang\").exists() ? root.child('statistik/' + root.child('xms134/identity/' + auth.uid).val()).child(\"menang\").val() : 0) * 10 + (root.child('xms134/daily/' + auth.uid + '/count').exists() ? root.child('xms134/daily/' + auth.uid + '/count').val() : 0) * 25) && (!data.child(\"crown\").exists() || newData.child(\"crown\").val() == true) && (!data.child(\"dragon\").exists() || newData.child(\"dragon\").val() == true) && (!data.child(\"diamond\").exists() || newData.child(\"diamond\").val() == true) && (!data.child(\"rocket\").exists() || newData.child(\"rocket\").val() == true)",
+          "crown": {
+            ".validate": "newData.val() == true"
+          },
+          "dragon": {
+            ".validate": "newData.val() == true"
+          },
+          "diamond": {
+            ".validate": "newData.val() == true"
+          },
+          "rocket": {
+            ".validate": "newData.val() == true"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "deletion": {
+        ".read": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())",
+        "$uid": {
+          ".read": "auth != null && auth.uid == $uid",
+          ".write": "((auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())) || (auth != null && auth.uid == $uid && (!data.exists() || data.child(\"status\").val() == \"pending\"))",
+          ".validate": "((auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) && data.exists() && newData.child('name').val() == data.child('name').val() && newData.child('time').val() == data.child('time').val() && ((data.child('status').val() == 'pending' && newData.child('status').val() == 'processing') || (data.child('status').val() == 'processing' && newData.child('status').val() == 'done'))) || (newData.child('name').isString() && newData.child('name').val() == root.child('xms134/identity/' + auth.uid).val() && newData.child('time').isNumber() && newData.child('time').val() >= now - 30000 && newData.child('time').val() <= now + 30000 && newData.child(\"status\").val() == \"pending\")",
+          "name": {
+            ".validate": true
+          },
+          "time": {
+            ".validate": true
+          },
+          "status": {
+            ".validate": true
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        ".indexOn": [
+          "time"
+        ]
+      },
+      "serverConfig": {
+        ".read": true,
+        ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())",
+        "project": {
+          ".validate": "newData.isString() && newData.val().matches(/^[a-z][a-z0-9-]{4,29}$/)"
+        },
+        "push": {
+          ".validate": "newData.isBoolean()"
+        },
+        "ranked": {
+          ".validate": "newData.isBoolean()"
+        },
+        "vapidPublic": {
+          ".validate": "newData.isString() && newData.val().length <= 100"
+        },
+        "$other": {
+          ".validate": false
+        }
+      },
+      "ranked": {
+        "$id": {
+          ".read": "auth != null && (data.child(\"a\").val() == auth.uid || data.child(\"b\").val() == auth.uid)",
+          ".write": false
+        }
+      },
+      "pushPrivate": {
+        ".read": false,
+        ".write": false
+      },
+      "pushRate": {
+        ".read": false,
+        ".write": false
+      }
+    },
+    "xms140": {
+      "profile": {
+        "$uid": {
+          ".read": "(auth != null && auth.uid == $uid) || (auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())",
+          ".write": "(auth != null && auth.uid == $uid) || ((auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) && !newData.exists())",
+          ".validate": "root.child('xms134/identity/' + auth.uid).isString() && newData.hasChildren(['frame','title']) && (newData.child('frame').val() == 'classic' || (newData.child('frame').val() == 'gold' && root.child('statistik/' + root.child('xms134/identity/' + auth.uid).val()).child('menang').val() >= 10) || (newData.child('frame').val() == 'diamond' && root.child('xms138/wallet/' + auth.uid).child('diamond').val() == true) || (newData.child('frame').val() == 'royal' && root.child('xms138/wallet/' + auth.uid).child('crown').val() == true)) && (newData.child('title').val() == 'player' || (newData.child('title').val() == 'champion' && root.child('statistik/' + root.child('xms134/identity/' + auth.uid).val()).child('menang').val() >= 10) || (newData.child('title').val() == 'veteran' && root.child('statistik/' + root.child('xms134/identity/' + auth.uid).val()).child('main').val() >= 50) || (newData.child('title').val() == 'master' && root.child('statistik/' + root.child('xms134/identity/' + auth.uid).val()).child('menang').val() >= 100))",
+          "frame": {
+            ".validate": "newData.isString()"
+          },
+          "title": {
+            ".validate": "newData.isString()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "support": {
+        ".read": "(auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) && query.orderByChild == \"time\" && query.limitToLast != null && query.limitToLast <= 30",
+        ".indexOn": [
+          "time"
+        ],
+        "$uid": {
+          ".read": "(auth != null && auth.uid == $uid) || (auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())",
+          ".write": "((auth != null && auth.uid == $uid) && newData.exists() && (!data.exists() || data.child('status').val() == 'closed')) || (auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val())",
+          ".validate": "(newData.hasChildren(['name','category','text','time','status']) && newData.child('name').isString() && newData.child('name').val().length <= 40 && newData.child('category').isString() && newData.child('category').val().matches(/^(bug|account|room|other)$/) && newData.child('text').isString() && newData.child('text').val().length >= 10 && newData.child('text').val().length <= 500 && newData.child('time').isNumber()) && (((auth != null && auth.uid == $uid) && (!data.exists() || data.child('status').val() == 'closed') && newData.child('name').val() == root.child('xms134/identity/' + auth.uid).val() && root.child('xms134/identity/' + auth.uid).isString() && newData.child('time').val() >= now - 30000 && newData.child('time').val() <= now + 30000 && newData.child('status').val() == 'open' && !newData.child('reply').exists() && !newData.child('closedAt').exists()) || ((auth != null && auth.token.email_verified == true && auth.token.email == root.child('config/admin/email').val()) && data.child('status').val() == 'open' && newData.child('status').val() == 'closed' && newData.child('name').val() == data.child('name').val() && newData.child('category').val() == data.child('category').val() && newData.child('text').val() == data.child('text').val() && newData.child('time').val() == data.child('time').val() && newData.child('reply').isString() && newData.child('reply').val().length > 0 && newData.child('reply').val().length <= 500 && newData.child('closedAt').isNumber() && newData.child('closedAt').val() >= now - 30000 && newData.child('closedAt').val() <= now + 30000))",
+          "name": {
+            ".validate": true
+          },
+          "category": {
+            ".validate": true
+          },
+          "text": {
+            ".validate": true
+          },
+          "time": {
+            ".validate": true
+          },
+          "status": {
+            ".validate": true
+          },
+          "reply": {
+            ".validate": true
+          },
+          "closedAt": {
+            ".validate": true
+          },
+          "$other": {
+            ".validate": false
           }
         }
       }

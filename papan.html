@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id" data-ui="papan"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Game Papan - XMS Bingo</title>
-<meta name="xms-versi" content="136">
+<meta name="xms-versi" content="140">
 <style>
 :root{--bg-page:radial-gradient(circle at 15% 0%,#1a0533 0%,#070124 45%,#02010a 100%);--text-main:#ffffff;--text-muted:#b8c6ff;--title-grad:linear-gradient(90deg,#00f0ff 0%,#ff2ea6 50%,#a3ff12 100%);--title-shadow:0 0 16px rgba(0,240,255,.75),0 0 34px rgba(255,46,166,.45);--card-bg:rgba(18,5,48,.88);--card-border:rgba(0,240,255,.45);--card-shadow:0 0 22px rgba(0,240,255,.22),0 0 48px rgba(255,46,166,.14),0 4px 14px rgba(0,0,0,.5);--tile-bg:#1c0640;--tile-border:rgba(0,240,255,.55);--tile-text:#ffffff;--linkbox-bg:#150838;--particle-opacity:.6;--accent:#00f0ff;--btn-sec-bg:#230a55;--btn-sec-text:#00f0ff;--btn-dis-bg:#2a2a3d;--btn-dis-text:#8a8aa5;--input-bg:#0e0233;--input-border:rgba(0,240,255,.5);--input-ro-bg:#180538;--modal-bg:#150838;--placeholder-color:#8b8bb5;--danger-text:#ff5470;--warn-text:#ffd166;--ok-text:#3dff88;--box-danger-bg:rgba(255,20,90,.14);--box-danger-border:rgba(255,20,90,.6);--box-warn-bg:rgba(255,209,102,.12);--box-warn-border:rgba(255,209,102,.55)}
 *{box-sizing:border-box}
@@ -56,13 +56,15 @@ input{width:100%;padding:13px;border-radius:12px;border:2px solid var(--input-bo
 .kt span.g{background:#16a34a}.kt span.y{background:#ca8a04}.kt.kecil span{width:18px;height:18px;font-size:0;border-radius:4px}
 .top{display:flex;gap:8px}.top .btn{margin-top:0}
 </style>
-<link rel="stylesheet" href="xms.css?v=137">
-<script src="xms-hemat.js?v=137"></script>
-<link rel="stylesheet" href="xms-modern.css?v=137">
-<link rel="stylesheet" href="xms-redesign.css?v=137">
-<link rel="stylesheet" href="xms-game132.css?v=137">
-<script src="xms-room133.js?v=137"></script>
-<link rel="stylesheet" href="xms-135.css?v=137"><link rel="stylesheet" href="xms-android137.css?v=137">
+<link rel="stylesheet" href="xms.css?v=141">
+<script src="xms-hemat.js?v=141"></script>
+<link rel="stylesheet" href="xms-modern.css?v=141">
+<link rel="stylesheet" href="xms-redesign.css?v=141">
+<link rel="stylesheet" href="xms-game132.css?v=141">
+<script src="xms-room133.js?v=141"></script>
+<link rel="stylesheet" href="xms-135.css?v=141"><link rel="stylesheet" href="xms-android137.css?v=141">
+<link rel="stylesheet" href="xms-140.css?v=141">
+<link rel="stylesheet" href="xms-141.css?v=141">
 </head><body><div class="wrap">
 <h1>🎲 Game Papan</h1>
 <p class="small" style="text-align:center;margin:0">Main bareng teman lewat Kode Room</p>
@@ -128,7 +130,7 @@ input{width:100%;padding:13px;border-radius:12px;border:2px solid var(--input-bo
 </div>
 </div>
 
-<script src="xms-game132.js?v=137"></script>
+<script src="xms-game132.js?v=141"></script>
 <script>
 var DB='https://gen-lang-client-0952182913-default-rtdb.asia-southeast1.firebasedatabase.app';
 var GAMES=[
@@ -269,10 +271,11 @@ async function segarkan(){
     var r=await api('GET',pathRoom()); if(kode!==_code135||sibuk)return;_errors135=0;
     if(!r){ var tadi=!!data; bersihkan(true); if(tadi)pesanM('Room sudah ditutup oleh Host.'); return; }
     if(!r.pemain||!r.pemain[saya()]){ bersihkan(true); pesanM('Kamu sudah tidak ada di room ini.'); return; }
-    var changed=!parent.xmsSama(data,r);data=r;if(changed)gambar();else if(r.status==='selesai'&&r.pemenang)parent.xmsCatatHasil(r.game,r.pemenang,kode+':'+(r.putaran||0)+':'+(r.dibuat||0)); if(r.game==='suit')cekSuit(); if((r.game==='kuis'||r.game==='emo'))cekKuis(); if(r.game==='kilat')cekKilat();
+    var changed=!parent.xmsSama(data,r);data=r;if(changed)gambar();else if(r.status==='selesai'&&r.pemenang)parent.xmsCatatHasil(r.game,r.pemenang,kode+':'+(r.putaran||0)+':'+(r.dibuat||0)); if(r.game==='suit')cekSuit(); if((r.game==='kuis'||r.game==='emo'))cekKuis(); if(r.game==='kilat')cekKilat(); if(r.game==='memory')jadwalPasangan140(r);
   }catch(e){_errors135++;}finally{_read135=false;}
 }
 function bersihkan(kembali){
+  clearTimeout(_memTimer140);_memTimer140=null;_memKey140='';
   if(poll){clearTimeout(poll);poll=null;}
   kode=null;data=null;_reakBase=undefined;try{localStorage.removeItem('xms_last_papan');}catch(e){}
   if(kembali){$('vRoom').style.display='none';$('vMenu').style.display='block';}
@@ -290,7 +293,7 @@ function gambar(){
   var h='';
   ur.forEach(function(n,i){
     var tp=(r.game==='ttt')?(i===0?'❌ ':'⭕ '):((r.game==='c4')?(i===0?'🔴 ':'🟡 '):(r.game==='gomo')?(i===0?'⚫ ':'⚪ '):((r.game==='ular'||r.game==='memory'||r.game==='tebak')?WARNA[i]+' ':''));
-    var sk=(r.skor&&r.skor[n]!=null&&r.status!=='tunggu')?' ['+r.skor[n]+']':'';
+    var sk=(r.skor&&r.skor[n]!=null&&r.status!=='tunggu')?' ['+esc(r.skor[n])+']':'';
     var lbl=tp+esc(n)+sk+(n===r.host?' 👑':'')+(n===u?' (kamu)':'');
     h+='<span class="org'+(r.status==='main'&&r.giliran===n?' giliran':'')+'">'+lbl+'</span>';
   });
@@ -376,7 +379,7 @@ function acak(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i
 // ---- Gomoku
 function cariG5(p){var D=[[0,1],[1,0],[1,1],[1,-1]],N=11;for(var r=0;r<N;r++)for(var c=0;c<N;c++){var x=p[r*N+c];if(x==='-')continue;for(var d=0;d<4;d++){var ok=true,idx=[];for(var k=0;k<5;k++){var rr=r+D[d][0]*k,cc=c+D[d][1]*k;if(rr<0||rr>=N||cc<0||cc>=N||p[rr*N+cc]!==x){ok=false;break;}idx.push(rr*N+cc);}if(ok)return idx;}}return null;}
 function gambarGomo(r,selesai){var p=r.papan||new Array(122).join('-'),u=saya(),g=r.garis||[],h='';for(var i=0;i<121;i++){var x=p[i];h+='<button class="'+(g.indexOf(i)>=0?'g':'')+'" '+((!selesai&&r.giliran===u&&x==='-')?'':'disabled')+' onclick="langkahGomo('+i+')">'+(x==='R'?'⚫':(x==='Y'?'⚪':''))+'</button>';}$('papanGomo').innerHTML=h;}
-async function langkahGomo(i){var r=data,u=saya();if(!r||r.status!=='main'||r.giliran!==u||sibuk)return;var p=r.papan||new Array(122).join('-');if(p[i]!=='-')return;var ur=r.urutan,t=(ur[0]===u)?'R':'Y';p=p.substr(0,i)+t+p.substr(i+1);var g=cariG5(p),s={papan:p};if(g){s.status='selesai';s.pemenang=u;s.garis=g;}else if(p.indexOf('-')<0){s.status='selesai';s.pemenang='seri';}else s.giliran=(ur[0]===u)?ur[1]:ur[0];await tulis(s);}
+async function langkahGomo(i){if(!Number.isInteger(i)||i<0||i>=121)return;var r=data,u=saya();if(!r||r.status!=='main'||r.giliran!==u||sibuk)return;var p=r.papan||new Array(122).join('-');if(p[i]!=='-')return;var ur=r.urutan,t=(ur[0]===u)?'R':'Y';p=p.substr(0,i)+t+p.substr(i+1);var g=cariG5(p),s={papan:p};if(g){s.status='selesai';s.pemenang=u;s.garis=g;}else if(p.indexOf('-')<0){s.status='selesai';s.pemenang='seri';}else s.giliran=(ur[0]===u)?ur[1]:ur[0];await tulis(s);}
 // ---- Bingo Kilat
 var POLA_KILAT='garis',_kilatProses=false;
 var POLA_NAMA={garis:'Satu garis (mendatar, tegak, atau miring)',sudut:'Empat sudut',penuh:'Kartu penuh'};
@@ -420,6 +423,7 @@ function gambarTtt(r,selesai){
   $('papanTtt').innerHTML=h;
 }
 async function langkahTtt(i){
+  if(!Number.isInteger(i)||i<0||i>=9)return;
   var r=data,u=saya();
   if(!r||r.status!=='main'||r.giliran!==u||sibuk)return;
   var p=(r.papan||'---------');if(p[i]!=='-')return;
@@ -494,6 +498,7 @@ function gambarC4(r,selesai){
   $('papanC4').innerHTML=h;
 }
 async function langkahC4(c){
+  if(!Number.isInteger(c)||c<0||c>=7)return;
   var r=data,u=saya();if(!r||r.status!=='main'||r.giliran!==u||sibuk)return;
   var p=r.papan||new Array(43).join('-'),baris=-1;
   for(var k=5;k>=0;k--){if(p[k*7+c]==='-'){baris=k;break;}}
@@ -545,21 +550,23 @@ function gambarMem(r,selesai){
   for(var i=0;i<kt.length;i++){
     var cm=cc.indexOf(i)>=0,bk=tb.indexOf(i)>=0;
     var bisa=!selesai&&r.giliran===u&&!r.tunda&&!cm&&!bk;
-    h+='<button class="'+(cm?'cocok':(bk?'buka':''))+'" '+(bisa?'':'disabled')+' onclick="bukaKartu('+i+')">'+((cm||bk)?kt[i]:'❓')+'</button>';
+    h+='<button class="'+(cm?'cocok':(bk?'buka':''))+'" '+(bisa?'':'disabled')+' onclick="bukaKartu('+i+')">'+((cm||bk)?esc(kt[i]):'❓')+'</button>';
   }
   $('papanMem').innerHTML=h;
 }
 async function bukaKartu(i){
-  var r=data,u=saya();if(!r||r.status!=='main'||r.giliran!==u||r.tunda||sibuk)return;
+  var r=data,u=saya();if(!r||r.game!=='memory'||!Number.isInteger(i)||i<0||i>=(r.kartu||[]).length||r.status!=='main'||r.giliran!==u||r.tunda||sibuk)return;
   var tb=(r.terbuka||[]).slice(),cc=r.cocok||[];
   if(cc.indexOf(i)>=0||tb.indexOf(i)>=0||tb.length>=2)return;
   tb.push(i);
   if(tb.length===1){await tulis({terbuka:tb});return;}
   await tulis({terbuka:tb,tunda:true});
-  setTimeout(function(){selesaiPasangan(tb[0],tb[1]);},1800);
+  jadwalPasangan140(data);
 }
+var _memTimer140=null,_memKey140='';
+function jadwalPasangan140(r){let pair=r?.terbuka||[];if(!kode||r?.game!=='memory'||r.status!=='main'||!r.tunda||r.giliran!==saya()||pair.length!==2){clearTimeout(_memTimer140);_memTimer140=null;_memKey140='';return;}let key=[kode,r.dibuat,r.putaran,pair.join(','),r.giliran].join('|');if(_memTimer140&&_memKey140===key)return;clearTimeout(_memTimer140);_memKey140=key;_memTimer140=setTimeout(()=>{_memTimer140=null;let cur=data;if(!cur||[kode,cur.dibuat,cur.putaran,(cur.terbuka||[]).join(','),cur.giliran].join('|')!==key)return;selesaiPasangan(pair[0],pair[1]);},1800);}
 async function selesaiPasangan(a,b){
-  var r=data,u=saya();if(!r||r.status!=='main'||r.giliran!==u||!r.tunda)return;
+  var r=data,u=saya();if(!r||r.game!=='memory'||!r.terbuka||r.terbuka.length!==2||r.terbuka[0]!==a||r.terbuka[1]!==b||r.status!=='main'||r.giliran!==u||!r.tunda)return;
   var kt=r.kartu||[],cc=(r.cocok||[]).slice(),ur=r.urutan,s={terbuka:null,tunda:null};
   if(kt[a]===kt[b]){
     cc.push(a);cc.push(b);s.cocok=cc;s['skor/'+u]=((r.skor&&r.skor[u])||0)+1;s.log=u+' menemukan pasangan '+kt[a];
@@ -612,7 +619,7 @@ function gambarKuis(r,selesai){
   else{$('kuisHasil').textContent=jw[u]?'Jawabanmu terkirim. Menunggu pemain lain...':'';}
 }
 setInterval(function(){try{
-  var r=data;if(!r||(r.game!=='kuis'&&r.game!=='emo')||r.status!=='main'||r.fase!=='tanya'||!_kuisKunci||!_tiba[_kuisKunci])return;
+  var r=data;if(document.hidden||parent.xmsViewAktif!=='papan'||!r||(r.game!=='kuis'&&r.game!=='emo')||r.status!=='main'||r.fase!=='tanya'||!_kuisKunci||!_tiba[_kuisKunci])return;
   var s=Math.max(0,15-Math.floor((Date.now()-_tiba[_kuisKunci])/1000));$('kuisWaktu').textContent='⏱️ '+s+' detik';
 }catch(e){}},500);
 async function jawabKuis(i){
@@ -722,5 +729,5 @@ gambarMenu();
  try{var k=localStorage.getItem('xms_last_papan');if(k&&a&&a.username)pulihkanRoom(k);}catch(e){}})();
 </script><script>window.xmsSambungUlang=function(){ try{ if(kode)segarkan(); }catch(e){} };</script>
 <script>window.xms134Room=function(){return kode&&data?{game:data.game,type:'rooms-papan',code:kode}:null;};window.xms134Create=async function(g){if(kode)throw Error('Keluar dari room aktif sebelum membuat room baru.');await muatGameOff();xmsPapanPilih(g);await buatRoom(g,'');if(!kode)throw Error('Room belum berhasil dibuat. Periksa pesan pada halaman game.');return {game:g,type:'rooms-papan',code:kode};};</script>
-<script>window.xms135State=()=>kode&&data?{type:'rooms-papan',code:kode,session:data.dibuat,status:data.status,turn:data.giliran,round:data.putaran||0}:null;</script><script src="xms-frame137.js?v=137"></script>
+<script>window.xms135State=()=>kode&&data?{type:'rooms-papan',code:kode,session:data.dibuat,status:data.status,turn:data.giliran,round:data.putaran||0}:null;</script><script src="xms-frame137.js?v=141"></script>
 </body></html>

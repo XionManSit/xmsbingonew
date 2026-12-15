@@ -1,7 +1,7 @@
 {
   "name": "XMS Bingo",
   "short_name": "XMS Bingo",
-  "description": "21 permainan online, room teman, turnamen, dan latihan bot lokal.",
+  "description": "21 permainan online, latihan bot, liga santai, klub, dan komunitas.",
   "lang": "id",
   "start_url": "index.html",
   "scope": ".",

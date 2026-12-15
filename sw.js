@@ -1,10 +1,10 @@
-const CACHE_NAMA='xms-bingo-v137';
-const FILE_INTI=['index.html','landing.html','bingo75.html','multi.html','papan.html','admin.html','xms.css','xms-modern.css','xms-redesign.css','xms-redesign.js','xms-game132.js','xms-room133.js','xms-134.js','xms-134.css','xms-135.js','xms-135.css','xms-bot135.js','xms-game132.css','xms-hemat.js','logo.png','favicon.ico','manifest.json','404.html','tentang.html','icon-192.png','icon-512.png','xms-android136.js','xms-android136.css','ss-1.png','ss-2.png','offline.html','xms-android137.js','xms-android137.css','xms-offline137.js','xms-frame137.js'];
+const CACHE_NAMA='xms-bingo-v141';
+const FILE_INTI=['index.html','landing.html','bingo75.html','multi.html','papan.html','admin.html','xms.css','xms-modern.css','xms-redesign.css','xms-redesign.js','xms-game132.js','xms-room133.js','xms-134.js','xms-134.css','xms-135.js','xms-135.css','xms-bot135.js','xms-game132.css','xms-hemat.js','logo.png','favicon.ico','manifest.json','404.html','tentang.html','icon-192.png','icon-512.png','xms-android136.js','xms-android136.css','ss-1.png','ss-2.png','offline.html','xms-android137.js','xms-android137.css','xms-offline137.js','xms-frame137.js','xms-138-core.js','xms-138.js','xms-138-server.js','xms-138.css','xms-139-core.js','xms-139.js','xms-139.css','xms-140-core.js','xms-140.js','xms-140.css','xms-141-core.js','xms-141.js','xms-141.css'];
 const scope=new URL(self.registration.scope);
 const allowed=new Set(FILE_INTI.map(f=>new URL(f,scope).pathname));
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE_NAMA).then(c=>c.addAll(FILE_INTI.map(f=>new Request(new URL(f,scope),{cache:'reload'}))))));
+self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE_NAMA);await c.addAll(FILE_INTI.map(f=>new Request(new URL(f,scope),{cache:'reload'})));const shell=await c.match(new URL('index.html',scope).href);if(!shell||!(await shell.text()).includes("VERSI_SHELL = 'V141'")){await caches.delete(CACHE_NAMA);throw Error('Deployment belum konsisten');}})()));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>/^xms-bingo-v\d+$/.test(k)&&k!==CACHE_NAMA).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('message',e=>{if(e.data==='SKIP_WAITING')self.skipWaiting();});
+self.addEventListener('message',e=>{if(e.data==='SKIP_WAITING')self.skipWaiting();if(e.data==='CHECK_UPDATE_SAFE'&&e.ports[0])e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{let top=cs.filter(c=>c.url.startsWith(scope.href)&&c.frameType!=='nested');e.ports[0].postMessage({safe:top.length===1&&top[0].id===e.source?.id});}));});
 self.addEventListener('fetch',e=>{
  const req=e.request,url=new URL(req.url);
  if(req.method!=='GET'||url.origin!==scope.origin||!url.pathname.startsWith(scope.pathname))return;
@@ -17,8 +17,10 @@ self.addEventListener('fetch',e=>{
   const isCode=/\.(html|js|css|json)$/.test(url.pathname);
   const hit=await cache.match(key);if(hit)return hit;
   try{const res=await fetch(req,{cache:isCode?'no-store':'default'});if(res.ok&&res.type==='basic')await cache.put(key,res.clone());return res;}
-  catch(err){const hit=await cache.match(key);if(hit)return hit;return new Response('Tidak ada koneksi dan file belum tersimpan.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});}
+  catch(err){const hit=await cache.match(key);if(hit)return hit;if(req.mode==='navigate'&&url.pathname.endsWith('/index.html')){let fallback=await cache.match(new URL('offline.html',scope).href);if(fallback)return fallback;}return new Response('Tidak ada koneksi dan file belum tersimpan.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});}
  })());
 });
 
 self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil((async()=>{const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});const c=windows.find(w=>w.url.startsWith(scope.href)&&!w.url.includes('offline.html'));if(c){await c.focus();return;}await self.clients.openWindow(new URL('index.html',scope).href);})());});
+
+self.addEventListener('push',e=>{let d;try{d=e.data?.json();}catch(x){return;}if(d?.kind==='invite')e.waitUntil(self.registration.showNotification('XMS Bingo',{body:'Ada undangan bermain baru.',icon:'icon-192.png',tag:'xms-invite',data:{kind:'invite'}}));});
