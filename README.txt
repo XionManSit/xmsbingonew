@@ -1,3 +1,7 @@
+XMS BINGO V135 — STABILITY SECURITY & PERFORMANCE EDITION
+Kandidat uji; baca PANDUAN-V135.txt terlebih dahulu.
+Seluruh 21 game dan fitur V134 dipertahankan; backend opsional belum di-deploy.
+
 XMS BINGO V134 — SMART MULTIPLAYER & ARENA
 Baca PANDUAN-V134.txt untuk pemasangan, fitur, pengujian dan batas keamanan.
 

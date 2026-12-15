@@ -56,13 +56,13 @@ input{width:100%;padding:13px;border-radius:12px;border:2px solid var(--input-bo
 .kt span.g{background:#16a34a}.kt span.y{background:#ca8a04}.kt.kecil span{width:18px;height:18px;font-size:0;border-radius:4px}
 .top{display:flex;gap:8px}.top .btn{margin-top:0}
 </style>
-<link rel="stylesheet" href="xms.css?v=134">
-<script src="xms-hemat.js?v=134"></script>
-<link rel="stylesheet" href="xms-modern.css?v=134">
-<link rel="stylesheet" href="xms-redesign.css?v=134">
-<link rel="stylesheet" href="xms-game132.css?v=134">
-<script src="xms-room133.js?v=134"></script>
-</head><body><div class="wrap">
+<link rel="stylesheet" href="xms.css?v=135">
+<script src="xms-hemat.js?v=135"></script>
+<link rel="stylesheet" href="xms-modern.css?v=135">
+<link rel="stylesheet" href="xms-redesign.css?v=135">
+<link rel="stylesheet" href="xms-game132.css?v=135">
+<script src="xms-room133.js?v=135"></script>
+<link rel="stylesheet" href="xms-135.css?v=135"></head><body><div class="wrap">
 <h1>🎲 Game Papan</h1>
 <p class="small" style="text-align:center;margin:0">Main bareng teman lewat Kode Room</p>
 
@@ -127,7 +127,7 @@ input{width:100%;padding:13px;border-radius:12px;border:2px solid var(--input-bo
 </div>
 </div>
 
-<script src="xms-game132.js?v=134"></script>
+<script src="xms-game132.js?v=135"></script>
 <script>
 var DB='https://gen-lang-client-0952182913-default-rtdb.asia-southeast1.firebasedatabase.app';
 var GAMES=[
@@ -155,7 +155,7 @@ var EMO_SUIT={b:'✊',k:'✋',g:'✌️'};
 var TANGGA={4:14,9:31,20:38,28:84,40:59,51:67,63:81,71:91};
 var ULAR={17:7,54:34,62:19,64:60,87:24,93:73,95:75,99:78};
 var WARNA=['🔴','🔵','🟢','🟡'];
-var kode=null,data=null,poll=null,sibuk=false;
+var kode=null,data=null,poll=null,sibuk=false,_read135=false,_errors135=0;
 function $(i){return document.getElementById(i);}
 function auth(){try{if(parent&&typeof parent.getAuthUser==='function')return parent.getAuthUser();}catch(e){}try{return JSON.parse(localStorage.getItem('xms_auth')||'null');}catch(e){return null;}}
 function saya(){var a=auth();return a&&a.username?a.username:null;}
@@ -257,19 +257,19 @@ function jadwal(ms){
   if(poll)clearTimeout(poll);
   poll=setTimeout(async function(){
     if(!kode)return;
-    try{ if(!document.hidden) await segarkan(); }catch(e){}
+    try{ if(!document.hidden&&navigator.onLine) await segarkan(); }catch(e){}
     var st=data&&data.status,ms2=(st==='main')?1500:(st==='selesai'?4000:3000);
-    if(kode)jadwal(ms2*(hemat()?2:1));
+    var hidden=parent.xmsViewAktif!=='papan'||document.hidden; if(kode)jadwal(Math.min(30000,ms2*(hemat()?2:1)*(hidden?4:1)*Math.pow(2,Math.min(_errors135,3))));
   },ms);
 }
 async function segarkan(){
-  if(!kode||sibuk)return;
+  if(!kode||sibuk||_read135||!navigator.onLine)return;_read135=true;var _code135=kode;
   try{
-    var r=await api('GET',pathRoom());
+    var r=await api('GET',pathRoom()); if(kode!==_code135||sibuk)return;_errors135=0;
     if(!r){ var tadi=!!data; bersihkan(true); if(tadi)pesanM('Room sudah ditutup oleh Host.'); return; }
     if(!r.pemain||!r.pemain[saya()]){ bersihkan(true); pesanM('Kamu sudah tidak ada di room ini.'); return; }
-    data=r; gambar(); if(r.game==='suit')cekSuit(); if((r.game==='kuis'||r.game==='emo'))cekKuis(); if(r.game==='kilat')cekKilat();
-  }catch(e){}
+    var changed=!parent.xmsSama(data,r);data=r;if(changed)gambar();else if(r.status==='selesai'&&r.pemenang)parent.xmsCatatHasil(r.game,r.pemenang,kode+':'+(r.putaran||0)+':'+(r.dibuat||0)); if(r.game==='suit')cekSuit(); if((r.game==='kuis'||r.game==='emo'))cekKuis(); if(r.game==='kilat')cekKilat();
+  }catch(e){_errors135++;}finally{_read135=false;}
 }
 function bersihkan(kembali){
   if(poll){clearTimeout(poll);poll=null;}
@@ -721,4 +721,4 @@ gambarMenu();
  try{var k=localStorage.getItem('xms_last_papan');if(k&&a&&a.username)pulihkanRoom(k);}catch(e){}})();
 </script><script>window.xmsSambungUlang=function(){ try{ if(kode)segarkan(); }catch(e){} };</script>
 <script>window.xms134Room=function(){return kode&&data?{game:data.game,type:'rooms-papan',code:kode}:null;};window.xms134Create=async function(g){if(kode)throw Error('Keluar dari room aktif sebelum membuat room baru.');await muatGameOff();xmsPapanPilih(g);await buatRoom(g,'');if(!kode)throw Error('Room belum berhasil dibuat. Periksa pesan pada halaman game.');return {game:g,type:'rooms-papan',code:kode};};</script>
-</body></html>
+<script>window.xms135State=()=>kode&&data?{type:'rooms-papan',code:kode,session:data.dibuat,status:data.status,turn:data.giliran,round:data.putaran||0}:null;</script></body></html>

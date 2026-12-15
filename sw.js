@@ -1,5 +1,5 @@
-const CACHE_NAMA='xms-bingo-v134';
-const FILE_INTI=['index.html','landing.html','bingo75.html','multi.html','papan.html','admin.html','xms.css','xms-modern.css','xms-redesign.css','xms-redesign.js','xms-game132.js','xms-room133.js','xms-134.js','xms-134.css','xms-game132.css','xms-hemat.js','logo.png','favicon.ico','manifest.json','404.html','tentang.html','icon-192.png','icon-512.png'];
+const CACHE_NAMA='xms-bingo-v135';
+const FILE_INTI=['index.html','landing.html','bingo75.html','multi.html','papan.html','admin.html','xms.css','xms-modern.css','xms-redesign.css','xms-redesign.js','xms-game132.js','xms-room133.js','xms-134.js','xms-134.css','xms-135.js','xms-135.css','xms-bot135.js','xms-game132.css','xms-hemat.js','logo.png','favicon.ico','manifest.json','404.html','tentang.html','icon-192.png','icon-512.png'];
 const scope=new URL(self.registration.scope);
 const allowed=new Set(FILE_INTI.map(f=>new URL(f,scope).pathname));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE_NAMA).then(c=>c.addAll(FILE_INTI.map(f=>new Request(new URL(f,scope),{cache:'reload'}))))));
@@ -15,7 +15,7 @@ self.addEventListener('fetch',e=>{
  e.respondWith((async()=>{
   const cache=await caches.open(CACHE_NAMA);
   const isCode=/\.(html|js|css|json)$/.test(url.pathname);
-  if(!isCode){const hit=await cache.match(key);if(hit)return hit;}
+  const hit=await cache.match(key);if(hit)return hit;
   try{const res=await fetch(req,{cache:isCode?'no-store':'default'});if(res.ok&&res.type==='basic')await cache.put(key,res.clone());return res;}
   catch(err){const hit=await cache.match(key);if(hit)return hit;return new Response('Tidak ada koneksi dan file belum tersimpan.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});}
  })());
