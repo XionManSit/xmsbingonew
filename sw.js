@@ -1,72 +1,22 @@
-var CACHE_NAMA = 'xms-bingo-v127';
-var FILE_INTi = [
-'index.html',
-'landing.html',
-'bingo75.html',
-'multi.html',
-'papan.html',
-'admin.html',
-'xms.css',
-
-'logo.png',
-'favicon.ico',
-'manifest.json',
-'404.html',
-'xms-hemat.js',
-'tentang.html'
-];
-self.addEventListener('install', function(e){
-e.waitUntil(
-caches.open(CACHE_NAMA).then(function(cache){
-var janji = FILE_INTi.map(function(f){
-return cache.add(f).catch(function(){ });
-});
-return Promise.all(janji);
-}).then(function(){ return self.skipWaiting(); })
-);
-});
-self.addEventListener('activate', function(e){
-e.waitUntil(
-caches.keys().then(function(kunci){
-return Promise.all(kunci.map(function(k){
-if(k !== CACHE_NAMA) return caches.delete(k);
-}));
-}).then(function(){ return self.clients.claim(); })
-);
-});
-self.addEventListener('message', function(e){
-if(e.data === 'SKIP_WAITING') self.skipWaiting();
-});
-self.addEventListener('fetch', function(e){
-var req = e.request;
-if(req.method !== 'GET') return;
-var url = new URL(req.url);
-if(url.origin !== location.origin) return;
-if(url.search.indexOf('cek=') !== -1){ e.respondWith(fetch(req, {cache: 'reload'})); return; }
-if(req.mode === 'navigate'){
-e.respondWith(
-fetch(req, {cache: 'reload'}).then(function(res){
-var salin = res.clone();
-caches.open(CACHE_NAMA).then(function(cache){ cache.put(req, salin); });
-return res;
-}).catch(function(){
-return caches.match(req, {ignoreSearch:true}).then(function(cached){
-return cached || caches.match('index.html');
-});
-})
-);
-return;
-}
-e.respondWith(
-caches.match(req, {ignoreSearch:true}).then(function(cached){
-if(cached) return cached;
-return fetch(req).then(function(res){
-if(res && res.status === 200){
-var salin = res.clone();
-caches.open(CACHE_NAMA).then(function(cache){ cache.put(req, salin); });
-}
-return res;
-});
-})
-);
+const CACHE_NAMA='xms-bingo-v128';
+const FILE_INTI=['index.html','landing.html','bingo75.html','multi.html','papan.html','admin.html','xms.css','xms-hemat.js','logo.png','favicon.ico','manifest.json','404.html','tentang.html','icon-192.png','icon-512.png'];
+const scope=new URL(self.registration.scope);
+const allowed=new Set(FILE_INTI.map(f=>new URL(f,scope).pathname));
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE_NAMA).then(c=>c.addAll(FILE_INTI.map(f=>new Request(new URL(f,scope),{cache:'reload'}))))));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>/^xms-bingo-v\d+$/.test(k)&&k!==CACHE_NAMA).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('message',e=>{if(e.data==='SKIP_WAITING')self.skipWaiting();});
+self.addEventListener('fetch',e=>{
+ const req=e.request,url=new URL(req.url);
+ if(req.method!=='GET'||url.origin!==scope.origin||!url.pathname.startsWith(scope.pathname))return;
+ if(url.searchParams.has('cek')||url.searchParams.has('cb')||url.searchParams.has('update')||url.pathname.endsWith('/sw.js')){e.respondWith(fetch(req,{cache:'no-store'}));return;}
+ if(url.pathname===scope.pathname)url.pathname+='index.html';
+ if(!allowed.has(url.pathname))return;
+ const key=new URL(url.pathname,scope.origin).href;
+ e.respondWith((async()=>{
+  const cache=await caches.open(CACHE_NAMA);
+  const isCode=/\.(html|js|css|json)$/.test(url.pathname);
+  if(!isCode){const hit=await cache.match(key);if(hit)return hit;}
+  try{const res=await fetch(req,{cache:isCode?'no-store':'default'});if(res.ok&&res.type==='basic')await cache.put(key,res.clone());return res;}
+  catch(err){const hit=await cache.match(key);if(hit)return hit;return new Response('Tidak ada koneksi dan file belum tersimpan.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});}
+ })());
 });

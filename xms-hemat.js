@@ -9,7 +9,7 @@ if(typeof window[n] === 'function') window[n] = function(){};
 });
 })();
 
-/* V127: pilihan tema (disimpan di HP masing-masing) */
+/* V128: pilihan tema (disimpan di HP masing-masing) */
 (function(){
 var T={
 neon:{nama:'🎮 Neon Gaming',bg:'#0a0330'},
@@ -47,7 +47,7 @@ window.addEventListener('storage',function(e){if(e.key==='xms_tema')terap(ambil(
 terap(ambil());
 })();
 
-/* V127: pilihan tata letak Beranda */
+/* V128: pilihan tata letak Beranda */
 (function(){
 var LY={kartu:{nama:'🃏 Kartu Rapi'},grid:{nama:'🔲 Kisi Ikon'},tab:{nama:'📱 Menu Bawah'}};
 var B='html[data-layout="';
@@ -80,7 +80,7 @@ window.addEventListener('storage',function(e){if(e.key==='xms_layout')terap(ambi
 terap(ambil());
 })();
 
-/* V127: tampilan lebih rapi */
+/* V128: tampilan lebih rapi */
 (function(){
 var c=':root{--on-accent:#04121c}'
 +'html{min-height:100%}body{min-height:100vh;background-attachment:fixed!important}'

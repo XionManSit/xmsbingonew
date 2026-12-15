@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Game Papan - XMS Bingo</title>
-<meta name="xms-versi" content="113">
+<meta name="xms-versi" content="128">
 <style>
 :root{--bg-page:radial-gradient(circle at 15% 0%,#1a0533 0%,#070124 45%,#02010a 100%);--text-main:#ffffff;--text-muted:#b8c6ff;--title-grad:linear-gradient(90deg,#00f0ff 0%,#ff2ea6 50%,#a3ff12 100%);--title-shadow:0 0 16px rgba(0,240,255,.75),0 0 34px rgba(255,46,166,.45);--card-bg:rgba(18,5,48,.88);--card-border:rgba(0,240,255,.45);--card-shadow:0 0 22px rgba(0,240,255,.22),0 0 48px rgba(255,46,166,.14),0 4px 14px rgba(0,0,0,.5);--tile-bg:#1c0640;--tile-border:rgba(0,240,255,.55);--tile-text:#ffffff;--linkbox-bg:#150838;--particle-opacity:.6;--accent:#00f0ff;--btn-sec-bg:#230a55;--btn-sec-text:#00f0ff;--btn-dis-bg:#2a2a3d;--btn-dis-text:#8a8aa5;--input-bg:#0e0233;--input-border:rgba(0,240,255,.5);--input-ro-bg:#180538;--modal-bg:#150838;--placeholder-color:#8b8bb5;--danger-text:#ff5470;--warn-text:#ffd166;--ok-text:#3dff88;--box-danger-bg:rgba(255,20,90,.14);--box-danger-border:rgba(255,20,90,.6);--box-warn-bg:rgba(255,209,102,.12);--box-warn-border:rgba(255,209,102,.55)}
 *{box-sizing:border-box}
@@ -57,7 +57,7 @@ input{width:100%;padding:13px;border-radius:12px;border:2px solid var(--input-bo
 .top{display:flex;gap:8px}.top .btn{margin-top:0}
 </style>
 <link rel="stylesheet" href="xms.css">
-<script src="xms-hemat.js?v=127"></script>
+<script src="xms-hemat.js?v=128"></script>
 </head><body><div class="wrap">
 <h1>🎲 Game Papan</h1>
 <p class="small" style="text-align:center;margin:0">Main bareng teman lewat Kode Room</p>
@@ -195,7 +195,7 @@ async function buatRoom(game,kodePilih){
   try{
     var k=null,kp=String(kodePilih||'').replace(/\D/g,'');
     if(kp){
-      if(kp.length<3){pesanM('Kode Room minimal 3 angka.');return;}
+      if(kp.length<3||kp.length>6){pesanM('Kode Room minimal 3 angka.');return;}
       var ada0=await api('GET','/rooms-papan/'+kp+'.json');
       if(ada0){pesanM('Kode Room '+kp+' sudah dipakai. Pakai kode lain.');return;}
       k=kp;
@@ -204,7 +204,7 @@ async function buatRoom(game,kodePilih){
     }
     if(!k){pesanM('Gagal membuat kode room. Coba lagi.');return;}
     var p={};p[u]={t:Date.now()};
-    await api('PUT','/rooms-papan/'+k+'.json',{game:game,host:u,status:'tunggu',dibuat:Date.now(),pemain:p});
+    await parent.xmsBuatRoom('/rooms-papan/'+k+'.json',{game:game,host:u,hostUid:parent.xmsUid(),status:'tunggu',dibuat:Date.now(),pemain:p});
     masukTampilan(k);
   }catch(e){pesanM('Gagal membuat room: '+(e&&e.message||e));}
 }
@@ -221,7 +221,7 @@ async function gabungRoom(kd){
       if(r.status!=='tunggu'){pesanM('Game di room ini sudah berjalan.');return;}
       var n=r.pemain?Object.keys(r.pemain).length:0;
       if(n>=MAKS[r.game]){pesanM('Room sudah penuh.');return;}
-      await api('PUT','/rooms-papan/'+kd+'/pemain/'+encodeURIComponent(u)+'.json',{t:Date.now()});
+      await parent.xmsTransaksi('/rooms-papan/'+kd+'.json',cur=>{if(!cur||cur.status!=='tunggu')throw new Error('Room sudah ditutup atau dimulai.');if(cur.pemain&&cur.pemain[u])return; if(Object.keys(cur.pemain||{}).length>=MAKS[cur.game])throw new Error('Room penuh.');return parent.xmsGabungPatch(cur,{['pemain/'+u]:{t:Date.now()}});},true);
     }
     masukTampilan(kd);
   }catch(e){pesanM('Gagal gabung: '+(e&&e.message||e));}
@@ -320,13 +320,13 @@ function gambar(){
   else if(r.game==='gomo')gambarGomo(r,selesai);
   else if(r.game==='kilat')gambarKilat(r,selesai);
   var akhir='';
-  if(selesai){ try{ parent.xmsCatatHasil(r.game, r.pemenang, kode+':'+(r.putaran||0)); }catch(e){}akhir=host?'<button class="btn" onclick="mulai()">🔁 Main Lagi</button>':'<div class="small" style="text-align:center">Menunggu Host memulai ulang...</div>';}
+  if(selesai){ try{ parent.xmsCatatHasil(r.game, r.pemenang, kode+':'+(r.putaran||0)+':'+(r.dibuat||0)); }catch(e){}akhir=host?'<button class="btn" onclick="mulai()">🔁 Main Lagi</button>':'<div class="small" style="text-align:center">Menunggu Host memulai ulang...</div>';}
   else if(host&&r.giliran&&r.giliran!==u&&r.game!=='suit'){akhir='<button class="btn sec" onclick="lewati()">⏭️ Lewati giliran '+esc(r.giliran)+' (kalau macet)</button>';}
   if(selesai&&r.pemenang&&r.pemenang!=='seri'&&r.pemenang===u)akhir+='<button class="btn" style="background:#ec4899;color:#fff" onclick="bagikanKartu()">🖼️ Bagikan Kartu Kemenangan</button>';
   $('areaAkhir').innerHTML=akhir;
 }
 async function mulai(){
-  var r=data;if(!r||r.host!==saya())return;
+  var r=data;if(!r||r.host!==saya()||sibuk||r.status==='main')return;
   var ur=Object.keys(r.pemain||{}).sort(function(a,b){return (r.pemain[a].t-r.pemain[b].t)||(a<b?-1:1);});
   if(ur.length<2)return;
   if(ur.length>MAKS[r.game])ur=ur.slice(0,MAKS[r.game]);
@@ -347,8 +347,9 @@ async function mulai(){
   await tulis(s);
 }
 async function tulis(s){
+  if(sibuk||!kode||!data)return;var expected=data;
   sibuk=true;
-  try{await api('PATCH',pathRoom(),s);}catch(e){pesan('pesanRoom','Gagal mengirim: '+(e&&e.message||e));}
+  try{await parent.xmsPatchRoom(pathRoom(),expected,s,['reaksi']);}catch(e){pesan('pesanRoom','Gagal mengirim: '+(e&&e.message||e));}
   sibuk=false;await segarkan();
 }
 

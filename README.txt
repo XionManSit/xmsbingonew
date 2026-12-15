@@ -1,39 +1,39 @@
-XMS BINGO - V107
-===============
-Link: https://xionmansit.github.io/xmsbingonew/
+XMS BINGO - V128 (KANDIDAT UJI)
+=============================
+Link asli: https://xionmansit.github.io/xmsbingonew/
 
-DAFTAR FILE (15 file - upload SEMUA, timpa yang lama)
-------------------------------------------------------
-HALAMAN:
-  index.html    = Induk / shell, halaman pertama yang dibuka
-  landing.html  = Beranda
-  bingo75.html  = Game Bingo 75
-  multi.html    = Mode Multi
-  admin.html    = Halaman Admin
-  404.html      = Halaman "alamat salah" (BARU di V88)
+ISI PAKET (22 file): 21 file asli V127 + PANDUAN-KEAMANAN-V128.txt.
+Halaman: index.html, landing.html, bingo75.html, multi.html, papan.html,
+admin.html, tentang.html, 404.html.
+Tampilan: xms.css, xms-hemat.js, sw.js, manifest.json.
+Aset: logo.png, favicon.ico, icon-192.png, icon-512.png, ss-1.png, ss-2.png.
+Konfigurasi: firebase.json, robots.txt.
+Dokumentasi: README.txt, PANDUAN-KEAMANAN-V128.txt.
 
-TAMPILAN & OTAK:
-  xms.css       = Tata letak & tampilan
-  sw.js         = Tukang update & simpan web di HP
+PERUBAHAN V128
+- Perbaikan autentikasi API, verifikasi admin, timeout tanpa retry write anonim.
+- Transaksi ETag untuk mencegah benturan room dan aksi yang membaca/menulis state lama.
+- Statistik transaksi dengan deduplikasi per ronde; data lama dipertahankan.
+- Multi tidak menghapus keanggotaan hanya karena browser reload.
+- Reset ronde lebih atomik, pembatasan penggunaan kode room yang sudah dipakai.
+- Service Worker baru, cek versi melewati cache, tidak reload otomatis saat main.
+- Kurangi polling saat tab tersembunyi, hapus fallback API dan polling konfigurasi ganda.
+- Semua 13 game, layout dan aset asli dipertahankan. Meta dan cache disamakan V128.
 
-IDENTITAS (BARU di V88):
-  logo.png      = Logo XMS Bingo (transparan)
-  favicon.ico   = Ikon kecil di tab browser
-  manifest.json = Biar bisa di-save ke HP kayak aplikasi
+CARA UJI DAN PASANG
+1. Backup repo dan Firebase terlebih dahulu. Buat branch uji; gunakan proyek staging
+   (ganti konfigurasi DB dan Firebase secara konsisten bila perlu).
+2. Timpa file web dengan versi baru pada branch uji. Jangan menjalankan firebase deploy:
+   folder functions/rules aktif tidak ada. Baca PANDUAN-KEAMANAN-V128.txt.
+3. Uji login/daftar, login admin, moderator, pembuatan room, gabung bersamaan, semua game,
+   reload/sambung ulang, reset, statistik, pengaturan, dan update PWA dari V127.
+4. Uji izin conditional PUT dengan aturan RTDB aktif; jangan melonggarkan keamanan.
+5. Jika lulus, rilis file web bersama-sama; pastikan semua pemain keluar room lama
+   sebelum update. Rollback dari ZIP V127 bila ada masalah.
 
-PENGATURAN:
-  firebase.json = Pengaturan Firebase / hosting
-  robots.txt    = Petunjuk buat Google (BARU di V88)
-
-CATATAN INI:
-  README.txt    = File ini, tidak tampil di web
-
-CARA UPLOAD:
-  1. Upload ke-15 file di atas ke GitHub (timpa file lama).
-  2. Jangan hapus file lain yang sudah ada di repo.
-  3. Buka link, cek badge "VERSI V107" di halaman.
-  4. Kalau masih muncul versi lama, tutup tab lalu buka lagi
-     (atau hapus cache browser) - Service Worker akan update sendiri.
+VALIDASI LOKAL: 51 blok/file JS lulus node --check; ID HTML tidak ganda;
+simulasi transaksi lokal lulus (benturan ETag, room duplikat, state lama,
+increment bersamaan, nested patch, kunci berbahaya). Bukan pengujian Firebase langsung.
 
 RIWAYAT VERSI:
   V58 = Tombol Profil tetap (tidak hilang pindah halaman)
@@ -99,3 +99,6 @@ RIWAYAT VERSI:
   V125 = Tiap game papan punya kartu sendiri di Beranda (di luar), game yang dimatikan admin disembunyikan. Aturan database tetap V124.
   V126 = Banner versi baru, lipat Game Papan, tutorial, profil+lencana+misi harian, teman+undangan, Gomoku, Bingo Kilat, Tebak Emoji, reaksi emoji (Papan+Multi), Tentang & Privasi, hemat data, pengingat cadangan. Aturan database V126.
   V127 = Tombol Menu diturunkan ke pojok kiri bawah, sejajar tombol Kembali (naik hanya di Beranda dengan tata letak Menu Bawah).
+
+  V128 = Perbaikan integritas klien, transaksi room, statistik, update PWA,
+         dan panduan keamanan server. Wajib uji staging sebelum produksi.

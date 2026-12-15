@@ -4,3 +4,6 @@
 
 /* V97: angka riwayat & huruf BINGO lebih tegas di atas warna */
 .hist .pill,.bingo-h{text-shadow:0 1px 0 rgba(255,255,255,.45)}
+
+/* V128: hormati preferensi pengurangan gerakan. */
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
