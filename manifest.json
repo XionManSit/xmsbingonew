@@ -38,14 +38,14 @@
       "sizes": "390x844",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Beranda V133"
+      "label": "Beranda"
     },
     {
       "src": "ss-2.png",
       "sizes": "390x844",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Katalog Game V133"
+      "label": "Katalog Game"
     }
   ]
 }

@@ -1,3 +1,7 @@
+XMS BINGO V134 — SMART MULTIPLAYER & ARENA
+Baca PANDUAN-V134.txt untuk pemasangan, fitur, pengujian dan batas keamanan.
+
+--- Dokumentasi versi sebelumnya (dipertahankan) ---
 XMS BINGO V133 — KODE ROOM KHUSUS GAME
 bingo75: BG + angka
 multi: MP + angka

@@ -56,12 +56,12 @@ input{width:100%;padding:13px;border-radius:12px;border:2px solid var(--input-bo
 .kt span.g{background:#16a34a}.kt span.y{background:#ca8a04}.kt.kecil span{width:18px;height:18px;font-size:0;border-radius:4px}
 .top{display:flex;gap:8px}.top .btn{margin-top:0}
 </style>
-<link rel="stylesheet" href="xms.css?v=133">
-<script src="xms-hemat.js?v=133"></script>
-<link rel="stylesheet" href="xms-modern.css?v=133">
-<link rel="stylesheet" href="xms-redesign.css?v=133">
-<link rel="stylesheet" href="xms-game132.css?v=133">
-<script src="xms-room133.js?v=133"></script>
+<link rel="stylesheet" href="xms.css?v=134">
+<script src="xms-hemat.js?v=134"></script>
+<link rel="stylesheet" href="xms-modern.css?v=134">
+<link rel="stylesheet" href="xms-redesign.css?v=134">
+<link rel="stylesheet" href="xms-game132.css?v=134">
+<script src="xms-room133.js?v=134"></script>
 </head><body><div class="wrap">
 <h1>🎲 Game Papan</h1>
 <p class="small" style="text-align:center;margin:0">Main bareng teman lewat Kode Room</p>
@@ -127,7 +127,7 @@ input{width:100%;padding:13px;border-radius:12px;border:2px solid var(--input-bo
 </div>
 </div>
 
-<script src="xms-game132.js?v=133"></script>
+<script src="xms-game132.js?v=134"></script>
 <script>
 var DB='https://gen-lang-client-0952182913-default-rtdb.asia-southeast1.firebasedatabase.app';
 var GAMES=[
@@ -720,4 +720,5 @@ gambarMenu();
 (function(){var a=auth();if(!a||!a.username){try{parent.switchView('landing');}catch(e){}}
  try{var k=localStorage.getItem('xms_last_papan');if(k&&a&&a.username)pulihkanRoom(k);}catch(e){}})();
 </script><script>window.xmsSambungUlang=function(){ try{ if(kode)segarkan(); }catch(e){} };</script>
+<script>window.xms134Room=function(){return kode&&data?{game:data.game,type:'rooms-papan',code:kode}:null;};window.xms134Create=async function(g){if(kode)throw Error('Keluar dari room aktif sebelum membuat room baru.');await muatGameOff();xmsPapanPilih(g);await buatRoom(g,'');if(!kode)throw Error('Room belum berhasil dibuat. Periksa pesan pada halaman game.');return {game:g,type:'rooms-papan',code:kode};};</script>
 </body></html>
