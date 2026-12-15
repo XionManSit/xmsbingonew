@@ -12,7 +12,7 @@
 </head><body>
 <div id="badgeOnlineMengambang" style="position:fixed;top:6px;left:50%;transform:translateX(-50%);background:#fef08a;color:#111;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:800;z-index:999999;max-width:65vw">⏳ Menghubungkan...</div>
 <div class="salju-natal" id="bgParticles" aria-hidden="true"><span style="left:6%;animation-duration:12s;animation-delay:0s">✨</span><span style="left:20%;animation-duration:15s;animation-delay:2s;font-size:12px">✨</span><span style="left:35%;animation-duration:11s;animation-delay:1s">✨</span><span style="left:50%;animation-duration:14s;animation-delay:3s;font-size:18px">✨</span><span style="left:65%;animation-duration:13s;animation-delay:0.5s">✨</span><span style="left:79%;animation-duration:16s;animation-delay:2.5s;font-size:12px">✨</span><span style="left:90%;animation-duration:12s;animation-delay:1.5s">✨</span></div>
-<div class="wrap"><div id="versiBadge" style="position:fixed;top:6px;right:8px;background:#111;color:#fff;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:800;z-index:999999">VERSI V118</div>
+<div class="wrap"><div id="versiBadge" style="position:fixed;top:6px;right:8px;background:#111;color:#fff;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:800;z-index:999999">VERSI V124</div>
 <div id="popupWA" style="position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:1000001;display:none;align-items:center;justify-content:center;padding:20px"><div style="background:#fff;border-radius:16px;padding:20px;max-width:360px;width:100%;text-align:center"><h3 style="margin:0 0 8px">⚠️ Login Gagal</h3><p id="teksPopupWA" style="margin:0 0 14px;color:#333"></p><a href="https://wa.me/qr/VKA34QOB5H62G1" target="_blank" rel="noopener" style="display:block;background:#25D366;color:#06281a;padding:12px;border-radius:12px;font-weight:800;text-decoration:none">📲 Hubungi Admin via WhatsApp</a><button onclick="tutupPopupWA()" style="background:#111;color:#fff;margin-top:10px">Tutup</button></div></div>
 <div id="popupInfo" style="position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:1000001;display:none;align-items:center;justify-content:center;padding:20px"><div style="background:#fff;border-radius:16px;padding:20px;max-width:360px;width:100%;text-align:center"><h3 style="margin:0 0 8px">ℹ️ Info</h3><p id="teksPopupInfo" style="margin:0 0 14px;color:#333;white-space:pre-line"></p><button onclick="tutupPopupInfo()" style="background:#111;color:#fff">Oke</button></div></div>
 <div id="popupTanya" style="position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:1000001;display:none;align-items:center;justify-content:center;padding:20px"><div style="background:#fff;border-radius:16px;padding:20px;max-width:360px;width:100%;text-align:center"><h3 style="margin:0 0 8px">❓ Konfirmasi</h3><p id="teksPopupTanya" style="margin:0 0 14px;color:#111;white-space:pre-line"></p><div style="display:flex;gap:10px"><button onclick="jawabTanya(false)" style="background:#333;color:#fff;flex:1">Batal</button><button onclick="jawabTanya(true)" style="background:#b00;color:#fff;flex:1">Ya</button></div></div></div>
@@ -38,6 +38,7 @@ document.addEventListener("DOMContentLoaded", ()=>{ syncAuthBingo75(); setTimeou
 </div>
 <div id="host" class="hidden" style="padding-top:42px"> 
 <span class="status" id="statusHost">( 🟢 )</span>
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>🎮 Cara Bermain</b><button id="btnCaraHost" onclick="toggleCaraRoom('btnCaraHost','isiCaraHost')" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto">▶️ Lihat</button></div><div id="isiCaraHost" style="display:none;margin-top:8px"><p class="small" style="margin:0">1️⃣ Bagikan <b>Kode Room</b> ke pemain (tombol WhatsApp).<br>2️⃣ <b>Setujui</b> pemain yang masuk (atau Terima Semua).<br>3️⃣ Keluarkan angka dengan <b>SPIN</b> atau nyalakan <b>Auto-SPIN</b>. Angka 1–75 keluar satu per satu dan terlihat semua pemain.<br>4️⃣ Kartu pemain menandai angka yang sudah keluar. Pemain yang dapat <b>1 garis</b> (mendatar / tegak / diagonal) = <b>BINGO, menang!</b> 🏆<br>5️⃣ Setelah ada pemenang, Host bisa <b>Acak Ulang</b> untuk ronde baru.</p></div></div>
 <div class="card hidden" id="pemenangHost"><h2>🏆 BINGO! <span id="namaMenangHost"></span> MENANG!</h2><div id="ringkasanHost" class="small" style="margin:4px 0"></div><div id="kartuMenangHost" style="font-size:15px;font-weight:800;margin-top:4px"></div></div>
 <div class="card sembunyi-fokus"><b>Kode Room:</b><div class="linkbox" id="kodeRoom"></div><button onclick="xmsBagikanWA('room')" style="background:#25D366;color:#06281a;width:100%;margin-top:8px;font-weight:800">📲 Bagikan ke WhatsApp</button>
 <div style="display:flex;justify-content:space-between;align-items:center"><b>👥 Daftar Pemain (<span id="jmlPemain">0</span> / 24)</b><button id="btnDaftarPemain" onclick="toggleDaftarPemain()" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto">▲ Minimize</button></div><div id="isiDaftarPemain" style="margin-top:8px"><p class="small">Cek namanya dulu sebelum Kick, biar tidak salah orang.</p><div id="daftarPemain"></div></div></div>
@@ -54,6 +55,7 @@ document.addEventListener("DOMContentLoaded", ()=>{ syncAuthBingo75(); setTimeou
 <div id="admin" class="hidden"></div>
 <div id="player" class="hidden" style="padding-top:42px">
 <h1 style="margin:0">PEMAIN - <span id="namaPemain"></span></h1><span class="status" id="statusPlayer">( 🟢 )</span>
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>🎮 Cara Bermain</b><button id="btnCaraPlayer" onclick="toggleCaraRoom('btnCaraPlayer','isiCaraPlayer')" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto">▶️ Lihat</button></div><div id="isiCaraPlayer" style="display:none;margin-top:8px"><p class="small" style="margin:0">1️⃣ Tunggu <b>Host menyetujui</b> kamu.<br>2️⃣ Kartumu 5x5 berisi angka 1–75 (kolom B-I-N-G-O, <b>FREE</b> di tengah).<br>3️⃣ Host mengeluarkan angka. Angka yang keluar <b>tertanda otomatis</b> di kartumu.<br>4️⃣ Dapat <b>1 garis</b> (mendatar / tegak / diagonal) = <b>BINGO, menang!</b> 🏆<br>5️⃣ Kartu menyala saat tinggal 1 angka lagi menuju BINGO.</p></div></div>
 <div class="card hidden" id="pemenangPlayer"><h2>🏆 BINGO! <span id="namaMenangPlayer"></span> MENANG!</h2><div id="kartuMenangPlayer" style="font-size:15px;font-weight:800;margin-top:4px"></div></div>
 <div class="card" id="menunggu"><h2>⏳ Menunggu Persetujuan Host...</h2><p class="small">Permintaan gabungmu sudah dikirim. Tunggu Host klik Setuju. Jangan tutup halaman ini.</p><p class="small" id="infoMenunggu">Mengecek persetujuan...</p><button onclick="batalGabung()" style="background:#b00;color:#fff;margin-top:10px">❌ Batal Gabung</button></div>
 <div id="areaMainPemain" class="hidden">
@@ -1219,6 +1221,7 @@ let ph=document.getElementById('pemenangHost'); if(ph) ph.classList.add('hidden'
 let pp=document.getElementById('pemenangPlayer'); if(pp) pp.classList.add('hidden');
 bicara('Permainan diacak ulang. Siap ronde baru!');
 }
+function toggleCaraRoom(b,i){ var w=document.getElementById(i),t=document.getElementById(b); if(!w) return; var buka=w.style.display==='none'; w.style.display=buka?'block':'none'; if(t) t.textContent=buka?'▼ Tutup':'▶️ Lihat'; }
 function toggleCaraMain(){
 let isi=document.getElementById('isiCaraMain'); let b=document.getElementById('btnCaraMain'); if(!isi) return;
 let buka = isi.style.display==='none' || !isi.style.display;
@@ -1772,7 +1775,7 @@ var dasar = parent.location.origin + parent.location.pathname;
 var teks = 'Ayo main XMS Bingo! Kode Room: ' + kode + '\n' + dasar + '?' + (jenis === 'multi' ? 'multi' : 'room') + '=' + kode;
 window.open('https://wa.me/?text=' + encodeURIComponent(teks), '_blank');
 }</script>
-<script src="xms-hemat.js?v=118"></script>
+<script src="xms-hemat.js?v=124"></script>
 <style>#kodeRoom{color:#111!important;-webkit-text-fill-color:#111!important;font-size:40px!important;font-weight:900!important;letter-spacing:6px;text-align:center}</style>
 <script>window.xmsSambungUlang=function(){ try{ if(roomId){ stopRoomStream75(); startRoomStream75(); } }catch(e){} };</script>
 </body></html>

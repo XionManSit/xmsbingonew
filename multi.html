@@ -8,7 +8,7 @@
 <body>
 <div class="salju-natal" id="bgParticles" aria-hidden="true"><span style="left:6%;animation-duration:12s;animation-delay:0s">✨</span><span style="left:20%;animation-duration:15s;animation-delay:2s;font-size:12px">✨</span><span style="left:35%;animation-duration:11s;animation-delay:1s">✨</span><span style="left:50%;animation-duration:14s;animation-delay:3s;font-size:18px">✨</span><span style="left:65%;animation-duration:13s;animation-delay:0.5s">✨</span><span style="left:79%;animation-duration:16s;animation-delay:2.5s;font-size:12px">✨</span><span style="left:90%;animation-duration:12s;animation-delay:1.5s">✨</span></div>
 <div id="badgeOnlineMengambang" style="position:fixed;top:6px;left:50%;transform:translateX(-50%);background:#fef08a;color:#111;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:800;z-index:999999;max-width:65vw">⏳ Menghubungkan...</div>
-<div id="versiBadge" style="position:fixed;top:6px;right:8px;background:#111;color:#fff;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:800;z-index:999999">VERSI V118</div>
+<div id="versiBadge" style="position:fixed;top:6px;right:8px;background:#111;color:#fff;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:800;z-index:999999">VERSI V124</div>
 <div class="wrap">
 <h1 style="text-align:center;margin:44px 0 2px">XMS Bingo</h1><p style="text-align:center;margin:0 0 2px;font-weight:700">Main Bingo Bareng — Gampang & Seru! 🎉</p>
 <div class="hero-bola"><span>B</span><span>I</span><span>N</span><span>G</span><span>O</span></div>
@@ -18,6 +18,7 @@
 </div>
 <div id="game" class="hidden">
 <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>🎮 Room <span id="labelKodeRoom">-</span> • 👤 <span id="labelNamaSaya">-</span></b><button onclick="keluarRoom()" style="background:#b00;color:#fff;padding:8px 12px;font-size:13px;width:auto">🚪 Keluar</button></div><p class="small" id="statusTunggu" style="margin:8px 0 0;font-weight:800">⏳ Menunggu 1 pemain lagi... (butuh 2 pemain untuk mulai)</p><p id="hitungMundur" style="margin:6px 0 0;font-size:24px;font-weight:900;text-align:center;color:var(--accent)"></p><div id="barGiliran" style="display:none;height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin:6px 0 0"><div id="barGiliranIsi" style="height:100%;width:100%;background:#dc2626;border-radius:999px"></div></div></div>
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>🎮 Cara Bermain</b><button id="btnCaraRoomM" onclick="toggleCaraRoom('btnCaraRoomM','isiCaraRoomM')" style="background:#111;color:#fff;padding:8px 12px;font-size:13px;width:auto">▶️ Lihat</button></div><div id="isiCaraRoomM" style="display:none;margin-top:8px"><p class="small" style="margin:0">1️⃣ Tunggu <b>2 pemain</b> (maks 4), lalu semua pencet <b>READY</b>.<br>2️⃣ <b>Giliran main bergantian!</b> Kalau giliran kamu, <b>pilih 1 angka di kartumu</b> (yang belum keluar). Angka itu ketanda di kartu semua orang, lalu giliran pindah.<br>3️⃣ Kalau kamu <b>tidak pilih dalam 15 detik</b>, sistem pilih otomatis buat kamu.<br>4️⃣ Dapat <b>1 garis</b> (mendatar / tegak / diagonal) → <b>1 huruf BINGO</b> kecoret. Dapat <b>5 garis</b> = <b>BINGO, menang!</b> 🏆<br>5️⃣ <b>Tidak ada Host</b>, semua pemain sama (PvP).</p></div></div>
 <p id="infoDiam" style="margin:6px 0 0;font-size:13px;font-weight:800;text-align:center;color:var(--accent)"></p> <div id="lobbyReady" class="card" style="text-align:center"><button onclick="xmsBagikanWA('multi')" style="background:#25D366;color:#06281a;width:100%;margin-top:8px;font-weight:800">📲 Bagikan ke WhatsApp</button><b style="font-size:20px">⏳ Tunggu Semua Ready</b><p class="small" style="margin:8px 0 0">Game mulai kalau <b>semua pemain</b> sudah pencet Ready (min 2 pemain).<br><b id="labelReadyCount">0/0 sudah Ready</b></p><div style="margin-top:10px;text-align:left"><b>🃏 Pratinjau Kartu Kamu (1–25)</b><div class="grid" id="kartuLobbyPreview" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px"></div></div><button id="btnAcakKartuMulti" onclick="acakKartuMultiSaya()" class="btn-sec" style="margin-top:10px">🔄 Acak Kartu Saya</button><button id="btnReady" onclick="tekanReady()" style="background:#15803d;color:#fff;margin-top:10px">✅ READY - Saya Siap Main!</button><button id="btnBatalReady" onclick="batalReady()" style="background:#dc2626;color:#fff;margin-top:8px;display:none">❌ Batal Ready</button></div>
 <div id="areaMain"><div class="card"><b>Angka Terakhir</b><div class="angka-terakhir" id="angkaTerakhir" style="font-size:64px">-</div><p class="small" style="margin:4px 0 0" id="labelSuara">🔊 Suara: ON (pencet untuk matikan)</p></div>
 <div id="bannerPemenang" class="hidden card" style="text-align:center"><b style="font-size:22px" id="teksPemenang">🏆 BINGO!</b><p style="margin:6px 0 0" id="subPemenang"></p><button onclick="mainLagi()" style="background:#fff;color:#111;width:100%;margin-top:10px">🔄 Main Lagi (Kartu Sama)</button></div>
@@ -164,7 +165,7 @@ try{ if(parent && typeof parent.showView==='function') parent.showView('multi', 
 }catch(e){}
 }
 setTimeout(pulihkanPemainMulti, 250);
-// V118: Wake Lock di Multi - layar dijaga tetap menyala saat main (sama seperti Bingo 75)
+// V124: Wake Lock di Multi - layar dijaga tetap menyala saat main (sama seperti Bingo 75)
 function mintaWakeLock(){ try{ var _wl=document.getElementById('infoWakeLock'); if(!_wl){ var _mm=document.getElementById('menuMelayang'); if(_mm){ _wl=document.createElement('div'); _wl.id='infoWakeLock'; _wl.style.cssText='font-size:11px;font-weight:800;margin-top:6px;color:#4ade80'; _mm.appendChild(_wl); } } if(_wl){ _wl.textContent = ('wakeLock' in navigator) ? '🔆 Layar dijaga tetap menyala (Wake Lock aktif)' : '⚠️ Browser ini tidak mendukung Wake Lock — layar bisa mati sendiri'; } }catch(e){} try{ if(parent && typeof parent.xmsMintaWakeLock==='function'){ parent.xmsMintaWakeLock(); return; } }catch(e){} }
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) mintaWakeLock(); });
 document.addEventListener('pointerdown', ()=>{ mintaWakeLock(); });
@@ -243,6 +244,7 @@ let btnB=document.getElementById('btnBatalReady'); if(btnB) btnB.style.display='
 }
 function popupInfo(t){ if(!t) t='Terjadi kesalahan. Coba lagi.'; let el=document.getElementById('teksPopupInfo'); if(el){ el.textContent=t; el.style.color='#333'; } let p=document.getElementById('popupInfo'); p.style.display='flex'; p.classList.remove('hidden'); }
 function tutupPopupInfo(){ let p=document.getElementById('popupInfo'); p.style.display='none'; p.classList.add('hidden'); }
+function toggleCaraRoom(b,i){ var w=document.getElementById(i),t=document.getElementById(b); if(!w) return; var buka=w.style.display==='none'; w.style.display=buka?'block':'none'; if(t) t.textContent=buka?'▼ Tutup':'▶️ Lihat'; }
 function toggleCaraMain(){ let w=document.getElementById('isiCaraMain'); let b=document.getElementById('btnCaraMain'); if(!w) return; let buka=w.style.display==='none'; w.style.display=buka?'block':'none'; if(b) b.textContent=buka?'▲ Sembunyikan':'▶️ Lihat'; } function toggleMulaiMain(){ let w=document.getElementById('isiMulaiMain'); let b=document.getElementById('btnMulaiMain'); if(!w) return; let buka=w.style.display==='none'; w.style.display=buka?'block':'none'; if(b) b.textContent=buka?'▲ Minimize':'▼ Tampilkan'; }
 function hurufBingo(n){ return n<=15?'B': n<=30?'I': n<=45?'N': n<=60?'G':'O'; }
 function labelBingo(n){ return ''+n; }
@@ -1146,7 +1148,7 @@ var dasar = parent.location.origin + parent.location.pathname;
 var teks = 'Ayo main XMS Bingo! Kode Room: ' + kode + '\n' + dasar + '?' + (jenis === 'multi' ? 'multi' : 'room') + '=' + kode;
 window.open('https://wa.me/?text=' + encodeURIComponent(teks), '_blank');
 }</script>
-<script src="xms-hemat.js?v=118"></script>
+<script src="xms-hemat.js?v=124"></script>
 <script>window.xmsSambungUlang=function(){ try{ if(roomId){ stopMultiStream(); startMultiStream(); } }catch(e){} };</script>
 </body>
 </html>

@@ -11,7 +11,7 @@
 <body>
 <div class="salju-natal" id="bgParticles" aria-hidden="true"><span style="left:6%;animation-duration:12s;animation-delay:0s">✨</span><span style="left:20%;animation-duration:15s;animation-delay:2s;font-size:12px">✨</span><span style="left:35%;animation-duration:11s;animation-delay:1s">✨</span><span style="left:50%;animation-duration:14s;animation-delay:3s;font-size:18px">✨</span><span style="left:65%;animation-duration:13s;animation-delay:0.5s">✨</span><span style="left:79%;animation-duration:16s;animation-delay:2.5s;font-size:12px">✨</span><span style="left:90%;animation-duration:12s;animation-delay:1.5s">✨</span></div>
 <div id="badgeOnlineMengambang" style="position:fixed;top:6px;left:50%;transform:translateX(-50%);background:#fef08a;color:#111;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:800;z-index:999999;max-width:65vw">⏳ Menghubungkan...</div>
-<div id="versiBadge" style="position:fixed;top:6px;right:8px;background:#111;color:#fff;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:800;z-index:999999">VERSI V118</div>
+<div id="versiBadge" style="position:fixed;top:6px;right:8px;background:#111;color:#fff;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:800;z-index:999999">VERSI V124</div>
 <div class="wrap">
 <img id="logoAtas" src="logo.png" alt="XMS Bingo">
 <h1 class="judul-utama xmsV37Judul" style="text-align:center;margin:56px 0 2px !important">XMS Bingo</h1>
@@ -121,6 +121,11 @@ button:disabled{opacity:.6}
 <p class="small" style="margin:6px 0">Lupa password atau ada bug? Hubungi Admin via WhatsApp.</p>
 <button class="btn" onclick="bukaWA()" style="background:#25D366;color:#06281a;padding:12px;font-size:15px;border-radius:10px;border:0;width:100%;cursor:pointer;font-weight:800;margin-top:6px">📩 Hubungi Admin via WhatsApp</button>
 <p class="small" style="margin:8px 0 0">Ceritakan ke Admin: username kamu, dan apa yang terjadi (tidak bisa login / password salah / bug di game).</p>
+<hr style="opacity:.25;margin:12px 0"><b>✍️ Kirim Saran / Laporan ke Admin</b>
+<select id="saranJenis" style="width:100%;padding:10px;font-size:15px;margin-top:6px"><option value="Saran">💡 Saran</option><option value="Lapor Pemain">🚩 Lapor pemain nakal</option><option value="Masalah">🐞 Masalah / bug</option></select>
+<textarea id="saranTeks" maxlength="300" rows="3" placeholder="Tulis di sini (maksimal 300 huruf)" style="width:100%;padding:10px;font-size:15px;margin-top:6px"></textarea>
+<button onclick="kirimSaran()" style="background:#2563eb;color:#fff;padding:12px;font-size:15px;border-radius:10px;border:0;width:100%;cursor:pointer;font-weight:800;margin-top:6px">📨 Kirim</button>
+<p class="small" id="saranInfo" style="margin:6px 0 0"></p>
 </div></div></div>
 <div id="areaLoggedIn" class="hidden">
 <div class="card">
@@ -156,7 +161,7 @@ button:disabled{opacity:.6}
 </div>
 <div class="card">
 <b style="font-size:20px">🎲 Game Papan</b>
-<p class="small" style="margin:6px 0 0">Tic Tac Toe, Ular Tangga, Connect Four, Suit, Memory Match, dan Tebak Angka bareng teman lewat Kode Room.</p>
+<p class="small" style="margin:6px 0 0">8 game bareng teman lewat Kode Room: Tic Tac Toe, Ular Tangga, Connect Four, Suit, Memory Match, Tebak Angka, Kuis Cepat, dan Tebak Kata.</p>
 <button class="btn" onclick="parent.openPapan()" style="background:#f97316;color:#fff">▶️ Main Game Papan</button>
 </div>
 <div class="card">
@@ -423,6 +428,7 @@ renderTampilanUser(null);
 tampilAlertAuth('Akun kamu dinonaktifkan oleh Admin.', true);
 return;
 }
+{ let _b2 = await xmsCekBlokir(u.username); if(_b2){ parent.clearAuthUser(); renderTampilanUser(null); tampilAlertAuth(xmsTeksBlokir(_b2), true); return; } }
 let latestRole = (ud && ud.role) ? ud.role : (hd ? 'host' : 'player');
 if(latestRole === 'host') latestRole = 'player';
 if(latestRole !== u.role){
@@ -463,7 +469,7 @@ async function apiLanding(path){ try{ if(parent && typeof parent.xmsApi==='funct
 let r=await fetch(DB+path, {cache:'no-store'}); if(!r.ok) throw new Error('HTTP '+r.status); let t=await r.text(); return t ? JSON.parse(t) : null;
 }
 var _bannerDitutupVersi = 0;
-let _versiApp = (function(){ var v = 52; try{ var mm = document.querySelector('meta[name="xms-versi"]'); if(mm) v = Math.max(v, parseInt(mm.content, 10) || 0); var bd = document.body.innerText.match(/VERSI V(\d+)/); if(bd) v = Math.max(v, parseInt(bd[1], 10) || 0); }catch(e){} return v; })(); // V118: ambil nilai TERBESAR meta vs badge, jadi kalau salah satu ketinggalan tidak bikin banner ngaco
+let _versiApp = (function(){ var v = 52; try{ var mm = document.querySelector('meta[name="xms-versi"]'); if(mm) v = Math.max(v, parseInt(mm.content, 10) || 0); var bd = document.body.innerText.match(/VERSI V(\d+)/); if(bd) v = Math.max(v, parseInt(bd[1], 10) || 0); }catch(e){} return v; })(); // V124: ambil nilai TERBESAR meta vs badge, jadi kalau salah satu ketinggalan tidak bikin banner ngaco
 function tampilkanBannerUpdate(v){ if(v <= _bannerDitutupVersi) return;
 let b = document.getElementById('bannerUpdate');
 if(b){ b.style.display='block'; b.innerHTML = '🆕 Ada update baru (V'+v+')! <button onclick="updateAplikasi(this)" style="background:#111;color:#fff;padding:6px 12px;font-size:14px;width:auto;margin:0 0 0 8px;border-radius:8px;border:0">Update Sekarang</button> <button onclick="tutupBannerUpdate('+v+')" style="background:transparent;color:#111;padding:6px 8px;font-size:14px;width:auto;margin:0 0 0 4px;border:0;font-weight:900">✕</button>'; }
@@ -751,6 +757,7 @@ user = userPerbaiki; uData = profilBaru; hData = cekH;
 xmsTampilPesanEmail('Profil diperbaiki. Melanjutkan masuk...', true);
 }
 if((uData && uData.nonaktif) || (hData && hData.nonaktif)){ xmsTampilPesanEmail('Akun ini dinonaktifkan Admin.', false); return; }
+var _blk = await xmsCekBlokir(user); if(_blk){ try{ await firebase.auth().signOut(); }catch(e){} xmsTampilPesanEmail(xmsTeksBlokir(_blk), false); return; }
 var role = (hData && hData.role) || (uData && uData.role) || 'player';
 if(uData && !uData.emailVerified && fu.emailVerified){
 uData.emailVerified = true; uData.email = email;
@@ -1146,7 +1153,7 @@ function tutupPopupCaraMain(){ var m = document.getElementById("modalCaraMain");
 <style id="xmsSembunyiMenuLama">#menuMelayang{display:none!important}</style>
 <div id="modalSambutan" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9999;display:none;align-items:center;justify-content:center;padding:16px" onclick="if(event.target===this) tutupSambutan()"><div style="background:#fff;color:#111;border-radius:18px;padding:22px;width:100%;max-width:360px;box-shadow:0 20px 60px rgba(0,0,0,.5);text-align:center"><h3 id="sambJudul" style="margin:0 0 8px">Selamat Datang!</h3><p id="sambIsi" class="small" style="margin:0"></p><button onclick="tutupSambutan()" style="background:#111;color:#fff;padding:12px;font-size:15px;font-weight:800;border:0;border-radius:10px;cursor:pointer;margin-top:14px;width:100%">✅ Lanjut Main</button></div></div>
 <div id="modalEmailPopup" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9999;display:none;align-items:center;justify-content:center;padding:16px" onclick="if(event.target===this) tutupEmailPopup()"><div style="background:#fff;color:#111;border-radius:18px;padding:22px;width:100%;max-width:360px;box-shadow:0 20px 60px rgba(0,0,0,.5);text-align:center"><div id="emailPopupIkon" style="font-size:40px">✅</div><p id="emailPopupIsi" class="small" style="margin:8px 0 0"></p><button onclick="tutupEmailPopup()" style="background:#111;color:#fff;padding:12px;font-size:15px;font-weight:800;border:0;border-radius:10px;cursor:pointer;margin-top:14px;width:100%">✅ Mengerti</button></div></div>
-<script src="xms-hemat.js?v=118"></script>
+<script src="xms-hemat.js?v=124"></script>
 <script id="xmsAuthJs">
 (function(){
 var emojiAv=['😎','🤩','😺','🦊','🐼','🦁','🐯','🐸','🦄','🔥','⭐','👑'];
@@ -1274,5 +1281,38 @@ baris.slice(0,15).forEach(function(x,i){ var me = x.n === saya; h += '<div style
 document.getElementById('isiPeringkat').innerHTML = h;
 }catch(e){ var el = document.getElementById('isiPeringkat'); if(el) el.textContent = 'Gagal memuat peringkat. Coba lagi nanti.'; }
 }
+
+// ---- V124: blokir sementara, pengumuman, event
+async function xmsCekBlokir(u){ try{ var b=await apiReq('GET','/config/blokir/'+encodeURIComponent(u)+'.json'); if(b && b.sampai && b.sampai>serverNow()) return b; }catch(e){} return null; }
+function xmsTeksBlokir(b){ return 'Akun diblokir sementara sampai '+new Date(b.sampai).toLocaleString('id-ID')+(b.alasan?'. Alasan: '+b.alasan:'')+'.'; }
+async function xmsMuatInfoBeranda(){
+try{
+var a=null; try{ a=parent.getAuthUser(); }catch(e){} if(!a||!a.username) return;
+var area=document.getElementById('areaLoggedIn'); if(!area) return;
+var p=(await apiReq('GET','/config/pengaturan.json'))||{};
+var box=document.getElementById('xmsInfoBeranda');
+if(!box){ box=document.createElement('div'); box.id='xmsInfoBeranda'; area.insertBefore(box,area.firstChild); }
+var h='';
+if(p.pemeliharaan&&p.pemeliharaan.aktif){ h+='<div style="background:#b91c1c;color:#fff;border-radius:14px;padding:10px 12px;margin:8px 0;font-weight:800">🔧 '+esc2(p.pemeliharaan.pesan||'Game sedang dalam pemeliharaan.')+'</div>'; }
+var pg=p.pengumuman; var tutup=''; try{ tutup=localStorage.getItem('xms_pengumuman_tutup')||''; }catch(e){}
+if(pg&&pg.teks&&String(pg.waktu)!==tutup){ h+='<div style="background:#b45309;color:#fff;border-radius:14px;padding:10px 12px;margin:8px 0;font-weight:800;display:flex;gap:8px;align-items:center"><span style="flex:1">📢 '+esc2(pg.teks)+'</span><button onclick="xmsTutupPengumuman('+Number(pg.waktu||0)+')" style="background:rgba(0,0,0,.3);color:#fff;border:0;border-radius:999px;width:30px;height:30px;font-size:14px;cursor:pointer;margin:0">✕</button></div>'; }
+try{ var pp=await apiReq('GET','/pesanPribadi/'+encodeURIComponent(a.username)+'.json'); var ppt=''; try{ ppt=localStorage.getItem('xms_pp_tutup')||''; }catch(e){} if(pp&&pp.teks&&String(pp.waktu)!==ppt){ h+='<div style="background:#7c3aed;color:#fff;border-radius:14px;padding:10px 12px;margin:8px 0;font-weight:800;display:flex;gap:8px;align-items:center"><span style="flex:1">✉️ Pesan dari Admin: '+esc2(pp.teks)+'</span><button onclick="xmsTutupPP('+Number(pp.waktu||0)+')" style="background:rgba(0,0,0,.3);color:#fff;border:0;border-radius:999px;width:30px;height:30px;font-size:14px;cursor:pointer;margin:0">✕</button></div>'; } }catch(e){}
+try{ var _uid=firebase.auth().currentUser.uid; var _mo=await apiReq('GET','/config/moderator/'+_uid+'.json'); if(_mo){ window._xmsMod=true; h+='<button onclick="xmsBukaModerasi()" style="background:#16a34a;color:#fff;padding:12px;font-size:15px;border-radius:12px;border:0;width:100%;margin:8px 0;font-weight:800;cursor:pointer">🛡️ Panel Moderator</button>'; } }catch(e){}
+var ev=p.event; if(ev&&ev.judul&&ev.waktu&&ev.waktu>serverNow()-3*3600000){ var sudah=serverNow()>=ev.waktu; h+='<div class="card" style="margin:8px 0"><b>🎉 '+esc2(ev.judul)+'</b><p class="small" style="margin:4px 0 0">'+(sudah?'Sedang berlangsung! Buka Bingo 75 atau Multi Player.':'Mulai '+new Date(ev.waktu).toLocaleString('id-ID',{weekday:'long',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))+'</p></div>'; }
+box.innerHTML=h;
+}catch(e){}
+}
+function xmsTutupPengumuman(w){ try{ localStorage.setItem('xms_pengumuman_tutup',String(w)); }catch(e){} var b=document.getElementById('xmsInfoBeranda'); if(b) xmsMuatInfoBeranda(); }
+setTimeout(xmsMuatInfoBeranda,3500); setInterval(function(){ if(!document.hidden) xmsMuatInfoBeranda(); },120000);
+</script>
+<script>
+function xmsTutupPP(w){ try{ localStorage.setItem('xms_pp_tutup',String(w)); }catch(e){} xmsMuatInfoBeranda(); }
+async function kirimSaran(){ var info=document.getElementById('saranInfo'); var t=(document.getElementById('saranTeks').value||'').trim(); if(t.length<5){ info.textContent='Tulis minimal 5 huruf.'; return; } var a=null; try{ a=parent.getAuthUser(); }catch(e){} if(!a||!a.username){ info.textContent='Masuk dulu supaya admin tahu ini dari siapa.'; return; } info.textContent='Mengirim...'; try{ await apiReq('POST','/saran.json',{jenis:document.getElementById('saranJenis').value,dari:a.username,teks:t,waktu:serverNow(),status:'baru'}); document.getElementById('saranTeks').value=''; info.textContent='✅ Terkirim. Terima kasih!'; }catch(e){ info.textContent='Gagal mengirim. Coba lagi nanti.'; } }
+function xmsTutupModerasi(){ var m=document.getElementById('xmsModerasi'); if(m) m.remove(); }
+async function xmsBukaModerasi(){ xmsTutupModerasi(); var m=document.createElement('div'); m.id='xmsModerasi'; m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:99999;display:flex;align-items:center;justify-content:center;padding:14px'; m.innerHTML='<div class="card" style="width:100%;max-width:420px;max-height:90vh;overflow:auto;position:relative"><button onclick="xmsTutupModerasi()" style="position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:999px;border:0;margin:0;cursor:pointer">✕</button><b>🛡️ Panel Moderator</b><p class="small">Blokir sementara, tutup room, dan baca saran.</p><input id="mdUser" placeholder="Username" autocapitalize="off" style="width:100%;padding:10px;font-size:15px"><select id="mdHari" style="width:100%;padding:10px;font-size:15px;margin-top:6px"><option value="1">1 hari</option><option value="7">7 hari</option></select><input id="mdAlasan" maxlength="80" placeholder="Alasan" style="width:100%;padding:10px;font-size:15px;margin-top:6px"><button onclick="xmsModBlokir()" style="background:#b91c1c;color:#fff;padding:10px;font-size:14px;width:100%;margin-top:6px">⏳ Blokir</button><p class="small" id="mdInfo"></p><hr style="opacity:.25"><button onclick="xmsModRoom()" style="background:#0e7490;color:#fff;padding:10px;font-size:14px;width:100%">🟢 Room Multi & Papan</button><div id="mdRoom" class="small"></div><button onclick="xmsModSaran()" style="background:#7c3aed;color:#fff;padding:10px;font-size:14px;width:100%;margin-top:8px">📥 Saran & Laporan</button><div id="mdSaran" class="small"></div></div>'; document.body.appendChild(m); }
+async function xmsModBlokir(){ var u=(document.getElementById('mdUser').value||'').trim().toLowerCase(), info=document.getElementById('mdInfo'); if(!u){ info.textContent='Isi username.'; return; } try{ var a=await apiReq('GET','/config/users/'+encodeURIComponent(u)+'.json'); if(!a){ info.textContent='Username tidak ditemukan.'; return; } if(a.role==='admin'){ info.textContent='Akun admin tidak bisa diblokir.'; return; } var h=parseInt(document.getElementById('mdHari').value,10)||1; await apiReq('PUT','/config/blokir/'+encodeURIComponent(u)+'.json',{sampai:serverNow()+h*86400000,alasan:(document.getElementById('mdAlasan').value||'').trim(),oleh:'moderator'}); info.textContent='✅ "'+u+'" diblokir '+h+' hari.'; }catch(e){ info.textContent='Gagal (cek apakah kamu masih moderator).'; } }
+async function xmsModRoom(){ var el=document.getElementById('mdRoom'); el.textContent='Memuat...'; try{ var rows=[]; var r2=await apiReq('GET','/rooms-multi.json')||{}; Object.keys(r2).forEach(function(k){ rows.push({j:'rooms-multi',k:k,n:'Multi'}); }); var r3=await apiReq('GET','/rooms-papan.json')||{}; Object.keys(r3).forEach(function(k){ rows.push({j:'rooms-papan',k:k,n:'Papan: '+((r3[k]||{}).game||'-')}); }); window._mdRows=rows; el.innerHTML=rows.length?rows.slice(0,30).map(function(x,i){ return '<div style="display:flex;gap:6px;align-items:center;padding:4px 0"><span style="flex:1">'+esc2(x.n)+' #'+esc2(x.k)+'</span><button onclick="xmsModTutup('+i+')" style="background:#b91c1c;color:#fff;padding:6px 10px;font-size:13px;margin:0">Tutup</button></div>'; }).join(''):'Tidak ada room.'; }catch(e){ el.textContent='Gagal memuat.'; } }
+async function xmsModTutup(i){ var x=(window._mdRows||[])[i]; if(!x||!confirm('Tutup room '+x.n+' #'+x.k+'?')) return; try{ await apiReq('DELETE','/'+x.j+'/'+encodeURIComponent(x.k)+'.json'); xmsModRoom(); }catch(e){} }
+async function xmsModSaran(){ var el=document.getElementById('mdSaran'); el.textContent='Memuat...'; try{ var s=await apiReq('GET','/saran.json')||{}; var ids=Object.keys(s).sort(function(a,b){ return (s[b].waktu||0)-(s[a].waktu||0); }); el.innerHTML=ids.length?ids.slice(0,20).map(function(i){ var x=s[i]; return '<div style="border-top:1px solid rgba(255,255,255,.12);padding:6px 0"><b>'+esc2(x.jenis)+'</b> dari <b>'+esc2(x.dari)+'</b><br>'+esc2(x.teks)+'</div>'; }).join(''):'Kotak masuk kosong.'; }catch(e){ el.textContent='Gagal memuat.'; } }
 </script>
 </body></html>

@@ -90,3 +90,9 @@ RIWAYAT VERSI:
   V116 = Tampilan Masuk/Daftar bergaya panel biru yang bergeser (fungsi sama).
   V117 = Papan Peringkat + statistik pemain, ringkasan game untuk Host, banner sinyal terputus + sambung ulang otomatis. Perlu Aturan Database V117.
   V118 = Aplikasi terbuka layar penuh (display_override fullscreen). Hapus lalu pasang ulang aplikasi supaya berlaku.
+  V119 = Fitur admin: pengumuman+event Beranda, blokir sementara, statistik game, reset peringkat (arsip), reset password email, riwayat server, pemakaian, cadangan, bersihkan room papan/multi. Perlu Aturan Database V119.
+  V120 = Game Papan ditambah Kuis Cepat dan Tebak Kata, kode QR undangan, kartu kemenangan untuk dibagikan. Aturan database tetap V119.
+  V121 = Alur sebelum masuk room Game Papan disamakan dengan Multi (Mulai Bermain, Buat Room, Gabung Room, Cara Bermain). Cara Bermain ditambahkan di dalam room Bingo 75, Multi, dan semua Game Papan.
+  V122 = Perbaikan bug Game Papan: pesan "room ditutup Host" kini terlihat, dan room lama tidak lagi memunculkan pesan galat saat aplikasi dibuka.
+  V123 = Admin: Mode Pemeliharaan, matikan game papan, Room Aktif + tutup paksa, Cek Pemain, grafik pendaftaran 14 hari.
+  V124 = Admin: kotak saran/laporan, pemain online, ringkasan harian, pemakaian %, kelola akun, pesan pribadi, moderator, batas, auto tutup pendaftaran, bersih otomatis. Aturan database V124.

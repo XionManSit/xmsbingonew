@@ -1,4 +1,4 @@
-var CACHE_NAMA = 'xms-bingo-v118';
+var CACHE_NAMA = 'xms-bingo-v124';
 var FILE_INTi = [
 'index.html',
 'landing.html',
