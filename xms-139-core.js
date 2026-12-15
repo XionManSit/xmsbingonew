@@ -1,4 +1,4 @@
-/* Pure helpers V142. Only visible/aggregate state is allowed in replay. */
+/* Pure helpers V143. Only visible/aggregate state is allowed in replay. */
 (function(root){'use strict';
 const games=['bingo75','multi','ttt','ular','c4','suit','memory','tebak','kuis','kata','gomo','kilat','emo','ludo','gaple','warna','kapal','kotak','reversi','catur','gambar'];
 const arr=x=>Array.isArray(x)?x:Object.values(x&&typeof x==='object'?x:{}),num=x=>typeof x==='number'&&Number.isFinite(x)?x:null;

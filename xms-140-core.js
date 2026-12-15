@@ -1,4 +1,4 @@
-/* V142: bounded, pure presentation and support helpers. */
+/* V143: bounded, pure presentation and support helpers. */
 (function(root){'use strict';
 const frames={classic:{label:'Klasik',color:'#94a3b8'},gold:{label:'Emas',color:'#fbbf24',wins:10},diamond:{label:'Berlian',color:'#22d3ee',item:'diamond'},royal:{label:'Royal',color:'#a78bfa',item:'crown'}};
 const titles={player:{label:'Pemain XMS'},champion:{label:'Sang Juara',wins:10},veteran:{label:'Veteran',played:50},master:{label:'Master Arena',wins:100}};
