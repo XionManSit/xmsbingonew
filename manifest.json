@@ -1,7 +1,7 @@
 {
   "name": "XMS Bingo",
   "short_name": "XMS Bingo",
-  "description": "Main Bingo 75 bareng teman. Buat room, gabung, dan teriak BINGO!",
+  "description": "21 permainan online, room teman, turnamen, dan latihan bot lokal.",
   "lang": "id",
   "start_url": "index.html",
   "scope": ".",
@@ -46,6 +46,19 @@
       "type": "image/png",
       "form_factor": "narrow",
       "label": "Katalog Game"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Latihan offline",
+      "short_name": "Latihan bot",
+      "url": "offline.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

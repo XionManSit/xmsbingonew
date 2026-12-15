@@ -192,3 +192,6 @@ RIWAYAT VERSI:
 
   V128 = Perbaikan integritas klien, transaksi room, statistik, update PWA,
          dan panduan keamanan server. Wajib uji staging sebelum produksi.
+
+=== V137 Android Professional Edition ===
+Basis V136; lihat PANDUAN-V137-ANDROID.txt untuk perubahan, cara pasang, serta batas pengujian. Firebase Rules V135 tidak berubah. Web version V137, package APK aktual io.github.xionmansit.twa; tidak ada binary APK/AAB baru.
